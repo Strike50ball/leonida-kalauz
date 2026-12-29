@@ -31,6 +31,12 @@
     var cardsKey = 'leonida-kalauz-cards-v1';
     var ownedCards = {};
     try { ownedCards = JSON.parse(localStorage.getItem(cardsKey) || '{}') || {}; } catch (e) { ownedCards = {}; }
+    var flamingosKey = 'leonida-kalauz-flamingos-v1';
+    var foundFlamingos = {};
+    try { foundFlamingos = JSON.parse(localStorage.getItem(flamingosKey) || '{}') || {}; } catch (e) { foundFlamingos = {}; }
+    var flamingoCounty = 'all';
+    var flamingoStatus = 'all';
+    var flamingoQuery = '';
     var collectCounty = 'all';
     var collectStatus = 'all';
     var collectQuery = '';
@@ -46,6 +52,7 @@
         localStorage.setItem(eggsKey, JSON.stringify(foundEggs));
         localStorage.setItem(collectKey, JSON.stringify(foundCollect));
         localStorage.setItem(cardsKey, JSON.stringify(ownedCards));
+        localStorage.setItem(flamingosKey, JSON.stringify(foundFlamingos));
       } catch (e) {}
     }
 
@@ -138,7 +145,7 @@
       var label = root.querySelector('#lk-collect-progress-label');
       if (bar) bar.style.width = percent + '%';
       if (label) label.textContent = count + ' / ' + cards.length + ' WAiNK megvan · ' + percent + '% (108-ból 100 kell a trófeához)';
-      [['curiosities','Különlegességek'],['landmarks','Nevezetességek'],['sculptures','Szobrok']].forEach(function (pair) {
+      [['curiosities','Különlegességek'],['landmarks','Nevezetességek'],['sculptures','Szobrok'],['noflusher','No Flusher jelek'],['peewees','Peewees óriásplakátok']].forEach(function (pair) {
         var list = root.querySelectorAll('[data-collect-cat="' + pair[0] + '"]');
         var got = 0;
         list.forEach(function (c) { if (foundCollect[c.dataset.collectCard]) got++; });
@@ -176,6 +183,41 @@
         if (el) el.textContent = g + ' / ' + list.length + (g === list.length && list.length ? ' ✓' : '');
         set.classList.toggle('is-complete', g === list.length && list.length > 0);
       });
+    }
+    function refreshFlamingos() {
+      var cards = root.querySelectorAll('[data-flamingo-card]');
+      var count = 0;
+      cards.forEach(function (card) {
+        var isFound = !!foundFlamingos[card.dataset.flamingoCard];
+        if (isFound) count++;
+        card.classList.toggle('is-done', isFound);
+        var badge = card.querySelector('.lk-done-badge');
+        if (badge) badge.hidden = !isFound;
+      });
+      var pct = cards.length ? Math.round(count / cards.length * 100) : 0;
+      var label = root.querySelector('#lk-flamingos-progress-label');
+      var bar = root.querySelector('#lk-flamingos-progress-bar');
+      if (label) label.textContent = count + ' / ' + cards.length + ' megvan · ' + pct + '% (100 kell a 100%-hoz)';
+      if (bar) bar.style.width = pct + '%';
+      root.querySelectorAll('[data-toggle-flamingo]').forEach(function (btn) {
+        var isFound = !!foundFlamingos[btn.dataset.toggleFlamingo];
+        btn.setAttribute('aria-pressed', isFound ? 'true' : 'false');
+        btn.textContent = isFound ? '✓ Megvan — visszavonom' : 'Megvan';
+      });
+    }
+    function applyFlamingoFilters() {
+      var visible = 0;
+      root.querySelectorAll('[data-flamingo-card]').forEach(function (card) {
+        var matchesCounty = flamingoCounty === 'all' || card.dataset.county === flamingoCounty;
+        var isFound = !!foundFlamingos[card.dataset.flamingoCard];
+        var matchesStatus = flamingoStatus === 'all' || (flamingoStatus === 'done' ? isFound : !isFound);
+        var matchesQuery = !flamingoQuery || normalize(card.dataset.search).indexOf(normalize(flamingoQuery)) !== -1;
+        var show = matchesCounty && matchesStatus && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      var empty = root.querySelector('#lk-flamingo-empty');
+      if (empty) empty.hidden = visible !== 0;
     }
     root.addEventListener('change', function (event) {
       var box = event.target.closest ? event.target.closest('[data-toggle-card]') : null;
@@ -228,7 +270,7 @@
       applyFilters();
       refreshEggs();
       applyEggFilters();
-      refreshCollect(); refreshCards();
+      refreshCollect(); refreshCards(); refreshFlamingos();
       applyCollectFilters();
     }
 
@@ -348,7 +390,7 @@
       backdrop.hidden = false;
       document.body.style.overflow = 'hidden';
       bindDetail(modalContent);
-      refreshCollect();
+      refreshCollect(); refreshFlamingos();
       var modal = root.querySelector('.lk-modal');
       modal.scrollTop = 0;
       if (openMap) {
@@ -417,6 +459,17 @@
         save();
         refreshCollect();
         applyCollectFilters();
+        return;
+      }
+      var flamingoToggleBtn = event.target.closest('[data-toggle-flamingo]');
+      if (flamingoToggleBtn) {
+        event.preventDefault();
+        var flamingoId = flamingoToggleBtn.dataset.toggleFlamingo;
+        foundFlamingos[flamingoId] = !foundFlamingos[flamingoId];
+        if (!foundFlamingos[flamingoId]) delete foundFlamingos[flamingoId];
+        save();
+        refreshFlamingos();
+        applyFlamingoFilters();
         return;
       }
       var openBtn = event.target.closest('[data-open-mission]');
@@ -529,6 +582,27 @@
         applyCollectFilters();
       });
     }
+    root.querySelectorAll('[data-flamingo-county]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        flamingoCounty = btn.dataset.flamingoCounty;
+        root.querySelectorAll('[data-flamingo-county]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyFlamingoFilters();
+      });
+    });
+    root.querySelectorAll('[data-flamingo-status]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        flamingoStatus = btn.dataset.flamingoStatus;
+        root.querySelectorAll('[data-flamingo-status]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyFlamingoFilters();
+      });
+    });
+    var flamingoSearch = root.querySelector('#lk-flamingo-search');
+    if (flamingoSearch) {
+      flamingoSearch.addEventListener('input', function (event) {
+        flamingoQuery = event.target.value.trim();
+        applyFlamingoFilters();
+      });
+    }
     var collectOverview = root.querySelector('#lk-collect-overview-map');
     var collectOverviewToggle = root.querySelector('#lk-collect-overview-toggle');
     if (collectOverview && collectOverviewToggle) {
@@ -638,7 +712,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -647,12 +721,13 @@
       payload.data[eggsKey] = foundEggs;
       payload.data[collectKey] = foundCollect;
       payload.data[cardsKey] = ownedCards;
+      payload.data[flamingosKey] = foundFlamingos;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey, cardsKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -665,7 +740,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -725,6 +800,7 @@
       foundEggs = pendingImport[eggsKey];
       foundCollect = pendingImport[collectKey];
       ownedCards = pendingImport[cardsKey] || {};
+      foundFlamingos = pendingImport[flamingosKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';

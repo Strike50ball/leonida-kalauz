@@ -814,3 +814,475 @@ Panini GTA VI kártyák külön termék, nem a játékbeli szettek képei, ezér
 | The Legends of Ratface (The Ratster Purple felvétel) | `set-the-legends-of-ratface.webp` | 1280×720 | https://revorun.com.br/assets/img/materias/a-rockstar-inventou-seu-proprio-batman-em-gta-vi/carta-ratster-interna-a8acb69b-1600.jpg | https://revorun.com.br/files/a-rockstar-inventou-seu-proprio-batman-em-gta-vi/ |
 | Right Wing: America's Hero (Right Wing felvétel) | `set-right-wing-americas-hero.webp` | 1280×774 | https://vicekompass.de/_astro/sammelkarten-right-wing.CBP4jXTw_ZdyEPX.webp | https://vicekompass.de/sammelobjekte/sammelkarten-right-wing-america-s-hero-alle-36-fundorte/ |
 | Ed Comics Universe (Femi-Nemesis Bronze felvétel) | `set-ed-comics-universe.webp` | 1200×675 | https://neonpalme.de/img/gta-6-sammelkarte-femi-nemesis.jpg?v=8fbe520a | https://neonpalme.de/en/gta-6-collectible-cards |
+
+
+## No Flusher (15), Peewees (4) és kokainflamingók (125) — ellenőrzés: 2026-12-29
+
+
+### chunks/noflusher-peewees/SOURCES-note.md
+
+# Forrásnapló – Leonida Kalauz, WAiNK No Flusher (15) és Peewees (4)
+
+Ellenőrizve: 2026-12-29. A nevek, a sorrend, a megyék és a helyszínek legalább két független forrás összevetésével készültek, eredeti magyar megfogalmazásban; guide-szöveget nem vettünk át. Nem hivatalos rajongói kalauz; a Grand Theft Auto VI és a játékképek a Rockstar Games tulajdonai.
+
+Fontos: ez a két kategória a játékban **csak darabszámot mutat** (Progress → Collections → WAiNK Locations → No Flusher Tags / Peewees Billboards), egyedi nevet és sorrendet a menü nem ad. A kalauz ezért tájékozódási pont alapján nevezi el a tételeket, és az IGN/PowerPyx-listák számozását követi sorrendként (lásd alább).
+
+## Megyei felbontás
+
+- **No Flusher (15): mind Vice-Dale megye** – Ocean Beach 10, Washington Beach 4, Oldby Island 1.
+- **Peewees (4): megyénként egy** – Vice-Dale (Balsero), Mariana (Grassrivers/Big Pine), Lummox (Mount Kalaga Nemzeti Park), Leonard (Waning Sands). Kelly megyében nincs plakát.
+
+## Fő források
+
+### No Flusher
+
+- https://leonidagaming.com/articles/gta-6-waink-locations.html (mind az 5 WAiNK-kategória; IGN/PowerPyx/Push Square alapján; a jelek számozása: 1 High Tide Hotel, 2 Maritime Court, 3 Portside Ln, 4 Banana Hole, 5 Fuji Kitchen, 6 Mariposa Ave…)
+- https://gta6guides.cc/guides/gta-6-waink-scans/ (ugyanaz a számozás végig: 7 Positano Towers, 8 Hotel Sapphire, 9 Luxx Artemis Heights, 10 Hathaway Apartments, 11 Jollies, 12 Tootsie Katz, 13 Sea Scoop Cafe, 14 Wash Haus, 15 Bean Machine; megyei összesítés is)
+- https://gta6base.net/collectibles/waink-billboards-and-no-flusher-tags/ (keresztellenőrzés: ugyanaz a 15 helyszín és számozás; PowerPyx/Gfinity alapján)
+- https://neonatlasguide.com/guides/gta-6-no-flusher-tags/ (15 jel tájékozódási ponttal és utcával; más sorrendben, Ocean Beach → Washington Beach → Oldby Island)
+- https://holdtoreset.com/gta-6-no-flusher-tags-all-15-locations/ (jelenkénti leírás és képek; Ocean Beach 10 + Washington Beach 4 + Oldby Island 1)
+- https://vicecitypedia.com/en/guides/no-flushers/ (keresztellenőrzés és forráseltérések; PowerPyx/GTA Boss/Hold to Reset alapján)
+- https://gtaplaybook.com/gta6/answers/no-flusher/ (utcánkénti pontosítások és a feloldási feltétel; saját számozás)
+
+### Peewees
+
+- https://leonidagaming.com/articles/gta-6-waink-locations.html (4 plakát IGN-nevekkel: Vice-Dale / Mariana County / Lummox County / Leonard County Billboard; szkennelési oldalak PowerPyx alapján: nyugat, nyugat, észak, észak)
+- https://www.polygon.com/gta-6-peewees-billboard-location-challenge-waink/ (független leírás mind a 4 helyszínről és a BELVILLE-rejtvényről)
+- https://gta6playertools.com/collectibles/peewees-billboards (útvonal-sorrend: Balsero → Grassrivers → Mount Kalaga → Waning Sands; szkennelési oldalak)
+- https://gta6hab.com/playbook/peewees-billboards/ (keresztellenőrzés; PowerPyx/Push Square/gta.guide alapján)
+- https://holdtoreset.com/where-to-find-all-peewees-billboards-in-gta-6/ (helyszínek és képek)
+- https://sixthstar.net/locations/gta-6-noflusher-tags-and-peewee-billboards/ (térképnégyzetes keresztellenőrzés mindkét kategóriára)
+
+## Mechanika (több forrás egybehangzóan)
+
+- No Flusher: világoskék, áthúzott vécét ábrázoló krétajelek járdán/úttesten/aknafedélen; a WAiNK „Utility Markings” néven ismeri fel őket. Bármelyik 10 beszkennelése után csoportos üzenet hív a Portside Lane melletti rejtekhelyre (kulcskód: 8554013), onnan Andrew Node Starfish Island-i garázsába, ahol a Truffade Thrax áll (nyomkövető nélkül; regisztráció $70 000). Mind a 15 beleszámít a 100 WAiNK-szkennelésbe (You WAiNKer! trófea, 100%).
+- Peewees: négy rózsaszín Mr Enigma × Peewees óriásplakát autópályák mellett; csak a rózsaszín felület szkennelhető (Vice-Dale és Mariana: nyugati, Lummox és Leonard: északi oldal). Minden szkennelés után Chicken Challenge-üzenet jön; a négy képen eltakart betűk a BELVILLE szót adják ki. A belville-i Peewees üzletvezetője adja át a Mr Enigma × Peewees sapkát és pólót Jasonnak és Luciának is.
+- Szkennelés mindkét kategóriában gyalog: D-pad felfelé hosszan nyitja a WAiNK-ot, R1/RB hosszan szkennel.
+
+## Eltérések a források között
+
+- **Sorrend/számozás:** a játék menüje egyiket sem számozza, ezért minden guide más sorrendet használ (pl. Neon Atlas és Hold to Reset Ocean Beach-csel kezd, GTA Playbook délről északra halad, TechWiser a Mariana-plakátot teszi elsőnek). A kalauz a LeonidaGaming/GTA6Guides/GTA6Base által közösen használt IGN/PowerPyx-számozást követi mindkét kategóriában; a Peeweesnél ez egybeesik a GTA6PlayerTools útvonal-sorrendjével is (Lummox a 3., Leonard a 4. – néhány lista felcseréli őket).
+- **Régi darabszám:** egy régebbi PowerPyx-index 23 No Flusher jelet mutatott; az IGN és a PowerPyx saját jeloldala is 15-öt közöl, a kalauz ezt követi. Egy térképoldal két további (belső téri) jelet is jelöl; ezek nem részei a WAiNK-listának.
+- **No Flusher feloldása:** egyes források szerint a jelek a WAiNK megszerzése után bármikor szkennelhetők, mások szerint csak Cal csoportos üzenete után (3. fejezet, egyes beszámolók szerint akár az 5. fejezet eleje), addig a WAiNK IT szürke és a menüben lakat látszik. A kalauz a leírásokban ezt nem állítja tényként tételenként; integráláskor érdemes a kategória-bevezetőben jelezni.
+- **Csoportos üzenet:** ki és mikor ad hozzá a chathez, eltér (Cal az első jel után / CantCloneThis89 a tizedik után); a rejtekhely kódjában egy forrás 85540133-at ír, a többség és a GTA Boss szerint ez elírás, a kód 8554013.
+- **Tíz jel után:** egyes beszámolók szerint a maradék jelek a rejtekhely megnyitása után már nem szkennelhetők; mivel 100/108 elég a trófeához, ez nem akadály, de a 15/15-re törekvőknek érdemes előbb mindet összeszedni.
+- **Peewees Mariana-helyszín:** a Richardson Hunting Supplieshez képest a többség keletre, a Push Square nyugatra teszi a plakátot; a kalauz a többségi (keleti) változatot közli, a területet Grassrivers/Big Pine néven adja meg (Polygon szerint technikailag Big Pine).
+- **Peewees jutalom:** a sapka+póló viselésével a Peewees-ételek egyes források szerint ingyenesek, mások szerint csak kedvezményesek; a kalauz a leírásban csak a ruhadarabokat közli biztosként.
+- **Térképjelölők:** mind a 19 tétel a déli térképrészleten (Hamlet, Pelican Valley, Key Lento, Maroon Key) kívül van, ezért mindenhol `outside: true`, a jelölő a térkép szélén csak az irányt mutatja (Vice Beach/Vice City északkeletre, Grassrivers északra, Mount Kalaga messze északra, Waning Sands északkeletre), a pontos helyet a kártya leírása adja. A jelölők a landmarks.json meglévő jelölőihez kalibrált becslések.
+
+## Képek (játékbeli képek, Rockstar Games tulajdon; webp, minőség 72)
+
+Összegyűjtve: 2026-12-29. Mind a 19 kép valós, az adott tételt mutató játékbeli képernyőkép a Hold to Reset útmutatóiból (forrásoldalak: https://holdtoreset.com/gta-6-no-flusher-tags-all-15-locations/ és https://holdtoreset.com/where-to-find-all-peewees-billboards-in-gta-6/ ). **Kivétel/figyelmeztetés:** a forrásképek 1024×576 px-es kompozitok – bal felük a játék térképe a jelölővel, jobb felük a helyszíni játékkép –, és a kalauzba ebben a formában, 1178×662 px-re (1,15×) méretezve kerültek, mert tisztán helyszíni, egyértelműen beazonosítható képet tételenként csak ez a forrás adott; a GTA Playbook képei 640×360 px-esek és rózsaszín körrel jelöltek. Kontaktlapon szemrevételezve 2026-12-29-én: minden kép a megnevezett jelet/plakátot mutatja (a krétajel a jobb oldali félképen, a plakátok rózsaszín felülete jól látszik; a Lummox- és Leonard-plakát éjszakai, kivilágított). Vízjel egyik képen sincs; a térképfél a játék saját felülete. Ha az integráláskor tiszta, térkép nélküli kép kell, a jobb félkép kivágható (512×576 px, álló formátum), vagy új forrásból pótolandó.
+
+| # | Tétel | Fájl | Kép URL |
+|---|---|---|---|
+| NF 1 | High Tide Hotel Tag (Vice-Dale, Washington Beach) | `images/01-high-tide-hotel.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01131341/gta-6-high-tide-hotel-no-flush-marking-location-1024x576.jpg |
+| NF 2 | Maritime Court Tag (Vice-Dale, Ocean Beach) | `images/02-maritime-court.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01131904/gta-6-maritime-court-luxury-apartments-no-flush-marking-location-1024x576.jpg |
+| NF 3 | Portside Lane Tag (Vice-Dale, Ocean Beach) | `images/03-portside-lane.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01133122/gta-6-portside-lane-no-flush-marking-location-1024x576.jpg |
+| NF 4 | The Banana Hole Tag (Vice-Dale, Ocean Beach) | `images/04-banana-hole.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01133434/gta-6-the-banana-hole-no-flush-marking-location-1024x576.jpg |
+| NF 5 | Fuji Kitchen Tag (Vice-Dale, Ocean Beach) | `images/05-fuji-kitchen.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01133809/gta-6-fuji-kitchen-no-flush-marking-location-1024x576.jpg |
+| NF 6 | Mariposa Avenue Tag (Vice-Dale, Washington Beach) | `images/06-mariposa-avenue.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01134356/gta-6-mariposa-avenue-no-flush-marking-location-1024x576.jpg |
+| NF 7 | Positano Towers Tag (Vice-Dale, Ocean Beach) | `images/07-positano-towers.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01140223/gta-6-positano-towers-no-flush-marking-location-1024x576.jpg |
+| NF 8 | Hotel Sapphire Tag (Vice-Dale, Oldby Island) | `images/08-hotel-sapphire.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01152644/gta-6-hotel-sapphire-no-flush-marking-location-1024x576.jpg |
+| NF 9 | Luxx Artemis Heights Tag (Vice-Dale, Ocean Beach) | `images/09-luxx-artemis-heights.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01145540/gta-6-luxx-artemis-heights-no-flush-marking-location-1024x576.jpg |
+| NF 10 | Hathaway Apartments Tag (Vice-Dale, Ocean Beach) | `images/10-hathaway-apartments.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01145824/gta-6-hathway-apartments-no-flush-marking-location-1024x576.jpg |
+| NF 11 | Jollies Tag (Vice-Dale, Ocean Beach) | `images/11-jollies.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01150207/gta-6-jollies-no-flush-marking-location-1024x576.jpg |
+| NF 12 | Tootsie Katz Tag (Vice-Dale, Ocean Beach) | `images/12-tootsie-katz.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01150627/gta-6-tootise-katz-shrimp-house-no-flush-marking-location-1024x576.jpg |
+| NF 13 | Sea Scoop Cafe Tag (Vice-Dale, Washington Beach) | `images/13-sea-scoop-cafe.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01152118/gta-6-sea-scoop-coffee-shop-no-flush-marking-location-1024x576.jpg |
+| NF 14 | Wash Haus Tag (Vice-Dale, Washington Beach) | `images/14-wash-haus.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01152459/gta-6-wash-haus-no-flush-marking-location-1024x576.jpg |
+| NF 15 | Bean Machine Tag (Vice-Dale, Ocean Beach) | `images/15-bean-machine.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/12/01151318/gta-6-bean-machine-no-flush-marking-location-1024x576.jpg |
+| P 1 | Vice-Dale Billboard (Balsero) | `images/01-vice-dale-billboard.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/11/28091652/gta-6-vice-dale-county-pee-wee-billboard-location-1024x576.jpg |
+| P 2 | Mariana County Billboard (Grassrivers, Big Pine) | `images/02-mariana-billboard.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/11/28091830/gta-6-mariana-county-billboard-location-1024x576.jpg |
+| P 3 | Lummox County Billboard (Mount Kalaga Nemzeti Park) | `images/03-lummox-billboard.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/11/28093904/gta-6-lummox-county-billboard-location-1024x576.jpg |
+| P 4 | Leonard County Billboard (Waning Sands) | `images/04-leonard-billboard.webp` | https://cdn.holdtoreset.com/wp-content/uploads/2026/11/28092727/gta-6-leonard-county-billboard-location-1024x576.jpg |
+
+
+### chunks/flamingos-a/system.md
+
+# Cocaine Flamingos – a gyűjthető rendszer
+
+Ellenőrizve: 2026-12-29. A magyar szöveg eredeti megfogalmazás; a tények az alul
+felsorolt útmutatók legalább két független forrásból való összevetésén alapulnak.
+
+## Lényeg
+
+- **Összesen 125** Cocaine Flamingo van Leonidában, mind az öt megyében:
+  Mariana 37, Vice-Dale 39, Kelly 19, Lummox 17, Leonard 13.
+- Rózsaszín műanyag kerti flamingók, amelyekbe kokaincsomag van rejtve.
+  A valódi példány csőre **fekete-fehér** (fekete csőr fehér heggyel); a
+  dísznek álló példányok csőre **fekete-sárga**, azok nem törnek szét és
+  nem számítanak. Sok helyen egyetlen valódi áll egy csapat dísz között.
+- **Gyűjtés:** lődd meg a flamingó testét (bármilyen lőfegyver jó, nem kell
+  a fejet eltalálni). Széttörik, és kokaincsomagot ejt. Egyes útmutatók
+  szerint közelről rúgással/közelharcfegyverrel is széttörhető, a többség
+  a lövést adja meg biztos módszerként; elérhetetlen helyen (tető, víz,
+  párkány) mindenképpen lőni kell.
+- A számláló a széttörés pillanatában nő; a csomag felvétele nem kötelező
+  a gyűjteményhez, csak a pénzhez kell.
+- **Nyomkövetés:** Progress → Collections → Exploration → Cocaine Flamingos.
+  A bejegyzés csak az első széttört flamingó után jelenik meg. A játék
+  térképen nem jelöli őket, és azt sem mutatja, melyikeket törted már szét,
+  ezért érdemes listán pipálni.
+- **Fókusz (Focus):** L3 + R3 (LS + RS) – a valódi flamingó rózsaszínen
+  világít, a díszek szürkék maradnak. Sötétben és nagy csapatban ez a
+  leggyorsabb megkülönböztetés.
+
+## Jutalom és érték
+
+- Minden széttört flamingó **1–3 fél téglányi kokaint** (Half Brick Cocaine)
+  ejt. Felvételkor a játék a legjobb elérhető orgazdaár szerinti értéket
+  mutatja: az 1. fejezetben, Tyrone elérhetősége előtt téglánként **+$200**,
+  később Tyrone-nál **+$600** (egyes források 600–800 dollárt adnak meg).
+- Eladási árak téglánként, orgazdánként (a források többsége szerint):
+  Brian Heder kb. $120–160, Donnie Carter $200, Dunk Porter $200,
+  Yasmani Cabrera $400, Tyrone Russo $600 (La Perle, a 3. fejezettől).
+  Érdemes a téglákat Tyrone-ig félretenni.
+- Az eladás a **Narcotics Fenced** statisztikába is beleszámít, amelyből
+  100 000 dollárnyi eladott narkotikum kell a 100%-hoz.
+- **50 széttört flamingó:** feloldja az **Inflatable Flamingo** csalást
+  (óriási felfújható flamingót idéz). A csalások csak a történet befejezése
+  után használhatók, de az előtte széttört flamingók is számítanak; csalás
+  használata után nem lehet menteni, ezért előtte ments.
+- **100 széttört flamingó:** teljesíti a Cocaine Flamingos sort a 100%-os
+  listán (ez vezet az A Long Road trófeához). Külön flamingós trófea nincs.
+- A maradék 25 opcionális; a teljes 125-ért nem jár külön jutalom.
+
+## 100% és kihagyhatóság
+
+- A 100%-hoz **bármelyik 100** elég a 125-ből, a legnehezebbek kihagyhatók.
+- **Nem kihagyható (nem missable):** a történet után szabad kóborlásban is
+  mind megtalálható, nem tűnnek el.
+- Legsűrűbb helyek: Belpoint szigete 10, Port Gellhorn 10, a Meerwunder
+  roncsa és a Featherstone Islands 8, Waning Sands 6, Ambrosia 6,
+  Watson Bay 6, Capri 6, Key Lento 5, a balserói bolhapiac 4–5.
+
+## Számozás (fontos az A és B rész egyezéséhez)
+
+A kalauz a megyénkénti kanonikus listát követi, amely a PowerPyx
+útmutatójából származik, és amelyet az openleonida, a gtaplaybook, a
+neonatlasguide, a gtaculture és a games.gg is ugyanígy számoz:
+
+- **1–37 Mariana County** (ez a csomag eleje),
+- **38–76 Vice-Dale County** (ebből 38–63 ebben a csomagban, 64–76 a B részben),
+- 77–95 Kelly County (Ambrosia 90–95 Kellyhez sorolva),
+- 96–108 Leonard County,
+- 109–125 Lummox County.
+
+A B rész (64–125) ugyanezt a számozást használja, tehát a két csomag
+hézag nélkül összeilleszthető.
+
+## Eltérések a források között
+
+- Egy régebbi térképes cikk 133 flamingót említ; a játékbeli 100%-os
+  követelmény és minden ellenőrzött lista 125-öt ad, a kalauz ezt követi.
+- Az 1. flamingó épületjelölése egy forrásnál B-207, a többségnél D-207;
+  a kalauz a D-207 alakot használja.
+- A 15–21. tételek sorrendje egy forrásnál (chatexploded) eltér: ott a
+  grassriversi barlang a 15., és a Watson Bay-i tételek csúsznak utána.
+  A kanonikus (PowerPyx/openleonida/neonatlasguide/gtaplaybook) sorrendben
+  a 15–20. Watson Bay, a 21. a barlang; a kalauz ezt követi.
+- Belpointon belül egy forrás a világítótornyot teszi 30.-nak és a kis
+  fehér házat 31.-nek; a kanonikus sorrend 29. nagy fehér ház, 30. kis
+  fehér ház, 31. világítótorony.
+- A 38. tétel gátját egyesek „jobbról a hatodik alsó sor”, mások „nyugatról
+  a nyolcadik gát” néven adják meg; ugyanarról a csatornagátról van szó.
+- Az 57. tételt több lista a narancssárga sátrak keleti oldalára teszi,
+  egy részletes leírás és a helyszíni kép a móló sétányának pálmaágyását
+  mutatja; a kalauz az utóbbit közli.
+- Az 53. tételnél egyes leírások hátsó garázsajtó betörését, mások nyitott
+  redőnyt említenek; a kalauz a folyóparti bejáratot adja meg.
+- A széttörés módjánál a többség csak lövést ír, néhány útmutató rúgást/
+  közelharcot is megenged; a kalauz a lövést adja meg biztos módszerként.
+- A téglánkénti érték egyszerűsített leírásokban egységes $200-ként szerepel;
+  a részletes források orgazda- és fejezetfüggő árat adnak (lásd fent).
+- Ambrosia megyéje: a többség Kelly Countyhoz sorolja (így a B rész is),
+  egy forrás fejlécében Leonard County alatt szerepel, azonos számozással.
+- Egy útvonal-alapú lista (gtahowto) teljesen más, saját sorrendben számoz
+  1-től 125-ig (a Keys felől Flamingo Islandig); a kalauz nem azt követi,
+  de helyszín-keresztellenőrzésre használta.
+
+## Források
+
+- https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/ (kanonikus számozás, képek)
+- https://openleonida.com/guides/gta-vi-cocaine-flamingos-locations/ (részletes helyszínek)
+- https://gtaplaybook.com/gta6/answers/cocaine-flamingos/ (érték, orgazdák, térképek)
+- https://neonatlasguide.com/guides/gta-6-cocaine-flamingos/ (rendszer, megyei bontás)
+- https://chatexploded.com/guides/cocaine-flamingos/ (keresztellenőrzés, reprezentatív képek)
+- https://gtaculture.com/collectibles/gta-6-cocaine-flamingos (számozás, klaszterek)
+- https://games.gg/grand-theft-auto-vi/guides/all-cocaine-flamingo-locations-in-gta-6/ (megyei bontás, csalás)
+- https://gtahowto.com/gta6/all-125-cocaine-flamingo-locations-in-gta-6-every-flamingo-in-order (eltérő útvonal-számozás, keresztellenőrzés)
+- https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-117 (orgazdaárak; a 28–30. tétel képei)
+
+
+### chunks/flamingos-a/SOURCES-note.md
+
+# Forrásjegyzet – Cocaine Flamingos A rész (1–63)
+
+Ellenőrizve: 2026-12-29. A magyar leírások eredeti megfogalmazásúak, nem más
+oldalak szövegének átvételei. Nem hivatalos rajongói kalauz; a Grand Theft
+Auto VI és a játékképek a Rockstar Games tulajdonai.
+
+## Számozás és keresztellenőrzés
+
+A számozás a megyénkénti kanonikus listát követi (PowerPyx eredetű):
+1–37 Mariana, 38–76 Vice-Dale, 77–95 Kelly, 96–108 Leonard, 109–125 Lummox.
+Ez a csomag az 1–63. tételeket tartalmazza (Mariana 37 + Vice-Dale 26);
+a B rész 64-től folytatja ugyanezzel a számozással. Minden helyszínt legalább
+két független forrásból ellenőriztünk; a részletes helyleírás alapja az
+openleonida, a számozásé és a képeké a PowerPyx, keresztellenőrzés:
+neonatlasguide, gtaplaybook, chatexploded, gtaculture, games.gg, gtahowto
+(utóbbi saját útvonal-számozással, csak helyszín-egyeztetésre).
+
+- https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/
+- https://openleonida.com/guides/gta-vi-cocaine-flamingos-locations/
+- https://gtaplaybook.com/gta6/answers/cocaine-flamingos/
+- https://neonatlasguide.com/guides/gta-6-cocaine-flamingos/
+- https://chatexploded.com/guides/cocaine-flamingos/
+- https://gtaculture.com/collectibles/gta-6-cocaine-flamingos
+- https://games.gg/grand-theft-auto-vi/guides/all-cocaine-flamingo-locations-in-gta-6/
+- https://gtahowto.com/gta6/all-125-cocaine-flamingo-locations-in-gta-6-every-flamingo-in-order
+- https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-116
+- https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-117
+- https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-119
+
+## Eltérések
+
+Lásd részletesen a `system.md` „Eltérések a források között” szakaszát.
+A legfontosabbak: összesen 125 (nem 133); D-207 (nem B-207); a 15–21.
+sorrendje a kanonikus lista szerint (15–20 Watson Bay, 21 barlang);
+Belpoint 29/30/31 = nagy ház / kis ház / világítótorony; az 57. tétel
+helye a móló sétánya (nem a narancssárga sátrak); a tégla értéke
+orgazda- és fejezetfüggő ($200–600), nem egységes $200; Ambrosia
+Kelly County (a B résszel egyezően).
+
+## Képek
+
+Lefedettség: **63/63** tételhez valódi, az adott flamingó helyszínén készült
+játékbeli kép tartozik, 1280 px széles webp, minőség 72, kontaktlapon
+szemrevételezve 2026-12-29-én. A JSON `image` mezője `flamingos/NNN.webp`
+alakú; a fájlok ebben a csomagban `images/NNN.webp` néven vannak.
+
+- 1–27. és 31–63.: PowerPyx helyszíni képernyőképei (a fenti oldalról;
+  tételenként az alábbi táblázat szerint). **Figyelem:** a képeken alul
+  középen „POWERPYX.COM” vízjel látszik – ez a forrás saját jelölése,
+  nem távolítottuk el. Az integráláskor érdemes eldönteni, maradhat-e.
+- 28–30.: a PowerPyx ezekhez csak térképképet közöl, ezért a gta-maps.com
+  azonos helyszínekről készült képeit használtuk (a saját számozásukban
+  119/117/116; leírás alapján egyeztetve: délkeleti dokk / nagy fehér ház /
+  kis fehér ház). Ezeken jobb felül kisebb „GTA-MAPS.COM” vízjel van.
+- Reprezentatív képek (nem tételhez kötve, a rendszer bemutatására):
+  - `images/representative-1.webp` – fekete-fehér csőrű valódi flamingó
+    díszek között egy előkertben. Forrás: https://chatexploded.com/img/flamingos/lawn.jpg
+    (oldal: https://chatexploded.com/guides/cocaine-flamingos/)
+  - `images/representative-2.webp` – Jason egy flamingóra céloz a
+    Cottonmouth Lake melletti tábornál (a 12. tétel környéke).
+    Forrás: https://chatexploded.com/img/flamingos/island.jpg
+
+| # | Fájl | Kép forrása |
+|---|---|---|
+| 1 | `images/001.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-4.jpg |
+| 2 | `images/002.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-7.jpg |
+| 3 | `images/003.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-13.jpg |
+| 4 | `images/004.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-14.jpg |
+| 5 | `images/005.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-17.jpg |
+| 6 | `images/006.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-20.jpg |
+| 7 | `images/007.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-23.jpg |
+| 8 | `images/008.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-26.jpg |
+| 9 | `images/009.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-29.jpg |
+| 10 | `images/010.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-32.jpg |
+| 11 | `images/011.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-35.jpg |
+| 12 | `images/012.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-38.jpg |
+| 13 | `images/013.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-43.jpg |
+| 14 | `images/014.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-44.jpg |
+| 15 | `images/015.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-101.jpg |
+| 16 | `images/016.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-47.jpg |
+| 17 | `images/017.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-50.jpg |
+| 18 | `images/018.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-53.jpg |
+| 19 | `images/019.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-56.jpg |
+| 20 | `images/020.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-59.jpg |
+| 21 | `images/021.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-63.jpg |
+| 22 | `images/022.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-66.jpg |
+| 23 | `images/023.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-69.jpg |
+| 24 | `images/024.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-72.jpg |
+| 25 | `images/025.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-75.jpg |
+| 26 | `images/026.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-78.jpg |
+| 27 | `images/027.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-81.jpg |
+| 28 | `images/028.webp` | https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-119 (og:image, w1280) |
+| 29 | `images/029.webp` | https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-117 (og:image, w1280) |
+| 30 | `images/030.webp` | https://www.gta-maps.com/gta-6/leonida/collectibles/cocaine-flamingos/cocaine-flamingo-116 (og:image, w1280) |
+| 31 | `images/031.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-91.jpg |
+| 32 | `images/032.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-94.jpg |
+| 33 | `images/033.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-110.jpg |
+| 34 | `images/034.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-111.jpg |
+| 35 | `images/035.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-112.jpg |
+| 36 | `images/036.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-97.jpg |
+| 37 | `images/037.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-98.jpg |
+| 38 | `images/038.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-115.jpg |
+| 39 | `images/039.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-118.jpg |
+| 40 | `images/040.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-121.jpg |
+| 41 | `images/041.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-124.jpg |
+| 42 | `images/042.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-127.jpg |
+| 43 | `images/043.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-130.jpg |
+| 44 | `images/044.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-133.jpg |
+| 45 | `images/045.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-136.jpg |
+| 46 | `images/046.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-139.jpg |
+| 47 | `images/047.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-142.jpg |
+| 48 | `images/048.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-145.jpg |
+| 49 | `images/049.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-146.jpg |
+| 50 | `images/050.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-149.jpg |
+| 51 | `images/051.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-152.jpg |
+| 52 | `images/052.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-155.jpg |
+| 53 | `images/053.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-159.jpg |
+| 54 | `images/054.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-162.jpg |
+| 55 | `images/055.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-165.jpg |
+| 56 | `images/056.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-168.jpg |
+| 57 | `images/057.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-171.jpg |
+| 58 | `images/058.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-174.jpg |
+| 59 | `images/059.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-178.jpg |
+| 60 | `images/060.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-181.jpg |
+| 61 | `images/061.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-184.jpg |
+| 62 | `images/062.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-187.jpg |
+| 63 | `images/063.webp` | https://www.powerpyx.com/wp-content/uploads/gta6-cocaine-flamino-location-232.jpg |
+
+### chunks/flamingos-b/SOURCES-note.md
+
+# Forrásjegyzet – Cocaine Flamingos 64–125
+
+Ellenőrizve: 2026-12-29.
+
+## Lista-sorrend (kanonikus)
+
+A PowerPyx megyénkénti sorrendjét követjük (Mariana 1–37, Vice-Dale 38–76,
+Kelly 77–95, Leonard 96–108, Lummox 109–125), mert ezzel egyezik a legtöbb
+független teljes lista:
+
+- PowerPyx, „GTA 6 All Cocaine Flamingo Locations”:
+  https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/
+- Guías GTA 6, „GTA 6 Cocaine Flamingos: All 125 Locations” (2026-12-09):
+  https://guiasgta6.com/en/guides/gta-6-cocaine-flamingos-locations/
+- SixLore / GTA 6 Hub, „GTA 6 cocaine flamingo locations: all 125” (2026-12-22):
+  https://sixlore.com/guides/gta-6-cocaine-flamingo-locations
+- GTA6Guide66, „GTA 6 Cocaine Flamingos: All 125 Locations & Route to 100”
+  (kifejezetten PowerPyx-számozás): https://gta6guide66.com/collectibles/cocaine-flamingos/
+
+Minden 64–125. tétel helyszínét legalább a PowerPyx + Guías GTA 6 +
+SixLore listákban ellenőriztük; a három lista ebben a tartományban
+tételenként egyezik. A magyar leírások saját megfogalmazásúak.
+
+## Varrat (60–66) az 1–63-as chunk ellenőrzéséhez
+
+- 60 – Balsero: bolhapiac, polc a külső falhoz vezető folyosón (Crown Jewels-től nyugatra)
+- 61 – Balsero: betonkorlát az út mellett, Zotico's-tól délre
+- 62 – Rockridge: folyópart, Salon Belle-től nyugatra
+- 63 – Rockridge: Dorado Pawn Shop, hátsó folyosó fala
+- 64 – Bayside: Sumerian Hotel, 5. emeleti sakkterasz
+- 65 – Crosstown: üres telek a Cross My Heart Tattoos mögött
+- 66 – Crosstown: üres saroktelek „Eladó” táblával, Jack of Hearts-tól délkeletre
+
+## Eltérések más listáktól
+
+- ChatExploded (https://chatexploded.com/guides/cocaine-flamingos/, ellenőrizve
+  ott 2026-12-26) eltérő számozást használ: a Balsero híd alatti járós
+  flamingót 62-nek teszi, ezért nála 63=Rockridge folyópart, 64=Dorado Pawn
+  Shop, 65=Sumerian Hotel, és a sorrend 70-ig elcsúszik; 71-től újra egyezik.
+  A Grassrivers-barlangot is előbbre teszi (15, szemben a kanonikus 21-gyel),
+  és a Peacock Bay/Southside tételek sorrendje is más (44–47). Ezt a
+  számozást NEM követtük.
+- GTA How To (https://gtahowto.com/gta6/all-125-cocaine-flamingo-locations-in-gta-6-every-flamingo-in-order)
+  saját útvonal-sorrendet használ, több olyan helyszínnel is, amelyek a
+  kanonikus listákban nem szerepelnek így; nem használtuk sorrendként.
+- Apró részleteltérések a kanonikus listák között: 75. tétel területe
+  „Vespucci Island” / „Rialto Islands” néven is szerepel (mi mindkettőt
+  jelöljük); 104. „Lake Leonida” / „North Leonard County”; 88. és 119.
+  tető/konténer teteje távolról is lőhető. A 99/100, 105/106, 107/108,
+  114/115, 121/122 pároknál a források a második tételt az elsőhöz képest
+  adják meg; ezt a leírásokban jelezzük.
+
+## Megye-megoszlás 64–125 (62 tétel)
+
+Vice-Dale 13 (64–76), Kelly 19 (77–95), Leonard 13 (96–108), Lummox 17
+(109–125). Mariana ebben a tartományban nincs.
+
+## Térképjelölők
+
+Mind a 62 helyszín a kalauz déli térképrészletén kívül van
+(`outside: true`), a jelölők a `chunks/landmarks/landmarks.json`
+kalibrációja szerint csak irányt mutatnak (Vice City északkelet,
+Port Gellhorn nyugat, Ambrosia észak, Leonard északkelet, Lummox észak).
+
+## Képek (62/62)
+
+Minden tételhez valós, az adott helyszínen készült játékbeli kép tartozik:
+a GTA6Guide66 oldalon közzétett, PowerPyx-eredetű „Scene” képernyőképek
+(az oldal kreditje: „Location photos · PowerPyx · © Rockstar Games”).
+A képeken a POWERPYX.COM vízjel látható. 1280×720, webp q72.
+Kontaktlapon vizuálisan ellenőrizve 2026-12-29-én; duplikátum nincs.
+
+Forrásoldal: https://gta6guide66.com/collectibles/cocaine-flamingos/
+Eredeti gyűjtemény: https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/
+
+| # | Fájl | Közvetlen kép-URL |
+|---|---|---|
+| 64 | `images/064.webp` | https://gta6guide66.com/assets/locations/032165d52c187fdc.webp |
+| 65 | `images/065.webp` | https://gta6guide66.com/assets/locations/3f39dc681f57a896.webp |
+| 66 | `images/066.webp` | https://gta6guide66.com/assets/locations/66257cbcc87ebbcf.webp |
+| 67 | `images/067.webp` | https://gta6guide66.com/assets/locations/f801d8963fa812a0.webp |
+| 68 | `images/068.webp` | https://gta6guide66.com/assets/locations/c80f901f76cd1a22.webp |
+| 69 | `images/069.webp` | https://gta6guide66.com/assets/locations/8b4fb7360784cf60.webp |
+| 70 | `images/070.webp` | https://gta6guide66.com/assets/locations/54e079ecd66e17a3.webp |
+| 71 | `images/071.webp` | https://gta6guide66.com/assets/locations/e7e6df4e9e5432b8.webp |
+| 72 | `images/072.webp` | https://gta6guide66.com/assets/locations/77e8e930b54e4629.webp |
+| 73 | `images/073.webp` | https://gta6guide66.com/assets/locations/99566f929259baa1.webp |
+| 74 | `images/074.webp` | https://gta6guide66.com/assets/locations/1f26b3e84e6aef02.webp |
+| 75 | `images/075.webp` | https://gta6guide66.com/assets/locations/b16cbcbe14d46bc9.webp |
+| 76 | `images/076.webp` | https://gta6guide66.com/assets/locations/9ae3b57865828d35.webp |
+| 77 | `images/077.webp` | https://gta6guide66.com/assets/locations/1cc1149855d1c98b.webp |
+| 78 | `images/078.webp` | https://gta6guide66.com/assets/locations/cd98659dec507b97.webp |
+| 79 | `images/079.webp` | https://gta6guide66.com/assets/locations/78abcbee9b1473b2.webp |
+| 80 | `images/080.webp` | https://gta6guide66.com/assets/locations/7d67c5f99b923e4c.webp |
+| 81 | `images/081.webp` | https://gta6guide66.com/assets/locations/3f520f0f35c7c109.webp |
+| 82 | `images/082.webp` | https://gta6guide66.com/assets/locations/31b17629c7844a24.webp |
+| 83 | `images/083.webp` | https://gta6guide66.com/assets/locations/41dc74081409bafe.webp |
+| 84 | `images/084.webp` | https://gta6guide66.com/assets/locations/3ae604f06638de5f.webp |
+| 85 | `images/085.webp` | https://gta6guide66.com/assets/locations/51d775c196c112f3.webp |
+| 86 | `images/086.webp` | https://gta6guide66.com/assets/locations/0ca3984c56cdeb28.webp |
+| 87 | `images/087.webp` | https://gta6guide66.com/assets/locations/f6e782415f805bfd.webp |
+| 88 | `images/088.webp` | https://gta6guide66.com/assets/locations/f6179f9dbd07573e.webp |
+| 89 | `images/089.webp` | https://gta6guide66.com/assets/locations/bc1f321b99306e97.webp |
+| 90 | `images/090.webp` | https://gta6guide66.com/assets/locations/e35f10b304b2891f.webp |
+| 91 | `images/091.webp` | https://gta6guide66.com/assets/locations/4bae3a388b220af1.webp |
+| 92 | `images/092.webp` | https://gta6guide66.com/assets/locations/27b3af4b05fac27f.webp |
+| 93 | `images/093.webp` | https://gta6guide66.com/assets/locations/19aa40731138c2e7.webp |
+| 94 | `images/094.webp` | https://gta6guide66.com/assets/locations/a581eaea09191145.webp |
+| 95 | `images/095.webp` | https://gta6guide66.com/assets/locations/11a3d1efb11e1cf8.webp |
+| 96 | `images/096.webp` | https://gta6guide66.com/assets/locations/c9f2a10104c8a9d7.webp |
+| 97 | `images/097.webp` | https://gta6guide66.com/assets/locations/573ad81d228c11d6.webp |
+| 98 | `images/098.webp` | https://gta6guide66.com/assets/locations/b2e91f31aebaa793.webp |
+| 99 | `images/099.webp` | https://gta6guide66.com/assets/locations/67c2242cf1cd7879.webp |
+| 100 | `images/100.webp` | https://gta6guide66.com/assets/locations/6e369ef87f7cca0c.webp |
+| 101 | `images/101.webp` | https://gta6guide66.com/assets/locations/2b50dc867ed3d681.webp |
+| 102 | `images/102.webp` | https://gta6guide66.com/assets/locations/aace6f41d90f2637.webp |
+| 103 | `images/103.webp` | https://gta6guide66.com/assets/locations/d69de4a9a517cb9e.webp |
+| 104 | `images/104.webp` | https://gta6guide66.com/assets/locations/c842e134db5fceff.webp |
+| 105 | `images/105.webp` | https://gta6guide66.com/assets/locations/a7dcb532ac34615f.webp |
+| 106 | `images/106.webp` | https://gta6guide66.com/assets/locations/d3b821b51f2ecfb5.webp |
+| 107 | `images/107.webp` | https://gta6guide66.com/assets/locations/65776148d203d948.webp |
+| 108 | `images/108.webp` | https://gta6guide66.com/assets/locations/a324f9ab3b5283f5.webp |
+| 109 | `images/109.webp` | https://gta6guide66.com/assets/locations/cd5b7f6c28f0ae31.webp |
+| 110 | `images/110.webp` | https://gta6guide66.com/assets/locations/d1fa968ec5f0c301.webp |
+| 111 | `images/111.webp` | https://gta6guide66.com/assets/locations/04ba65f622a9b476.webp |
+| 112 | `images/112.webp` | https://gta6guide66.com/assets/locations/39b7d3c3b2e21065.webp |
+| 113 | `images/113.webp` | https://gta6guide66.com/assets/locations/0a7951e03b9727e7.webp |
+| 114 | `images/114.webp` | https://gta6guide66.com/assets/locations/67d793bc664b078a.webp |
+| 115 | `images/115.webp` | https://gta6guide66.com/assets/locations/dd5ced9acfd01bf1.webp |
+| 116 | `images/116.webp` | https://gta6guide66.com/assets/locations/0c00cada8186b4ba.webp |
+| 117 | `images/117.webp` | https://gta6guide66.com/assets/locations/b85945b780db96b6.webp |
+| 118 | `images/118.webp` | https://gta6guide66.com/assets/locations/14e94dbc8380948e.webp |
+| 119 | `images/119.webp` | https://gta6guide66.com/assets/locations/756371622e83ee4c.webp |
+| 120 | `images/120.webp` | https://gta6guide66.com/assets/locations/0a95b41dd86bc747.webp |
+| 121 | `images/121.webp` | https://gta6guide66.com/assets/locations/eaafff267823e56e.webp |
+| 122 | `images/122.webp` | https://gta6guide66.com/assets/locations/6056b7058fd47d43.webp |
+| 123 | `images/123.webp` | https://gta6guide66.com/assets/locations/299371c666348ab8.webp |
+| 124 | `images/124.webp` | https://gta6guide66.com/assets/locations/7f2b1d2b722d5290.webp |
+| 125 | `images/125.webp` | https://gta6guide66.com/assets/locations/19056556a3c72e26.webp |
+
