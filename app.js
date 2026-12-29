@@ -1,0 +1,693 @@
+(function () {
+  'use strict';
+
+  function init(root) {
+    if (!root || root.dataset.lkReady === '1') return;
+    root.dataset.lkReady = '1';
+
+    var missions = [];
+    try {
+      missions = JSON.parse(root.querySelector('#lk-missions-json').textContent || '[]');
+    } catch (e) {
+      missions = [];
+    }
+
+    var storageKey = 'leonida-kalauz-progress-v1';
+    var stepsKey = 'leonida-kalauz-steps-v1';
+    var done = {};
+    var checkedSteps = {};
+    try { done = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (e) { done = {}; }
+    try { checkedSteps = JSON.parse(localStorage.getItem(stepsKey) || '{}') || {}; } catch (e) { checkedSteps = {}; }
+
+    var eggsKey = 'leonida-kalauz-easter-eggs-v1';
+    var foundEggs = {};
+    try { foundEggs = JSON.parse(localStorage.getItem(eggsKey) || '{}') || {}; } catch (e) { foundEggs = {}; }
+    var eggCat = 'all';
+    var eggQuery = '';
+
+    var collectKey = 'leonida-kalauz-collectibles-v1';
+    var foundCollect = {};
+    try { foundCollect = JSON.parse(localStorage.getItem(collectKey) || '{}') || {}; } catch (e) { foundCollect = {}; }
+    var collectCounty = 'all';
+    var collectStatus = 'all';
+    var collectQuery = '';
+
+    var character = 'all';
+    var status = 'all';
+    var query = '';
+
+    function save() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(done));
+        localStorage.setItem(stepsKey, JSON.stringify(checkedSteps));
+        localStorage.setItem(eggsKey, JSON.stringify(foundEggs));
+        localStorage.setItem(collectKey, JSON.stringify(foundCollect));
+      } catch (e) {}
+    }
+
+    function normalize(text) {
+      return (text || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function nextMission() {
+      for (var i = 0; i < missions.length; i++) {
+        if (!done[missions[i].id]) return missions[i];
+      }
+      return null;
+    }
+
+    function refreshProgress() {
+      var count = missions.filter(function (m) { return !!done[m.id]; }).length;
+      var percent = missions.length ? Math.round((count / missions.length) * 100) : 0;
+      var next = nextMission();
+      root.querySelector('#lk-progress-bar').style.width = percent + '%';
+      root.querySelector('#lk-progress-label').textContent = count + ' / ' + missions.length + ' küldetés kész · ' + percent + '%';
+      root.querySelector('#lk-next-title').textContent = next ? (next.num + '. ' + next.title) : 'Mind a ' + missions.length + ' küldetés kész! 🎉';
+      var nextBtn = root.querySelector('#lk-next-btn');
+      nextBtn.textContent = next ? 'Következő küldetés megnyitása' : 'Első küldetés újra megnyitása';
+      nextBtn.dataset.openMission = next ? next.id : (missions[0] && missions[0].id);
+
+      root.querySelectorAll('[data-mission-card]').forEach(function (card) {
+        var id = card.dataset.missionCard;
+        var isDone = !!done[id];
+        card.classList.toggle('is-done', isDone);
+        card.classList.toggle('is-next', !!next && next.id === id);
+        var badge = card.querySelector('.lk-done-badge');
+        if (badge) badge.hidden = !isDone;
+      });
+
+      root.querySelectorAll('[data-toggle-done]').forEach(function (btn) {
+        var isDone = !!done[btn.dataset.toggleDone];
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        btn.textContent = isDone ? '✓ Kész — visszavonom' : 'Késznek jelölöm';
+      });
+    }
+
+    function refreshEggs() {
+      var cards = root.querySelectorAll('[data-egg-card]');
+      var count = 0;
+      cards.forEach(function (card) {
+        var isFound = !!foundEggs[card.dataset.eggCard];
+        if (isFound) count++;
+        card.classList.toggle('is-done', isFound);
+        var badge = card.querySelector('.lk-done-badge');
+        if (badge) badge.hidden = !isFound;
+      });
+      var percent = cards.length ? Math.round((count / cards.length) * 100) : 0;
+      var bar = root.querySelector('#lk-eggs-progress-bar');
+      var label = root.querySelector('#lk-eggs-progress-label');
+      if (bar) bar.style.width = percent + '%';
+      if (label) label.textContent = count + ' / ' + cards.length + ' titok megtalálva · ' + percent + '%';
+      root.querySelectorAll('[data-toggle-found]').forEach(function (btn) {
+        var isFound = !!foundEggs[btn.dataset.toggleFound];
+        btn.setAttribute('aria-pressed', isFound ? 'true' : 'false');
+        btn.textContent = isFound ? '✓ Megtalálva — visszavonom' : 'Megtaláltam';
+      });
+    }
+
+    function applyEggFilters() {
+      var visible = 0;
+      root.querySelectorAll('[data-egg-card]').forEach(function (card) {
+        var cats = (card.dataset.cats || '').split(' ');
+        var matchesCat = eggCat === 'all' || cats.indexOf(eggCat) !== -1;
+        var matchesQuery = !eggQuery || normalize(card.dataset.search).indexOf(normalize(eggQuery)) !== -1;
+        var show = matchesCat && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      var empty = root.querySelector('#lk-eggs-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    function refreshCollect() {
+      var cards = root.querySelectorAll('[data-collect-card]');
+      var count = 0;
+      cards.forEach(function (card) {
+        var isFound = !!foundCollect[card.dataset.collectCard];
+        if (isFound) count++;
+        card.classList.toggle('is-done', isFound);
+        var badge = card.querySelector('.lk-done-badge');
+        if (badge) badge.hidden = !isFound;
+      });
+      var percent = cards.length ? Math.round((count / cards.length) * 100) : 0;
+      var bar = root.querySelector('#lk-collect-progress-bar');
+      var label = root.querySelector('#lk-collect-progress-label');
+      if (bar) bar.style.width = percent + '%';
+      if (label) label.textContent = count + ' / ' + cards.length + ' megvan · ' + percent + '%';
+      root.querySelectorAll('[data-toggle-collect]').forEach(function (btn) {
+        var isFound = !!foundCollect[btn.dataset.toggleCollect];
+        btn.setAttribute('aria-pressed', isFound ? 'true' : 'false');
+        btn.textContent = isFound ? '✓ Megvan — visszavonom' : 'Megvan';
+      });
+    }
+
+    function applyCollectFilters() {
+      var visible = 0;
+      root.querySelectorAll('[data-collect-card]').forEach(function (card) {
+        var matchesCounty = collectCounty === 'all' || card.dataset.county === collectCounty;
+        var isFound = !!foundCollect[card.dataset.collectCard];
+        var matchesStatus = collectStatus === 'all' || (collectStatus === 'done' ? isFound : !isFound);
+        var matchesQuery = !collectQuery || normalize(card.dataset.search).indexOf(normalize(collectQuery)) !== -1;
+        var show = matchesCounty && matchesStatus && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      var empty = root.querySelector('#lk-collect-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    function applyFilters() {
+      var visible = 0;
+      root.querySelectorAll('[data-mission-card]').forEach(function (card) {
+        var id = card.dataset.missionCard;
+        var matchesCharacter = character === 'all' || card.dataset.character === character || (card.dataset.character === 'Közös' && (character === 'Jason' || character === 'Lucia'));
+        var matchesStatus = status === 'all' || (status === 'done' ? !!done[id] : !done[id]);
+        var matchesQuery = !query || normalize(card.dataset.search).indexOf(normalize(query)) !== -1;
+        var show = matchesCharacter && matchesStatus && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      root.querySelector('#lk-empty').hidden = visible !== 0;
+    }
+
+    function refresh() {
+      refreshProgress();
+      applyFilters();
+      refreshEggs();
+      applyEggFilters();
+      refreshCollect();
+      applyCollectFilters();
+    }
+
+
+    // Képek: base64 data URI-k a window.LK_IMAGES térképből, lusta betöltéssel.
+    function hydrateImages(scope) {
+      (scope || root).querySelectorAll('img[data-img]:not([src])').forEach(function (img) {
+        var uri = window.LK_IMAGES && window.LK_IMAGES[img.dataset.img];
+        if (uri) img.src = uri;
+      });
+    }
+    var imgObserver = null;
+    if ('IntersectionObserver' in window) {
+      imgObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var img = entry.target;
+            var uri = window.LK_IMAGES && window.LK_IMAGES[img.dataset.img];
+            if (uri && !img.src) img.src = uri;
+            imgObserver.unobserve(img);
+          }
+        });
+      }, { rootMargin: '600px 0px' });
+      root.querySelectorAll('img[data-img]').forEach(function (img) {
+        if (img.closest('template')) return;
+        imgObserver.observe(img);
+      });
+    } else {
+      hydrateImages(root);
+    }
+    // Fejléc + ikonok azonnal.
+    hydrateImages(root.querySelector('.lk-hero'));
+    var favicon = document.getElementById('lk-favicon');
+    if (favicon && window.LK_IMAGES) favicon.href = window.LK_IMAGES['ui/icon-32'] || '';
+    var touchIcon = document.getElementById('lk-touch-icon');
+    if (touchIcon && window.LK_IMAGES) touchIcon.href = window.LK_IMAGES['ui/icon-180'] || '';
+    var ogMeta = document.querySelector('meta[property="og:image"]');
+    if (!ogMeta) {
+      ogMeta = document.createElement('meta');
+      ogMeta.setAttribute('property', 'og:image');
+      document.head.appendChild(ogMeta);
+    }
+    if (window.LK_IMAGES) ogMeta.setAttribute('content', window.LK_IMAGES['ui/og'] || '');
+
+    var backdrop = root.querySelector('#lk-modal-backdrop');
+    var modalContent = root.querySelector('#lk-modal-content');
+    var lastFocus = null;
+
+    function bindDetail(scope) {
+      scope.querySelectorAll('[data-step-check]').forEach(function (box) {
+        box.checked = !!checkedSteps[box.dataset.stepCheck];
+        box.addEventListener('change', function () {
+          checkedSteps[box.dataset.stepCheck] = box.checked;
+          save();
+        });
+      });
+      var mapBtn = scope.querySelector('[data-toggle-detail-map]');
+      var mapPanel = scope.querySelector('.lk-detail-map');
+      if (mapBtn && mapPanel) {
+        mapBtn.addEventListener('click', function () {
+          var open = mapPanel.hidden;
+          mapPanel.hidden = !open;
+          mapBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          mapBtn.textContent = open ? '🗺️ Térkép összecsukása' : '🗺️ Térkép megnyitása';
+          if (open) mapPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    function openMission(id, openMap) {
+      var template = root.querySelector('#lk-template-' + id);
+      if (!template) return;
+      lastFocus = document.activeElement;
+      modalContent.innerHTML = '';
+      modalContent.appendChild(template.content.cloneNode(true));
+      hydrateImages(modalContent);
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      bindDetail(modalContent);
+      refreshProgress();
+      var modal = root.querySelector('.lk-modal');
+      modal.scrollTop = 0;
+      if (openMap) {
+        var mapBtn = modalContent.querySelector('[data-toggle-detail-map]');
+        if (mapBtn) mapBtn.click();
+      }
+      root.querySelector('#lk-modal-close').focus();
+    }
+
+    function openEgg(id, openMap) {
+      var template = root.querySelector('#lk-egg-template-' + id);
+      if (!template) return;
+      lastFocus = document.activeElement;
+      modalContent.innerHTML = '';
+      modalContent.appendChild(template.content.cloneNode(true));
+      hydrateImages(modalContent);
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      bindDetail(modalContent);
+      refreshEggs();
+      var modal = root.querySelector('.lk-modal');
+      modal.scrollTop = 0;
+      if (openMap) {
+        var mapBtn = modalContent.querySelector('[data-toggle-detail-map]');
+        if (mapBtn) mapBtn.click();
+      }
+      root.querySelector('#lk-modal-close').focus();
+    }
+
+    function openCollect(id, openMap) {
+      var template = root.querySelector('#lk-collect-template-' + id);
+      if (!template) return;
+      lastFocus = document.activeElement;
+      modalContent.innerHTML = '';
+      modalContent.appendChild(template.content.cloneNode(true));
+      hydrateImages(modalContent);
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      bindDetail(modalContent);
+      refreshCollect();
+      var modal = root.querySelector('.lk-modal');
+      modal.scrollTop = 0;
+      if (openMap) {
+        var mapBtn = modalContent.querySelector('[data-toggle-detail-map]');
+        if (mapBtn) mapBtn.click();
+      }
+      root.querySelector('#lk-modal-close').focus();
+    }
+
+    function closeMission() {
+      backdrop.hidden = true;
+      modalContent.innerHTML = '';
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    root.addEventListener('click', function (event) {
+      var gotoBtn = event.target.closest('[data-goto-tab]');
+      if (gotoBtn) {
+        event.preventDefault();
+        var tabBtn = root.querySelector('[data-tab="' + gotoBtn.dataset.gotoTab + '"]');
+        if (tabBtn) tabBtn.click();
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      var openEggBtn = event.target.closest('[data-open-egg]');
+      if (openEggBtn) {
+        event.preventDefault();
+        openEgg(openEggBtn.dataset.openEgg, false);
+        return;
+      }
+      var eggMapBtn = event.target.closest('[data-open-egg-map]');
+      if (eggMapBtn) {
+        event.preventDefault();
+        openEgg(eggMapBtn.dataset.openEggMap, true);
+        return;
+      }
+      var foundBtn = event.target.closest('[data-toggle-found]');
+      if (foundBtn) {
+        event.preventDefault();
+        var eggId = foundBtn.dataset.toggleFound;
+        foundEggs[eggId] = !foundEggs[eggId];
+        if (!foundEggs[eggId]) delete foundEggs[eggId];
+        save();
+        refreshEggs();
+        return;
+      }
+      var openCollectBtn = event.target.closest('[data-open-collect]');
+      if (openCollectBtn) {
+        event.preventDefault();
+        openCollect(openCollectBtn.dataset.openCollect, false);
+        return;
+      }
+      var collectMapBtn = event.target.closest('[data-open-collect-map]');
+      if (collectMapBtn) {
+        event.preventDefault();
+        openCollect(collectMapBtn.dataset.openCollectMap, true);
+        return;
+      }
+      var collectToggleBtn = event.target.closest('[data-toggle-collect]');
+      if (collectToggleBtn) {
+        event.preventDefault();
+        var collectId = collectToggleBtn.dataset.toggleCollect;
+        foundCollect[collectId] = !foundCollect[collectId];
+        if (!foundCollect[collectId]) delete foundCollect[collectId];
+        save();
+        refreshCollect();
+        applyCollectFilters();
+        return;
+      }
+      var openBtn = event.target.closest('[data-open-mission]');
+      if (openBtn) {
+        event.preventDefault();
+        openMission(openBtn.dataset.openMission, false);
+        return;
+      }
+      var mapBtn = event.target.closest('[data-open-map]');
+      if (mapBtn) {
+        event.preventDefault();
+        openMission(mapBtn.dataset.openMap, true);
+        return;
+      }
+      var doneBtn = event.target.closest('[data-toggle-done]');
+      if (doneBtn) {
+        event.preventDefault();
+        var id = doneBtn.dataset.toggleDone;
+        done[id] = !done[id];
+        if (!done[id]) delete done[id];
+        save();
+        refresh();
+      }
+    });
+
+    root.querySelector('#lk-modal-close').addEventListener('click', closeMission);
+    backdrop.addEventListener('click', function (event) {
+      if (event.target === backdrop) closeMission();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !backdrop.hidden) closeMission();
+    });
+
+    root.querySelectorAll('[data-character]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        character = btn.dataset.character;
+        root.querySelectorAll('[data-character]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyFilters();
+      });
+    });
+    root.querySelectorAll('[data-status]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        status = btn.dataset.status;
+        root.querySelectorAll('[data-status]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyFilters();
+      });
+    });
+    root.querySelector('#lk-search').addEventListener('input', function (event) {
+      query = event.target.value.trim();
+      applyFilters();
+    });
+
+    var overview = root.querySelector('#lk-overview-map');
+    var overviewToggle = root.querySelector('#lk-overview-toggle');
+    function setOverview(open) {
+      overview.hidden = !open;
+      overviewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      overviewToggle.textContent = open ? '🗺️ Nagy térkép összecsukása' : '🗺️ Nagy térkép megnyitása';
+      if (open) overview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    overviewToggle.addEventListener('click', function () { setOverview(overview.hidden); });
+    root.querySelector('#lk-overview-close').addEventListener('click', function () { setOverview(false); });
+
+    root.querySelectorAll('[data-egg-cat]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        eggCat = btn.dataset.eggCat;
+        root.querySelectorAll('[data-egg-cat]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyEggFilters();
+      });
+    });
+    var eggsSearch = root.querySelector('#lk-eggs-search');
+    if (eggsSearch) {
+      eggsSearch.addEventListener('input', function (event) {
+        eggQuery = event.target.value.trim();
+        applyEggFilters();
+      });
+    }
+    var eggsOverview = root.querySelector('#lk-eggs-overview-map');
+    var eggsOverviewToggle = root.querySelector('#lk-eggs-overview-toggle');
+    if (eggsOverview && eggsOverviewToggle) {
+      var setEggsOverview = function (open) {
+        eggsOverview.hidden = !open;
+        eggsOverviewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        eggsOverviewToggle.textContent = open ? '🗺️ Nagy térkép összecsukása' : '🗺️ Nagy térkép megnyitása';
+        if (open) eggsOverview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      eggsOverviewToggle.addEventListener('click', function () { setEggsOverview(eggsOverview.hidden); });
+      var eggsOverviewClose = root.querySelector('#lk-eggs-overview-close');
+      if (eggsOverviewClose) eggsOverviewClose.addEventListener('click', function () { setEggsOverview(false); });
+    }
+
+    root.querySelectorAll('[data-collect-county]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        collectCounty = btn.dataset.collectCounty;
+        root.querySelectorAll('[data-collect-county]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyCollectFilters();
+      });
+    });
+    root.querySelectorAll('[data-collect-status]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        collectStatus = btn.dataset.collectStatus;
+        root.querySelectorAll('[data-collect-status]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applyCollectFilters();
+      });
+    });
+    var collectSearch = root.querySelector('#lk-collect-search');
+    if (collectSearch) {
+      collectSearch.addEventListener('input', function (event) {
+        collectQuery = event.target.value.trim();
+        applyCollectFilters();
+      });
+    }
+    var collectOverview = root.querySelector('#lk-collect-overview-map');
+    var collectOverviewToggle = root.querySelector('#lk-collect-overview-toggle');
+    if (collectOverview && collectOverviewToggle) {
+      var setCollectOverview = function (open) {
+        collectOverview.hidden = !open;
+        collectOverviewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        collectOverviewToggle.textContent = open ? '🗺️ Nagy térkép összecsukása' : '🗺️ Nagy térkép megnyitása';
+        if (open) collectOverview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      collectOverviewToggle.addEventListener('click', function () { setCollectOverview(collectOverview.hidden); });
+      var collectOverviewClose = root.querySelector('#lk-collect-overview-close');
+      if (collectOverviewClose) collectOverviewClose.addEventListener('click', function () { setCollectOverview(false); });
+    }
+
+    var resetBtn = root.querySelector('#lk-reset-btn');
+    var resetArmed = false;
+    var resetTimer = null;
+    resetBtn.addEventListener('click', function () {
+      if (!resetArmed) {
+        resetArmed = true;
+        resetBtn.textContent = 'Biztos? Koppints újra a törléshez';
+        resetTimer = setTimeout(function () {
+          resetArmed = false;
+          resetBtn.textContent = 'Haladás törlése';
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      resetBtn.textContent = 'Haladás törlése';
+      done = {};
+      checkedSteps = {};
+      save();
+      refresh();
+    });
+
+    root.querySelectorAll('[data-tab]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        root.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        root.querySelectorAll('[data-panel]').forEach(function (panel) {
+          panel.hidden = panel.dataset.panel !== btn.dataset.tab;
+        });
+      });
+    });
+
+    // Appként mentés (PWA): manifest + service worker + telepítő gomb.
+    var installBtn = root.querySelector('#lk-install-btn');
+    var installHelp = root.querySelector('#lk-install-help');
+    var deferredPrompt = null;
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      deferredPrompt = event;
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      if (installBtn) installBtn.textContent = '✓ Appként elmentve';
+      if (installHelp) {
+        installHelp.hidden = false;
+        installHelp.textContent = 'Kész! A Leonida Kalauz mostantól a kezdőképernyődről, appként nyílik. 🎉';
+      }
+    });
+
+    if (installBtn) {
+      if (isStandalone) installBtn.textContent = '✓ Appként fut';
+      installBtn.addEventListener('click', function () {
+        if (isStandalone) {
+          installHelp.hidden = false;
+          installHelp.textContent = 'Már appként használod a Leonida Kalauzt. 🎉';
+          return;
+        }
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+          return;
+        }
+        var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        installHelp.hidden = false;
+        installHelp.textContent = isIos
+          ? 'iPhone-on: koppints a Megosztás gombra, majd válaszd a „Főképernyőhöz adás” lehetőséget.'
+          : 'Androidon: nyisd meg a böngésző ⋮ menüjét, és válaszd az „Alkalmazás telepítése” lehetőséget. Ha nem látod, frissítsd egyszer az oldalt, majd koppints újra erre a gombra.';
+        installHelp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+
+
+    // Haladás export/import: base64 JSON kód a négy tárolókulccsal,
+    // kompatibilis a WordPress változat localStorage kulcsaival.
+    var progressBackdrop = root.querySelector('#lk-progress-backdrop');
+    var progressCode = root.querySelector('#lk-progress-code');
+    var progressText = root.querySelector('#lk-progress-text');
+    var progressStatus = root.querySelector('#lk-progress-status');
+    var progressCopy = root.querySelector('#lk-progress-copy');
+    var progressApply = root.querySelector('#lk-progress-apply');
+    var progressMode = 'export';
+    var pendingImport = null;
+
+    function countTrue(obj) {
+      return Object.keys(obj || {}).filter(function (k) { return !!obj[k]; }).length;
+    }
+    function progressSummary(data) {
+      return countTrue(data[storageKey]) + ' küldetés, ' +
+        countTrue(data[stepsKey]) + ' lépés, ' +
+        countTrue(data[eggsKey]) + ' Easter Egg, ' +
+        countTrue(data[collectKey]) + ' gyűjthető';
+    }
+    function encodeProgress() {
+      var payload = { app: 'leonida-kalauz', version: 1, data: {} };
+      payload.data[storageKey] = done;
+      payload.data[stepsKey] = checkedSteps;
+      payload.data[eggsKey] = foundEggs;
+      payload.data[collectKey] = foundCollect;
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+    function decodeProgress(code) {
+      var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
+      if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
+      [storageKey, stepsKey, eggsKey, collectKey].forEach(function (k) {
+        if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
+      });
+      return payload.data;
+    }
+    function openProgress(mode) {
+      progressMode = mode;
+      pendingImport = null;
+      progressStatus.textContent = '';
+      progressApply.hidden = true;
+      if (mode === 'export') {
+        root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
+        progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; return d; })()) + '.';
+        progressCode.value = encodeProgress();
+        progressCode.readOnly = true;
+        progressCopy.hidden = false;
+      } else {
+        root.querySelector('#lk-progress-title').textContent = 'Haladás importálása';
+        progressText.textContent = 'Illeszd be a korábban exportált haladáskódot. Az átvétel előtt megmutatom, mit tartalmaz; a jelenlegi haladásod csak a megerősítés után íródik felül.';
+        progressCode.value = '';
+        progressCode.readOnly = false;
+        progressCopy.hidden = true;
+      }
+      progressBackdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      progressCode.focus();
+      if (mode === 'export') progressCode.select();
+    }
+    function closeProgress() {
+      progressBackdrop.hidden = true;
+      document.body.style.overflow = '';
+    }
+    var exportBtn = root.querySelector('#lk-export-btn');
+    var importBtn = root.querySelector('#lk-import-btn');
+    if (exportBtn) exportBtn.addEventListener('click', function () { openProgress('export'); });
+    if (importBtn) importBtn.addEventListener('click', function () { openProgress('import'); });
+    root.querySelector('#lk-progress-close').addEventListener('click', closeProgress);
+    root.querySelector('#lk-progress-cancel').addEventListener('click', closeProgress);
+    progressBackdrop.addEventListener('click', function (event) {
+      if (event.target === progressBackdrop) closeProgress();
+    });
+    progressCopy.addEventListener('click', function () {
+      progressCode.select();
+      function doneCopy() { progressStatus.textContent = '✓ Kód kimásolva a vágólapra.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(progressCode.value).then(doneCopy, function () {
+          document.execCommand('copy'); doneCopy();
+        });
+      } else {
+        document.execCommand('copy'); doneCopy();
+      }
+    });
+    progressCode.addEventListener('input', function () {
+      if (progressMode !== 'import') return;
+      pendingImport = null;
+      progressApply.hidden = true;
+      if (!progressCode.value.trim()) { progressStatus.textContent = ''; return; }
+      try {
+        pendingImport = decodeProgress(progressCode.value);
+        progressStatus.textContent = 'A kód érvényes, tartalma: ' + progressSummary(pendingImport) + '. Az átvétel felülírja a jelenlegi haladásodat.';
+        progressApply.hidden = false;
+      } catch (e) {
+        progressStatus.textContent = '⚠️ Ez nem érvényes Leonida Kalauz haladáskód. Ellenőrizd, hogy a teljes kódot illesztetted-e be.';
+      }
+    });
+    progressApply.addEventListener('click', function () {
+      if (!pendingImport) return;
+      done = pendingImport[storageKey];
+      checkedSteps = pendingImport[stepsKey];
+      foundEggs = pendingImport[eggsKey];
+      foundCollect = pendingImport[collectKey];
+      save();
+      refresh();
+      progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';
+      progressApply.hidden = true;
+      pendingImport = null;
+      setTimeout(closeProgress, 1200);
+    });
+
+    refresh();
+  }
+
+  function boot() {
+    document.querySelectorAll('.lk-root').forEach(init);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
