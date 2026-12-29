@@ -82,7 +82,7 @@ var days=7;
 function token(){return localStorage.getItem('lk-goat-token')||'';}
 function fmt(n){return (n||0).toLocaleString('hu-HU');}
 function animate(el,to){var start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/800,1);el.textContent=fmt(Math.round(to*p));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-function range(){var end=new Date();var start=new Date(Date.now()-(days-1)*864e5);function f(d){return d.toISOString().slice(0,10);}return 'start='+f(start)+'&end='+f(end);}
+function range(){var now=new Date();var end=new Date(now.getTime()+36e5);end.setMinutes(0,0,0);var start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(days-1));function f(d){return d.toISOString().slice(0,19)+'Z';}return 'start='+encodeURIComponent(f(start))+'&end='+encodeURIComponent(f(end));}
 function get(path){return fetch(API+path,{headers:{'Authorization':'Bearer '+token()}}).then(function(r){if(r.status===401||r.status===403)throw new Error('auth');return r.json();});}
 function bars(el,rows){
  if(!rows||!rows.length){el.innerHTML='<p class="note">Még nincs adat.</p>';return;}
@@ -114,10 +114,13 @@ function load(){
    if(e.message==='auth'){localStorage.removeItem('lk-goat-token');show();}
    else document.getElementById('updated').textContent='Nem sikerült betölteni, próbáld újra.';
  });
- get('/stats/refs'+q).then(function(d){bars(document.getElementById('refs'),rowsFrom(d));}).catch(function(){});
- get('/stats/locations'+q).then(function(d){bars(document.getElementById('locations'),rowsFrom(d));}).catch(function(){});
- get('/stats/browsers'+q).then(function(d){bars(document.getElementById('browsers'),rowsFrom(d));}).catch(function(){});
- get('/stats/systems'+q).then(function(d){bars(document.getElementById('systems'),rowsFrom(d));}).catch(function(){});
+ var parts=[['toprefs','refs'],['locations','locations'],['browsers','browsers'],['systems','systems']];
+ (function next(i){
+   if(i>=parts.length)return;
+   get('/stats/'+parts[i][0]+q).then(function(d){bars(document.getElementById(parts[i][1]),rowsFrom(d));})
+   .catch(function(){document.getElementById(parts[i][1]).innerHTML='<p class="note">Nem sikerült betölteni.</p>';})
+   .then(function(){next(i+1);});
+ })(0);
 }
 function show(){
  var has=!!token();
