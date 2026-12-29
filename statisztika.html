@@ -8,50 +8,139 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(1000px 500px at 50% -10%,#3b1163,#160a2e 55%,#0b0518);color:#fff;font-family:'Exo 2',sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:560px;background:rgba(22,10,46,.82);border:2px solid #ff2f96;border-radius:18px;padding:32px 24px;text-align:center;box-shadow:0 0 40px rgba(255,47,150,.35)}
-h1{font-family:'Chakra Petch',sans-serif;margin:0 0 4px;font-size:30px;letter-spacing:.5px}
-.sub{opacity:.85;margin:0 0 26px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.box{background:#0b0518;border:1px solid #7b2ff7;border-radius:14px;padding:22px 10px}
-.num{font-family:'Chakra Petch',sans-serif;font-size:52px;font-weight:700;color:#7df9ff;text-shadow:0 0 18px rgba(125,249,255,.7);line-height:1}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(1000px 500px at 50% -10%,#3b1163,#160a2e 55%,#0b0518);color:#fff;font-family:'Exo 2',sans-serif;padding:20px 14px 40px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-family:'Chakra Petch',sans-serif;text-align:center;margin:6px 0 2px;font-size:30px}
+.sub{text-align:center;opacity:.85;margin:0 0 18px}
+.card{background:rgba(22,10,46,.85);border:2px solid #ff2f96;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 0 30px rgba(255,47,150,.25)}
+.card h2{font-family:'Chakra Petch',sans-serif;margin:0 0 14px;font-size:19px;color:#7df9ff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#0b0518;border:1px solid #7b2ff7;border-radius:14px;padding:18px 8px;text-align:center}
+.num{font-family:'Chakra Petch',sans-serif;font-size:46px;font-weight:700;color:#7df9ff;text-shadow:0 0 18px rgba(125,249,255,.7);line-height:1}
 .box.pink .num{color:#ff5ca8;text-shadow:0 0 18px rgba(255,92,168,.7)}
-.lab{margin-top:8px;opacity:.9;font-weight:600}
-.note{margin:22px 0 0;opacity:.75;font-size:14px}
-a.btn{display:inline-block;margin:18px 6px 0;background:#ff2f96;color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:10px}
-a.btn.alt{background:transparent;border:2px solid #7df9ff;color:#7df9ff}
-button{background:none;border:0;color:#7df9ff;font:inherit;cursor:pointer;text-decoration:underline;margin-top:14px}
-@media(max-width:480px){.num{font-size:40px}h1{font-size:25px}}
+.lab{margin-top:7px;opacity:.9;font-weight:600;font-size:14px}
+.ranges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 2px}
+.ranges button{background:#0b0518;color:#fff;border:1px solid #7b2ff7;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.ranges button.on{background:#ff2f96;border-color:#ff2f96}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:9px 0;font-size:15px}
+.bar{grid-column:1/-1;height:10px;background:#0b0518;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7b2ff7,#ff2f96);border-radius:6px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:8px}
+.chart i{flex:1;background:linear-gradient(180deg,#7df9ff,#7b2ff7);border-radius:3px 3px 0 0;min-height:2px}
+.note{opacity:.75;font-size:13px;text-align:center;margin:10px 0 0}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #7b2ff7;background:#0b0518;color:#fff;font:inherit;margin:8px 0}
+.btn{display:inline-block;background:#ff2f96;color:#fff;border:0;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:10px;cursor:pointer;font:inherit}
+.btn.alt{background:transparent;border:2px solid #7df9ff;color:#7df9ff}
+.center{text-align:center}
+a{color:#7df9ff}
+@media(max-width:480px){.num{font-size:36px}h1{font-size:25px}}
 </style>
 </head>
 <body>
-<div class="card">
+<div class="wrap">
 <h1>📊 Leonida Kalauz</h1>
 <p class="sub">Látogatottság</p>
+
+<div class="card" id="tokenCard" hidden>
+<h2>🔐 Egyszeri beállítás</h2>
+<p>Ahhoz, hogy ez az oldal szép formában mutassa a részletes adatokat, egy GoatCounter API-kulcs kell. Csak egyszer kell beillesztened, a telefonod megjegyezi — máshova nem kerül.</p>
+<p>Így készítsd el: <a href="https://leonida-kalauz.goatcounter.com/settings/api" target="_blank" rel="noopener">leonida-kalauz.goatcounter.com/settings/api</a> → <b>Add token</b> → névnek írd: <b>statisztika oldal</b> → pipáld be a <b>Statistics</b> jogosultságot → másold ki a kulcsot és illeszd be ide:</p>
+<input id="tokenInput" type="password" placeholder="API-kulcs beillesztése" autocomplete="off">
+<div class="center"><button class="btn" id="saveToken">Mentés és betöltés</button></div>
+<p class="note">A kulcsot ne oszd meg nyilvánosan.</p>
+</div>
+
+<div id="dash" hidden>
+<div class="ranges" id="ranges">
+<button data-days="1">Ma</button>
+<button data-days="7" class="on">7 nap</button>
+<button data-days="30">30 nap</button>
+<button data-days="3650">Összes</button>
+</div>
+<div class="card">
 <div class="grid">
-<div class="box"><div class="num" id="total">…</div><div class="lab">Összes látogatás</div></div>
+<div class="box"><div class="num" id="total">…</div><div class="lab">Látogatás</div></div>
 <div class="box pink"><div class="num" id="unique">…</div><div class="lab">Egyedi látogató</div></div>
 </div>
-<p class="note" id="updated">Adatok betöltése…</p>
+<div class="chart" id="chart"></div>
+<p class="note" id="updated">Betöltés…</p>
+</div>
+<div class="card"><h2>🔗 Honnan érkeztek</h2><div id="refs">…</div></div>
+<div class="card"><h2>🌍 Országok</h2><div id="locations">…</div></div>
+<div class="card"><h2>📱 Böngészők</h2><div id="browsers">…</div></div>
+<div class="card"><h2>💻 Rendszerek</h2><div id="systems">…</div></div>
+<div class="center">
 <a class="btn" href="./">🌴 Kalauz megnyitása</a>
-<a class="btn alt" href="https://leonida-kalauz.goatcounter.com" target="_blank" rel="noopener">Részletes statisztika</a>
-<br><button id="refresh">↻ Frissítés</button>
+<button class="btn alt" id="refresh">↻ Frissítés</button>
+</div>
+<p class="note"><a href="#" id="forget">API-kulcs törlése erről az eszközről</a></p>
+</div>
 </div>
 <script>
-function animate(el,to){var from=0,start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/900,1);el.textContent=Math.round(from+(to-from)*p).toLocaleString('hu-HU');if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-function load(){
- document.getElementById('updated').textContent='Adatok betöltése…';
- fetch('https://leonida-kalauz.goatcounter.com/counter/TOTAL.json?t='+Date.now())
- .then(function(r){return r.json();})
- .then(function(d){
-   animate(document.getElementById('total'),parseInt(d.count,10)||0);
-   animate(document.getElementById('unique'),parseInt(d.count_unique,10)||0);
-   document.getElementById('updated').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' · A mérés 2026. december 29-én indult.';
- })
- .catch(function(){document.getElementById('updated').textContent='Nem sikerült betölteni az adatokat, próbáld újra.';});
+var API='https://leonida-kalauz.goatcounter.com/api/v0';
+var days=7;
+function token(){return localStorage.getItem('lk-goat-token')||'';}
+function fmt(n){return (n||0).toLocaleString('hu-HU');}
+function animate(el,to){var start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/800,1);el.textContent=fmt(Math.round(to*p));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+function range(){var end=new Date();var start=new Date(Date.now()-(days-1)*864e5);function f(d){return d.toISOString().slice(0,10);}return 'start='+f(start)+'&end='+f(end);}
+function get(path){return fetch(API+path,{headers:{'Authorization':'Bearer '+token()}}).then(function(r){if(r.status===401||r.status===403)throw new Error('auth');return r.json();});}
+function bars(el,rows){
+ if(!rows||!rows.length){el.innerHTML='<p class="note">Még nincs adat.</p>';return;}
+ var max=Math.max.apply(null,rows.map(function(r){return r.count;}))||1;
+ el.innerHTML=rows.slice(0,8).map(function(r){
+  return '<div class="bar-row"><span>'+r.name+'</span><b>'+fmt(r.count)+'</b><div class="bar"><i style="width:'+Math.round(r.count/max*100)+'%"></i></div></div>';
+ }).join('');
 }
+function rowsFrom(d){
+ var s=(d&&d.stats)||[];
+ return s.map(function(x){return {name:x.name||x.id||'—',count:x.count||0};}).filter(function(x){return x.count>0;});
+}
+function load(){
+ document.getElementById('updated').textContent='Betöltés…';
+ var q='?'+range();
+ get('/stats/total'+q).then(function(d){
+   animate(document.getElementById('total'),d.total||0);
+   animate(document.getElementById('unique'),d.total_unique||d.total||0);
+   var series=(d.stats||[]).map(function(s){
+     if(s.hourly)return s.hourly.reduce(function(a,b){return a+b;},0);
+     return s.count||0;
+   });
+   var max=Math.max.apply(null,series.concat([1]));
+   document.getElementById('chart').innerHTML=series.map(function(v){
+     return '<i style="height:'+Math.max(2,Math.round(v/max*100))+'%" title="'+v+'"></i>';
+   }).join('');
+   document.getElementById('updated').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU');
+ }).catch(function(e){
+   if(e.message==='auth'){localStorage.removeItem('lk-goat-token');show();}
+   else document.getElementById('updated').textContent='Nem sikerült betölteni, próbáld újra.';
+ });
+ get('/stats/refs'+q).then(function(d){bars(document.getElementById('refs'),rowsFrom(d));}).catch(function(){});
+ get('/stats/locations'+q).then(function(d){bars(document.getElementById('locations'),rowsFrom(d));}).catch(function(){});
+ get('/stats/browsers'+q).then(function(d){bars(document.getElementById('browsers'),rowsFrom(d));}).catch(function(){});
+ get('/stats/systems'+q).then(function(d){bars(document.getElementById('systems'),rowsFrom(d));}).catch(function(){});
+}
+function show(){
+ var has=!!token();
+ document.getElementById('tokenCard').hidden=has;
+ document.getElementById('dash').hidden=!has;
+ if(has)load();
+}
+document.getElementById('saveToken').addEventListener('click',function(){
+ var v=document.getElementById('tokenInput').value.trim();
+ if(!v)return;
+ localStorage.setItem('lk-goat-token',v);show();
+});
 document.getElementById('refresh').addEventListener('click',load);
-load();
+document.getElementById('forget').addEventListener('click',function(e){
+ e.preventDefault();localStorage.removeItem('lk-goat-token');show();
+});
+document.getElementById('ranges').addEventListener('click',function(e){
+ if(e.target.tagName!=='BUTTON')return;
+ days=parseInt(e.target.dataset.days,10);
+ Array.prototype.forEach.call(this.children,function(b){b.classList.toggle('on',b===e.target);});
+ load();
+});
+show();
 </script>
 </body>
 </html>
