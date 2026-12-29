@@ -60,7 +60,7 @@ a{color:#7df9ff}
 <div class="card">
 <div class="grid">
 <div class="box"><div class="num" id="total">…</div><div class="lab">Látogatás</div></div>
-<div class="box pink"><div class="num" id="unique">…</div><div class="lab">Egyedi látogató</div></div>
+<div class="box pink"><div class="num" id="unique">…</div><div class="lab">Facebookról érkezett</div></div>
 </div>
 <div class="chart" id="chart"></div>
 <p class="note" id="updated">Betöltés…</p>
@@ -83,7 +83,7 @@ function token(){return localStorage.getItem('lk-goat-token')||'';}
 function fmt(n){return (n||0).toLocaleString('hu-HU');}
 function animate(el,to){var start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/800,1);el.textContent=fmt(Math.round(to*p));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
 function range(){var now=new Date();var end=new Date(now.getTime()+36e5);end.setMinutes(0,0,0);var start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-(days-1));function f(d){return d.toISOString().slice(0,19)+'Z';}return 'start='+encodeURIComponent(f(start))+'&end='+encodeURIComponent(f(end));}
-function get(path){return fetch(API+path,{headers:{'Authorization':'Bearer '+token()}}).then(function(r){if(r.status===401||r.status===403)throw new Error('auth');return r.json();});}
+function get(path,tries){tries=tries||0;return fetch(API+path,{headers:{'Authorization':'Bearer '+token()}}).then(function(r){if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('http'+r.status);return r.json();}).catch(function(e){if(e.message!=='auth'&&tries<3)return new Promise(function(res){setTimeout(res,900*(tries+1));}).then(function(){return get(path,tries+1);});throw e;});}
 function bars(el,rows){
  if(!rows||!rows.length){el.innerHTML='<p class="note">Még nincs adat.</p>';return;}
  var max=Math.max.apply(null,rows.map(function(r){return r.count;}))||1;
@@ -100,11 +100,16 @@ function load(){
  var q='?'+range();
  get('/stats/total'+q).then(function(d){
    animate(document.getElementById('total'),d.total||0);
-   animate(document.getElementById('unique'),d.total_unique||d.total||0);
-   var series=(d.stats||[]).map(function(s){
-     if(s.hourly)return s.hourly.reduce(function(a,b){return a+b;},0);
-     return s.count||0;
-   });
+   
+   var series;
+   if(days===1&&(d.stats||[]).length&&d.stats[d.stats.length-1].hourly){
+     series=d.stats[d.stats.length-1].hourly.slice();
+   }else{
+     series=(d.stats||[]).map(function(s){
+       if(s.hourly)return s.hourly.reduce(function(a,b){return a+b;},0);
+       return s.daily||s.count||0;
+     });
+   }
    var max=Math.max.apply(null,series.concat([1]));
    document.getElementById('chart').innerHTML=series.map(function(v){
      return '<i style="height:'+Math.max(2,Math.round(v/max*100))+'%" title="'+v+'"></i>';
@@ -117,9 +122,9 @@ function load(){
  var parts=[['toprefs','refs'],['locations','locations'],['browsers','browsers'],['systems','systems']];
  (function next(i){
    if(i>=parts.length)return;
-   get('/stats/'+parts[i][0]+q).then(function(d){bars(document.getElementById(parts[i][1]),rowsFrom(d));})
+   get('/stats/'+parts[i][0]+q).then(function(d){var rows=rowsFrom(d);bars(document.getElementById(parts[i][1]),rows);if(parts[i][0]==='toprefs'){var fb=rows.filter(function(r){return /facebook/i.test(r.name);}).reduce(function(a,r){return a+r.count;},0);animate(document.getElementById('unique'),fb);}})
    .catch(function(){document.getElementById(parts[i][1]).innerHTML='<p class="note">Nem sikerült betölteni.</p>';})
-   .then(function(){next(i+1);});
+   .then(function(){setTimeout(function(){next(i+1);},700);});
  })(0);
 }
 function show(){
