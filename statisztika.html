@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonida Kalauz – Látogatottság</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(1000px 500px at 50% -10%,#3b1163,#160a2e 55%,#0b0518);color:#fff;font-family:'Exo 2',sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:560px;background:rgba(22,10,46,.82);border:2px solid #ff2f96;border-radius:18px;padding:32px 24px;text-align:center;box-shadow:0 0 40px rgba(255,47,150,.35)}
+h1{font-family:'Chakra Petch',sans-serif;margin:0 0 4px;font-size:30px;letter-spacing:.5px}
+.sub{opacity:.85;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#0b0518;border:1px solid #7b2ff7;border-radius:14px;padding:22px 10px}
+.num{font-family:'Chakra Petch',sans-serif;font-size:52px;font-weight:700;color:#7df9ff;text-shadow:0 0 18px rgba(125,249,255,.7);line-height:1}
+.box.pink .num{color:#ff5ca8;text-shadow:0 0 18px rgba(255,92,168,.7)}
+.lab{margin-top:8px;opacity:.9;font-weight:600}
+.note{margin:22px 0 0;opacity:.75;font-size:14px}
+a.btn{display:inline-block;margin:18px 6px 0;background:#ff2f96;color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;border-radius:10px}
+a.btn.alt{background:transparent;border:2px solid #7df9ff;color:#7df9ff}
+button{background:none;border:0;color:#7df9ff;font:inherit;cursor:pointer;text-decoration:underline;margin-top:14px}
+@media(max-width:480px){.num{font-size:40px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>📊 Leonida Kalauz</h1>
+<p class="sub">Látogatottság</p>
+<div class="grid">
+<div class="box"><div class="num" id="total">…</div><div class="lab">Összes látogatás</div></div>
+<div class="box pink"><div class="num" id="unique">…</div><div class="lab">Egyedi látogató</div></div>
+</div>
+<p class="note" id="updated">Adatok betöltése…</p>
+<a class="btn" href="./">🌴 Kalauz megnyitása</a>
+<a class="btn alt" href="https://leonida-kalauz.goatcounter.com" target="_blank" rel="noopener">Részletes statisztika</a>
+<br><button id="refresh">↻ Frissítés</button>
+</div>
+<script>
+function animate(el,to){var from=0,start=null;function step(t){if(!start)start=t;var p=Math.min((t-start)/900,1);el.textContent=Math.round(from+(to-from)*p).toLocaleString('hu-HU');if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+function load(){
+ document.getElementById('updated').textContent='Adatok betöltése…';
+ fetch('https://leonida-kalauz.goatcounter.com/counter/TOTAL.json?t='+Date.now())
+ .then(function(r){return r.json();})
+ .then(function(d){
+   animate(document.getElementById('total'),parseInt(d.count,10)||0);
+   animate(document.getElementById('unique'),parseInt(d.count_unique,10)||0);
+   document.getElementById('updated').textContent='Frissítve: '+new Date().toLocaleTimeString('hu-HU')+' · A mérés 2026. december 29-én indult.';
+ })
+ .catch(function(){document.getElementById('updated').textContent='Nem sikerült betölteni az adatokat, próbáld újra.';});
+}
+document.getElementById('refresh').addEventListener('click',load);
+load();
+</script>
+</body>
+</html>
