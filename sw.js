@@ -1,5 +1,5 @@
 /* Leonida Kalauz service worker: offline gyorsítótár az app-héjhoz és az adat-/képfájlokhoz. */
-var LK_CACHE = 'leonida-kalauz-web-v2';
+var LK_CACHE = 'leonida-kalauz-web-v3';
 var LK_ASSETS = [
   './',
   'index.html',
@@ -14,6 +14,10 @@ var LK_ASSETS = [
   'images-easter.js',
   'images-collectibles-1.js',
   'images-collectibles-2.js',
+  'images-collectibles-3.js',
+  'images-collectibles-4.js',
+  'images-collectibles-5.js',
+  'images-collectibles-6.js',
   'manifest.webmanifest'
 ];
 self.addEventListener('install', function (e) {

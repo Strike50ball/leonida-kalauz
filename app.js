@@ -28,6 +28,9 @@
     var collectKey = 'leonida-kalauz-collectibles-v1';
     var foundCollect = {};
     try { foundCollect = JSON.parse(localStorage.getItem(collectKey) || '{}') || {}; } catch (e) { foundCollect = {}; }
+    var cardsKey = 'leonida-kalauz-cards-v1';
+    var ownedCards = {};
+    try { ownedCards = JSON.parse(localStorage.getItem(cardsKey) || '{}') || {}; } catch (e) { ownedCards = {}; }
     var collectCounty = 'all';
     var collectStatus = 'all';
     var collectQuery = '';
@@ -42,6 +45,7 @@
         localStorage.setItem(stepsKey, JSON.stringify(checkedSteps));
         localStorage.setItem(eggsKey, JSON.stringify(foundEggs));
         localStorage.setItem(collectKey, JSON.stringify(foundCollect));
+        localStorage.setItem(cardsKey, JSON.stringify(ownedCards));
       } catch (e) {}
     }
 
@@ -133,13 +137,62 @@
       var bar = root.querySelector('#lk-collect-progress-bar');
       var label = root.querySelector('#lk-collect-progress-label');
       if (bar) bar.style.width = percent + '%';
-      if (label) label.textContent = count + ' / ' + cards.length + ' megvan · ' + percent + '%';
+      if (label) label.textContent = count + ' / ' + cards.length + ' WAiNK megvan · ' + percent + '% (108-ból 100 kell a trófeához)';
+      [['curiosities','Különlegességek'],['landmarks','Nevezetességek'],['sculptures','Szobrok']].forEach(function (pair) {
+        var list = root.querySelectorAll('[data-collect-cat="' + pair[0] + '"]');
+        var got = 0;
+        list.forEach(function (c) { if (foundCollect[c.dataset.collectCard]) got++; });
+        var el = root.querySelector('#lk-' + pair[0] + '-progress-label');
+        if (el) el.textContent = (pair[0] === 'curiosities' ? pair[1] + ': ' : '') + got + ' / ' + list.length + ' megvan · ' + (list.length ? Math.round(got / list.length * 100) : 0) + '%';
+        var b = root.querySelector('#lk-' + pair[0] + '-progress-label-bar');
+        if (b) b.style.width = (list.length ? Math.round(got / list.length * 100) : 0) + '%';
+      });
       root.querySelectorAll('[data-toggle-collect]').forEach(function (btn) {
         var isFound = !!foundCollect[btn.dataset.toggleCollect];
         btn.setAttribute('aria-pressed', isFound ? 'true' : 'false');
         btn.textContent = isFound ? '✓ Megvan — visszavonom' : 'Megvan';
       });
     }
+
+    function refreshCards() {
+      var boxes = root.querySelectorAll('[data-toggle-card]');
+      var got = 0;
+      boxes.forEach(function (box) {
+        box.checked = !!ownedCards[box.dataset.toggleCard];
+        if (box.checked) got++;
+        var row = box.closest('.lk-card-row');
+        if (row) row.classList.toggle('is-done', box.checked);
+      });
+      var label = root.querySelector('#lk-cards-progress-label');
+      var bar = root.querySelector('#lk-cards-progress-bar');
+      var pct = boxes.length ? Math.round(got / boxes.length * 100) : 0;
+      if (label) label.textContent = got + ' / ' + boxes.length + ' megvan · ' + pct + '%';
+      if (bar) bar.style.width = pct + '%';
+      root.querySelectorAll('[data-cardset]').forEach(function (set) {
+        var list = set.querySelectorAll('[data-toggle-card]');
+        var g = 0;
+        list.forEach(function (b) { if (ownedCards[b.dataset.toggleCard]) g++; });
+        var el = set.querySelector('[data-cardset-count]');
+        if (el) el.textContent = g + ' / ' + list.length + (g === list.length && list.length ? ' ✓' : '');
+        set.classList.toggle('is-complete', g === list.length && list.length > 0);
+      });
+    }
+    root.addEventListener('change', function (event) {
+      var box = event.target.closest ? event.target.closest('[data-toggle-card]') : null;
+      if (!box) return;
+      if (box.checked) ownedCards[box.dataset.toggleCard] = true; else delete ownedCards[box.dataset.toggleCard];
+      save(); refreshCards();
+    });
+    root.querySelectorAll('[data-overview-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var map = root.querySelector('#' + btn.dataset.overviewToggle);
+        if (!map) return;
+        map.hidden = !map.hidden;
+        btn.setAttribute('aria-expanded', map.hidden ? 'false' : 'true');
+        btn.textContent = map.hidden ? '🗺️ Nagy térkép megnyitása' : '🗺️ Nagy térkép összecsukása';
+        if (!map.hidden) { map.scrollIntoView({ behavior: 'smooth', block: 'start' }); if (window.LK_LOAD_IMAGES) window.LK_LOAD_IMAGES(map); }
+      });
+    });
 
     function applyCollectFilters() {
       var visible = 0;
@@ -175,7 +228,7 @@
       applyFilters();
       refreshEggs();
       applyEggFilters();
-      refreshCollect();
+      refreshCollect(); refreshCards();
       applyCollectFilters();
     }
 
@@ -585,7 +638,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -593,12 +646,13 @@
       payload.data[stepsKey] = checkedSteps;
       payload.data[eggsKey] = foundEggs;
       payload.data[collectKey] = foundCollect;
+      payload.data[cardsKey] = ownedCards;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -611,7 +665,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -670,6 +724,7 @@
       checkedSteps = pendingImport[stepsKey];
       foundEggs = pendingImport[eggsKey];
       foundCollect = pendingImport[collectKey];
+      ownedCards = pendingImport[cardsKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';

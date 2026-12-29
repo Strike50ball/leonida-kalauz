@@ -514,3 +514,303 @@ csak irányt mutat a térkép szélén, ezt minden érintett küldetés `map_not
 A 91. küldetés kezdőpontja, Brian's Marina a déli térképen belül van.
 
 Nem hivatalos rajongói kalauz; a Grand Theft Auto VI és a játékképek a Rockstar Games tulajdonai.
+
+
+## WAiNK Nevezetességek (31) — ellenőrzés 2026-12-29
+
+# Forrásnapló – Leonida Kalauz, WAiNK Nevezetességek (31)
+
+Ellenőrizve: 2026-12-29. A 31 WAiNK Nevezetesség neve, játéksorrendje (Progress → Collections → WAiNK Locations → Landmarks), megyéje és helyszíne legalább két független forrás összevetésével készült, eredeti magyar megfogalmazásban; guide-szöveget nem vettünk át. Nem hivatalos rajongói kalauz; a Grand Theft Auto VI és a játékképek a Rockstar Games tulajdonai.
+
+## Fő források
+
+- https://kraken.ignimgs.com/wikis/gta-6/Landmarks (IGN útmutató; a 31 név, a játéksorrend és a szkennelési célpontok; frissítve 2026-11-22)
+- https://leonidagaming.com/articles/gta-6-waink-locations.html (31 nevezetesség sorrendben, helyszínnel és szkennelési ponttal; IGN/PowerPyx/Push Square alapján)
+- https://guiasgta6.com/en/guides/gta-6-waink-landmarks-locations/ (megyei felbontás: Vice-Dale 8, Kelly 8, Lummox 7, Mariana 6, Leonard 2)
+- https://gta6gamebase.com/en/gta-6-waink-scan-locations-en/ (keresztellenőrzés: nevek, sorrend, megye/terület, megközelítés)
+- https://leonidainfo.com/en/articles/gta-6-waink-landmarks-locations/ (megyei csoportosítás és a Grayson Assembly / Derelict Spy Vessel eltérés leírása)
+- https://sixsourced.com/q/all-waink-landmark-locations-in-gta-6/ (Eurogamer + IGN összevetése; ugyanaz a 31 név és sorrend)
+- https://gta.guide/gta-6/guides/waink-locations (Thicc Herbie eltűnésére vonatkozó figyelmeztetés)
+- Bobcat Key / Riquezas Keys / Belpoint földrajza: https://openleonida.com/wiki/places/bobcat-key/ ; https://everyeasteregg.com/guides/waink-landmarks
+
+Megyei felbontás (a kalauz ezt követi): Kelly 8, Vice-Dale 8, Lummox 7, Mariana 6, Leonard 2 = 31.
+
+## Eltérések a források között
+
+- **22. tétel:** a többség (IGN wiki, PowerPyx, Push Square, GTABase) a Grayson Assemblyt teszi a Nevezetességek közé, és a Derelict Spy Vesselt a Különlegességek közé (ahol a kalauzban már szerepel, 4. tételként). Néhány térképoldal (IGN térkép, FinalBoss, gtaboss) fordítva sorolja őket. A kalauz a többségi besorolást követi, így nincs duplikátum.
+- **Vice-Dale felbontása:** egyes listák „Vice City 7 + West Vice-Dale 1” (a Vice City Sign) formában adják meg; a kalauz egységesen Vice-Dale megyét ír mind a 8 tételre, a területmezőben jelezve a városrészt.
+- **20. Hoffman Observatory megyéje:** a többség Kelly Countyhoz (North Kelly County) sorolja, egy lista tévesen Lummoxhoz; a kalauz a Kellyt követi.
+- **9. Thicc Herbie:** a terület egyes forrásoknál Abismo Key (a szkennelés helye), másoknál Maroon Key (a léghajó helye); a kalauz az Abismo Keyt adja meg területként, és a leírásban mindkettőt jelzi. Több forrás szerint a léghajó a történet során eltűnhet; a kalauz ezt figyelmeztetésként közli, de a 100-ból 100-as követelmény miatt kihagyható.
+- **18. Kalaga Lookout / 19. Grayson Cairns területe:** Mount Kalaga National Park, egyes listákon Grayson környékeként is szerepel; a kalauz a nemzeti parkot adja meg.
+- **30. Tallaloko Amphitheater területe:** Lake Tallaloko / East Lummox County / a Mount Kalaga Nemzeti Park keleti része — mindhárom ugyanazt a környéket jelöli.
+- **Térképjelölők:** a déli térképrészleten (Hamlet, Pelican Valley, Key Lento, Maroon Key) belül csak a 9. Thicc Herbie, a 15. Pelican Valley Observation Tower és a 25. Badger R&D Tower van; a többi 28 tételnél a jelölő a térkép szélén az irányt mutatja (`outside: true`), a pontos környéket a kártya leírása adja. A 4. Bobcat Key és a 10. Riquezas Keys a részlet szélén kívülre esik, ezért szintén `outside: true`.
+
+## Képek (játékbeli képek, Rockstar Games tulajdon; 1280×720 webp, minőség 72)
+
+Összegyűjtve: 2026-12-29. Mind a 31 kép valós játékbeli képernyőkép az IGN Landmarks útmutatójának képsorozatából, a gta6arabi.com IGN-tüköroldalán keresztül letöltve (forrásoldal: https://gta6arabi.com/wikis/gta-6/Landmarks ; eredeti: https://kraken.ignimgs.com/wikis/gta-6/Landmarks). A forrásképek 1024×576 px méretűek; a kalauz egységes méretéhez 1280×720 px-re méreteztük őket (PIL LANCZOS, webp minőség 72) — ez enyhe felnagyítás, nem natív 1280-as forrás. Kontaktlapon szemrevételezve 2026-12-29-én: minden kép a megnevezett helyszínt mutatja tisztán; néhány képen kis játékbeli HUD-jelzés maradt a sarokban (pl. 04, 11, 20, 25, 26). Nagy vízjel vagy felirat egyik képen sincs.
+
+| # | Nevezetesség | Fájl | Kép URL |
+|---|---|---|---|
+| 1 | Old Goliath (Kelly, Ambrosia) | `images/01-old-goliath.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-03-Gta6_Old_Goliath3.webp?v=1795541813 |
+| 2 | Vice City Sign (Vice-Dale, Three Toe Lake) | `images/02-vice-city-sign.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-06-Gta6_Vice_City_Sign_2.webp?v=1795541813 |
+| 3 | Bonanza Giant (Lummox, Bonanza) | `images/03-bonanza-giant.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-09-Gta6_Bonanza_Giant_3.webp?v=1795541813 |
+| 4 | Bobcat Key Experimental Home (Mariana, Bobcat Key) | `images/04-bobcat-key-experimental-home.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-12-Gta6_Bobcat_Key_Experimental_Home_3.webp?v=1795541813 |
+| 5 | Lawton Co. Paper Mill (Lummox, Moreau) | `images/05-lawton-co-paper-mill.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-15-Gta6_Lawton_Co._Paper_Mill_3.webp?v=1795541813 |
+| 6 | Farmer Scrumpy's Apple Orchard (Kelly, Manifest Canyon) | `images/06-farmer-scrumpys-apple-orchard.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-18-Gta6_Farmer_Scrumpy_s_Apple_Orchard_3.webp?v=1795541813 |
+| 7 | IAA's Friends of Freedom (Vice-Dale, Downtown, Vice City) | `images/07-iaas-friends-of-freedom.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-21-Gta6_IAA_s_Friends_of_Freedom.webp?v=1795541813 |
+| 8 | Unidentified Building (Leonard, Little Hardin Island) | `images/08-unidentified-building.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-24-Gta6_Unidentified_Building.webp?v=1795541813 |
+| 9 | Thicc Herbie (Mariana, Abismo Key) | `images/09-thicc-herbie.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-27-Gta6_Thicc_Herbie.webp?v=1795541813 |
+| 10 | Riquezas Keys Radome (Mariana, Riquezas Keys) | `images/10-riquezas-keys-radome.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-30-Gta6_Riquezas_Keys_Radome.webp?v=1795541813 |
+| 11 | Gellhorn Fun Fair (Kelly, Port Gellhorn) | `images/11-gellhorn-fun-fair.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-33-Gta6_Gellhorn_Fun_Fair.webp?v=1795541813 |
+| 12 | Downtown Periscope (Vice-Dale, Downtown, Vice City) | `images/12-downtown-periscope.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-36-Gta6_Downtown_Periscope_3.webp?v=1795541813 |
+| 13 | St. Lucia Lighthouse (Leonard, Little Hardin Island) | `images/13-st-lucia-lighthouse.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-39-Gta6_St._Lucia_Lighthouse_3.webp?v=1795541813 |
+| 14 | Sky Ride (Kelly, Emerald Springs) | `images/14-sky-ride.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-42-Gta6_Sky_Ride.webp?v=1795541813 |
+| 15 | Pelican Valley Observation Tower (Mariana, Pelican Valley, Grassrivers) | `images/15-pelican-valley-observation-tower.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-45-Gta6_Pelican_Valley_Observation_Tower.webp?v=1795541813 |
+| 16 | Outlaw's Cabin (Lummox, Moreau) | `images/16-outlaws-cabin.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-48-Gta6_Outlaw_s_Cabin_2.webp?v=1795541813 |
+| 17 | Belpoint Lighthouse (Mariana, Belpoint) | `images/17-belpoint-lighthouse.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-51-Gta6_Belpoint_Lighthouse_3.webp?v=1795541813 |
+| 18 | Kalaga Lookout (Lummox, Mount Kalaga National Park) | `images/18-kalaga-lookout.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-54-Gta6_Kalaga_Lookout.webp?v=1795541813 |
+| 19 | Grayson Cairns (Lummox, Mount Kalaga National Park) | `images/19-grayson-cairns.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-57-Gta6_Grayson_Cairns_3.webp?v=1795541813 |
+| 20 | Hoffman Observatory (Kelly, North Kelly County) | `images/20-hoffman-observatory.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-60-Gta6_Hoffman_Observatory_3.webp?v=1795541813 |
+| 21 | Dock Ring (Vice-Dale, Downtown, Vice City) | `images/21-dock-ring.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-63-Gta6_Dock_Ring.webp?v=1795541813 |
+| 22 | Grayson Assembly (Lummox, Grayson) | `images/22-grayson-assembly.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-66-Gta6_Grayson_Assembly_3.webp?v=1795541813 |
+| 23 | Wild Hog Point Radar Base (Kelly, Wild Hog Point) | `images/23-wild-hog-point-radar-base.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-69-Gta6_Wild_Hog_Point_Radar_Base_2.webp?v=1795541813 |
+| 24 | Howe Dairy Farm's Big Udder (Kelly, Emerald Springs) | `images/24-howe-dairy-farms-big-udder.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-72-Gta6_Howe_Dairy_Farm_s_Big_Udder.webp?v=1795541813 |
+| 25 | Badger R&D Tower (Mariana, Key Lento) | `images/25-badger-r-and-d-tower.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-75-Gta6_Badger_R_D_Tower.webp?v=1795541813 |
+| 26 | Aqua Stadium (Vice-Dale, Gloriana Key) | `images/26-aqua-stadium.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-78-Gta6_Aqua_Stadium_3.webp?v=1795541814 |
+| 27 | Tucker's Citrus Farms Water Tower (Kelly, Emerald Springs) | `images/27-tuckers-citrus-farms-water-tower.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-81-Gta6_Tucker_s_Citrus_Farms_Water_Tower.webp?v=1795541814 |
+| 28 | Sahara Arena (Vice-Dale, Downtown, Vice City) | `images/28-sahara-arena.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-84-Gta6_Sahara_Arena_3.webp?v=1795541814 |
+| 29 | Fleeca Field (Vice-Dale, Rockridge, Vice City) | `images/29-fleeca-field.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-87-Gta6_Fleeca_Field.webp?v=1795541814 |
+| 30 | Tallaloko Amphitheater (Lummox, Lake Tallaloko) | `images/30-tallaloko-amphitheater.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-90-Gta_6_Tallaloko_Amphitheater_3.webp?v=1795541814 |
+| 31 | Courtland Park Stadium (Vice-Dale, Catalan Key) | `images/31-courtland-park-stadium.webp` | https://gta6arabi.com/wikis/gta-6/img/09/023-93-Gta6_Courtland_Park_Stadium_3.webp?v=1795541814 |
+
+
+## WAiNK Szobrok (23) — ellenőrzés 2026-12-29
+
+# Forrásnapló – WAiNK Szobrok (23)
+
+Ellenőrizve: 2026-12-29. A 23 szobor neve, játéksorrendje (Progress → Collections → WAiNK Locations → Sculptures), megyéje és helyszíne legalább két független forrás összevetésével készült, eredeti magyar megfogalmazásban. Nem hivatalos rajongói kalauz; a Grand Theft Auto VI és a játékképek a Rockstar Games tulajdonai.
+
+## Listaforrások
+
+- https://gta.tech4gamers.com/gta-6/collectibles/waink-sculptures/ (menüsorrend, helyszínleírások)
+- https://guiasgta6.com/en/guides/gta-6-waink-sculptures-locations/ (menüsorszám, megyei bontás)
+- https://gtabay.com/en/guides/gta-6-waink-sculptures-locations (megjelenés, megközelítés, vízben álló darabok)
+- https://leonidainfo.com/en/articles/gta-6-waink-sculptures-locations/ (PowerPyx/FinalBoss/GTABoss összevetése, eltérések)
+- https://gta6playertracker.com/en/encyclopedia/collectibles/waink-sculptures (PowerPyx/The Click, sorszámok)
+- https://techwiser.com/gta-6-waink-sculpture-scan-locations/ (teljes sorszámozott lista, megközelítési részletek)
+- https://gta6base.net/collectibles/waink-sculpture-locations/ (sorszám, környék, szkennelési pont)
+- https://viced.gg/props/waink-sculptures (sorszámozott lista, keresztellenőrzés)
+- https://gtamaps.online/en/guides/waink/ (megyei bontás: Vice-Dale 11, Mariana 5, Kelly 4, Lummox 3)
+
+Megyei bontás (minden ellenőrzött forrás egyezik): Vice-Dale 11 (Vice City 6, Vice Beach 5), Mariana 5, Kelly 4, Lummox 3, Leonard 0. A szobrok a 108 WAiNK-helyszín részei; a You WAiNKer! trófeához és a 100%-hoz 100 szkennelés kell bármelyik kategóriából.
+
+## Eltérések a források között
+
+- 22-es neve: a menüsorrendet közlő listák többsége (PowerPyx-nyomán) „Princes Robot Bubblegum Statue” alakot ad, más útmutatók „Princess Robot Bubblegum Statue” néven írják (az anime címe is Princess). A kalauz a „Princes” alakot használja, mert a játékmenü átiratai ezt adják; a slug is ehhez igazodik.
+- 23-as megyéje: a többség Kelly Countyhoz (Manifest Canyon) sorolja, egy forrás Délnyugat-Lummoxhoz; a helyszín (Manifest Canyon, SR-73) mindenhol ugyanaz. A kalauz Kellyt közöl.
+- 5-ös környékcímkéje: Tallaloko (PowerPyx), Mount Kalaga Nemzeti Park északkelete / Sassafrass Road (több forrás), Moreau (térképoldal). A kalauz a nemzeti parkot és a Sassafrass Roadot adja meg; nem a Dino Golfnál van.
+- 7-es állata: marlin (többség, a képen is marlin) illetve delfin (két lista). A kalauz marlint közöl.
+- 2-es tárgya: óriási piros pisztoly (többség, a képen is az), egy forrás benzinkút-töltőpisztolynak írja. A kalauz pisztolyt közöl.
+- 4-es állatai: aligátor kakassal, illetve lamantin aligátoron pelikánnal; a kalauz ezért csak „állatszobor”-ként írja le.
+- 12-es kéz színe: kék illetve lila a leírásokban és képeken (fényviszonyoktól függően); a kalauz színt nem közöl, a madarat igen.
+- 13-as alakja: bronz sziklaforma (többség, a képen is az), egy forrás bronz rocksztárszobornak írja. A kalauz a sziklaformát közli.
+- 15-ös helye: mocsári sziget tábla mögött (többség); egy lista a Swampy Sal's Safari Parkhoz köti, egy másik a Kowaachobee Cafe & Bartól északra teszi. A kalauz a szigetet és az átgázolást közli.
+- 16-os formája: kockákból épült kézszökőkút (a képen egyértelmű), több lista csak kockaszökőkútnak írja. A kalauz mindkettőt közli.
+- 19-es alakja: Neptunusz járművet tartva / kőalak a híd alatt; a képen földből kiemelkedő, kúszó kőalak látszik. A kalauz óvatosan fogalmaz.
+- 21-es támpontja: Sunbelt Highway / Lemon Street (többség), egy lista a Crastenburg Hotelt említi. A kalauz az utcasarkot közli.
+- 20-as környéke: Dél-Washington Beach (többség), egy forrás Oldby Islandet, egy térkép Ocean Beachet ad meg. A kalauz Washington Beachet közöl.
+- 3-as megközelítése: csónakról szkennelve (többség), egy forrás szerint partról is megy. A kalauz mindkettőt jelzi, csónakot ajánlva.
+- Szkennelőgomb: nyomva tartás R1/RB (többség), néhány leírás nyomást ír; a kalauz a nyomva tartást közli (a Különlegességeknél is így szerepel).
+- A déli térképrészleten csak 4 szobor van belül (4, 6, 7, 21); a többi 19 jelölője csak irányt mutat a térkép szélén, a curiosities jelölőivel azonos logikával. A belső jelölők környékpontosságúak, nem GPS-pontok.
+
+## Képek (játékbeli képernyőképek, Rockstar Games tulajdon; 1280×720 webp, minőség 72)
+
+Középre vágva 16:9-re, PIL LANCZOS méretezéssel, kontaktlapon szemrevételezve 2026-12-29-én. Nagy vízjeles forrásokat (pl. MetaForge) elvetettünk. Néhány képen kis játék-HUD (minitérkép, helyszínfelirat) maradt: 06, 07, 08, 14, 19.
+
+| # | Szobor | Fájl | Forrásméret | Kép URL | Forrásoldal |
+|---|---|---|---|---|---|
+| 1 | Leonida Snow | `01-leonida-snow.webp` | 868×466 | https://leonidaquest.com/fotos/waink-escultura-leonida-snow.webp | https://leonidaquest.com/guia/escaneos-waink/ |
+| 2 | Gimme All Your Oil | `02-gimme-all-your-oil.webp` | 1280×720 | https://vice-city.app/img/map/ign/g1091714.webp | https://vice-city.app/fr/collectionnables/waink-scans |
+| 3 | Flam Gummies | `03-flam-gummies.webp` | 1920×1080 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-vice-city-waterfront-sculptures-hero.jpg | https://www.magicgameworld.com/gta-6-vice-city-waterfront-sculptures/ |
+| 4 | Grassrivers Visitor Center Statue | `04-grassrivers-visitor-center-statue.webp` | 1280×720 | https://leonidaquest.com/fotos/gb-waink-grassrivers-visitor-center-statue-shoeless-keys.webp | https://leonidaquest.com/guia/escaneos-waink/ |
+| 5 | Junkyard T-Rex | `05-junkyard-t-rex.webp` | 1600×900 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-sassafrass-road-junkyard-t-rex.jpg | https://www.magicgameworld.com/gta-6-lummox-sculptures-junkyard-t-rex-mother-rushwood-chariot/ |
+| 6 | Fatal Incursion Plaque | `06-fatal-incursion-plaque.webp` | 1600×900 | https://gta6pedia.ru/assets/img/editorial/dec21-waink-north-sculptures/fatal.webp | https://gta6pedia.ru/stati/gta-6-waink-north-sculptures/ |
+| 7 | Triangler Sculpture | `07-triangler-sculpture.webp` | 1280×720 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-thicc-herbie-triangler-sculpture-scan-locations-detail.jpg | https://www.magicgameworld.com/gta-6-thicc-herbie-triangler-sculpture-scan-locations/ |
+| 8 | Chariot to Valhalla | `08-chariot-to-valhalla.webp` | 1200×675 | https://gta6.house/media/gta6/1200/lib-3102d692fd.webp | https://gta6.house/library/locations |
+| 9 | Monument of Leonida | `09-monument-of-leonida.webp` | 1280×714 | https://odelun.com/img/lugares/wink-monument-of-leonida.webp | https://odelun.com/lugar/gellhorn-fun-fair |
+| 10 | Mother Rushwood | `10-mother-rushwood.webp` | 1600×900 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-millport-mother-rushwood-wooden-statue.jpg | https://www.magicgameworld.com/gta-6-lummox-sculptures-junkyard-t-rex-mother-rushwood-chariot/ |
+| 11 | Large Lure | `11-large-lure.webp` | 1600×900 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-large-lure-leonida-snow-sculpture-locations-southern-ocean-beach-park-location.jpg | https://www.magicgameworld.com/gta-6-large-lure-leonida-snow-sculpture-locations/ |
+| 12 | Catalan Blvd Garden | `12-catalan-blvd-garden.webp` | 1363×766 | https://www.magicgameworld.com/wp-content/uploads/2026/12/gta-6-purple-hand-at-catalan-boulevard-garden.jpg | https://www.magicgameworld.com/gta-6-ron-car-wash-door-in-bayside-and-the-purple-hand-by-the-water/ |
+| 13 | Colossus | `13-colossus.webp` | 1152×648 | https://cheatlas.com/_astro/colossus.D9pzSn_4_Z2oDk75.webp | https://cheatlas.com/fr/collectibles/locations/wain-k-scan |
+| 14 | Blanco Memorial | `14-blanco-memorial.webp` | 1200×675 | https://gta6.house/media/gta6/lib-0e59c73af9.jpg | https://gta6.house/es/biblioteca/lugares/blanco-memorial |
+| 15 | Buckskin Swamp Totem | `15-buckskin-swamp-totem.webp` | 1280×720 | https://vice-city.app/img/map/ign/g1091703.webp | https://vice-city.app/fr/collectionnables/waink-scans |
+| 16 | Pixel Fountain | `16-pixel-fountain.webp` | 1280×720 | https://vice-city.app/img/map/ign/g1091661.webp | https://vice-city.app/fr/collectionnables/waink-scans |
+| 17 | Thrillbilly Mascot | `17-thrillbilly-mascot.webp` | 1280×720 | https://vice-city.app/img/map/ign/g1091705.webp | https://vice-city.app/fr/collectionnables/waink-scans |
+| 18 | The Grand Turkey of Capri | `18-the-grand-turkey-of-capri.webp` | 1600×900 | https://leonidaguide.gg/_astro/capri-grand-turkey.DtW9OUw6_1zc8s5.webp | https://leonidaguide.gg/wiki/luoghi/capri/ |
+| 19 | Neptune Rises | `19-neptune-rises.webp` | 1920×1080 | https://mmoabc.com/objstore/image/9912bf40adef249bbd7de220e05ed9a7.jpg | https://mmoabc.com/post/gamerant.com-_-waink-sculpture-locations-guide-in-gta-6 |
+| 20 | Vice Museum of Art Sculpture | `20-vice-museum-of-art-sculpture.webp` | 900×505 | https://explainary.net/assets/images/gta-6-vice-museum-emoji-sculpture.webp | https://explainary.net/fr/blog/art-dans-gta-6.html |
+| 21 | The Wonder Whale | `21-the-wonder-whale.webp` | 1280×720 | https://gtaculture.com/media/map/waink-sculptures-21-20261123.jpg | https://gtaculture.com/map?p=waink-sculptures-21 |
+| 22 | Princes Robot Bubblegum Statue | `22-princes-robot-bubblegum-statue.webp` | 1152×648 | https://cheatlas.com/_astro/princess-robot-bubblegum-statue.D2iJEg-Z_LdCJN.webp | https://cheatlas.com/es/collectibles/locations/wain-k-scan |
+| 23 | Monument of Leonidan Supremacy | `23-monument-of-leonidan-supremacy.webp` | 1280×720 | https://mundosemleibr.com/estatico/imagens/20261224-gta6-misterios-monumento-1280.webp | https://mundosemleibr.com/gta-6/misterios-segredos-mapa-leonida-gta-6/ |
+
+### Képkivételek
+
+- 01 Leonida Snow: 868×466-os forrásból felnagyítva (a nagyobb változatokon vízjel/HUD-felirat volt); a szobor így is tisztán látszik, mellette a Downtown Periscope is.
+- 20 Vice Museum of Art Sculpture: 900×505-ös forrásból felnagyítva, hogy a négy emojiarc egésze látszódjon.
+- 08, 13, 14, 22: 1152–1200 px széles forrásból enyhén felnagyítva 1280-ra.
+- 05 Junkyard T-Rex és 15 Buckskin Swamp Totem: távolabbi felvétel, a tárgy kicsi, de felismerhető (ezek voltak a vízjelmentes játékképek).
+- 08 Chariot to Valhalla: a szerkezet a kép jobb oldalán, árnyékban; a helyszínfelirat a sarkon látszik.
+- 19 Neptune Rises: sötét híd alatti felvétel, az alak a kép jobb felén; világosabb forrás csak 868 px-es volt.
+- 23 Monument of Leonidan Supremacy: a földgömbös oszlop tisztán látszik, a négy ló a talapzatnál kicsi.
+- Minden más kép a megnevezett szobrot tisztán, középpontban mutatja.
+
+
+## Gyűjthető kártyák (480 / 18 szett) — ellenőrzés 2026-12-29
+
+# Forrásnapló – Leonida Kalauz, Gyűjthető kártyák csomag
+
+Ellenőrizve: 2026-12-29. A magyar szöveg saját megfogalmazás, guide-szöveget nem vettünk át.
+Nem hivatalos rajongói kalauz; a Grand Theft Auto VI és a játékképek a Rockstar Games tulajdonai.
+Ebben a csomagban csak `cards.json`, `sources.md` és `images/set-<slug>.webp` fájlok vannak;
+az `index.html` / `data.js` / `app.js` fájlokat nem módosítottuk, az integrálás a szülő agent dolga.
+
+## Rendszerellenőrzés (legalább két forrás)
+
+A korábbi „480 kártya / 18 szett” állítás **igaz**:
+
+- PowerPyx (összesítő + szettenkénti oldalak): 18 szett, 480 egyedi lap, 3 szett a
+  Don't Touch My Deck trófeához, 15 szett a 100%-hoz, minimum 372 lap.
+  https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations
+- allgta6.org (kilenc útmutató összevetése: PowerPyx, games.gg, ConquestCapped, Red Bull,
+  FinalBoss, KeenGamer, Gfinity, GamesFuze, Dexerto térkép): ugyanaz a 480/18, a szettméretek
+  minden vizsgált útmutatóban azonosak.
+  https://allgta6.org/gta-6-collectible-cards-all-sets/
+- GTA HUB: 480 lap, 18 szett, szettenkénti teljes névsor helyleírásokkal (115 lap térképes ponttal).
+  https://gta-hub.eu/en/gta6/cards
+- SideQuestKit tracker: 480/18, szettnevek és méretek PowerPyx / TheBestMods / Tilt / IGN alapján.
+  https://sidequestkit.com/gta-6/collectible-cards
+- További egyező összesítők: https://gtascoop.com/guides/gta-6-collectible-cards/ ;
+  https://palmbandits.com/en/guides/gta-6-collectible-cards-all-sets-rewards/ ;
+  https://gta6secrets.net/en/secrets/card-sets-guide/
+
+Szettméretek (összesen 480): Vice City Flamingos 24, Vice City Narcos 24, Vice City Manatees 24,
+Vice City Club de Fútbol 30, Liberty City Swingers 24, Liberty City Penetrators 24,
+Liberty City Wrath 24, Los Santos Corkers 24, Los Santos Panic 24, Los Santos Pounders 24,
+Backyard Wrestling 12, America's Next Top Hooker 24, Delights Dancers 18,
+Jack of Hearts Dancers 36, Nine1Nine Dancers 36, The Legends of Ratface 36,
+Right Wing: America's Hero 36, Ed Comics Universe 36.
+10 sportcsapat-szett = 246 lap, 8 szórakoztató szett = 234 lap; öt szett 36 lapos.
+
+## Hogyan szerezhetők meg
+
+Több forrás egybehangzóan: **nincs csomagvásárlás és nincs csere**, minden lap fix helyen,
+a világban felvehető. Beltéren polcon/asztalon/pulton/hűtőn/falon, kültéren sárga fali
+(telefon)dobozban és szerszámosládán; egyes lapok széfben, tetőn, zárt/riasztós épületben,
+csónakkal vagy helikopterrel elérhető helyen vannak. A színváltozatok külön lapnak számítanak,
+a pontos másolat nem. Zálogházakban (Pawn Shop) eladhatók kb. $20-tól $1000 fölé, ritka
+változatok több ezer dollárért; az eladás nem törli a gyűjteménybeli bejegyzést.
+Követés: Progress → Collections → Collectible Cards.
+
+Források: PowerPyx és allgta6.org (fent), továbbá
+https://gtascoop.com/guides/gta-6-collectible-cards/ és
+https://grandtheft.fyi/gta-6-collectible-cards-guide/
+
+## Jutalmak
+
+- 3 teljes szett: Don't Touch My Deck trófea (leggyorsabb út 54 lap: 12+18+24).
+- 15 teljes szett: a 100%-os lista feltétele, az A Long Road trófeához szükséges.
+- Vice City Flamingos teljes szett: Bubblegum képernyőszűrő-cheat.
+- $250 000 gyűjthető tárgyak eladásából: Pixel Art képernyőszűrő-cheat (nem csak kártya).
+- Kihívás: 3 kártya Leonida mind az öt megyéjében.
+- A többi szettre és mind a 18 szett befejezésére a források nem jeleznek külön jutalmat.
+
+Források: allgta6.org, SideQuestKit, GTA HUB, gta6secrets.net (fent).
+
+## Lapnevek és ritkaság/változat
+
+A teljes 480 lapnév a GTA HUB szettenkénti listájából származik (fent), és két szettet
+teljes egészében, a többit mintákkal ellenőriztünk PowerPyx szettenkénti oldalain:
+
+- Vice City Flamingos (24/24 név és változat egyezik):
+  https://www.powerpyx.com/gta-6-vice-city-flamingos-collectible-card-set-locations/
+- Ed Comics Universe (36/36 név egyezik):
+  https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/
+- Delights Dancers névsorát további forrás is megerősíti:
+  https://completegta6.com/collectibles/gta-6-delights-dancers-cards-locations/
+
+A `rarity` mező a színváltozatot adja meg (Bronze/Silver/Gold, Pink/Purple/Deep Red stb.),
+mert a játékban a források szerint nincs hivatalos ritkasági elnevezés; a változat nélküli
+lapoknál `Standard` szerepel. A lapok sorrendje a GTA HUB listáját követi, ez nem minden
+szettnél bizonyítottan a játékbeli album sorrendje.
+
+**Egyedi laphelyek léteznek**: a GTA HUB mind a 480 laphoz terület- és helyleírást ad,
+PowerPyx szettenként számozott helylistát képekkel közöl. Ebben a csomagban a laponkénti
+helyeket nem közöljük, mert a kért `cards.json` séma nem tartalmaz helymezőt, és a források
+helyleírásai több ponton eltérnek (lásd alább). Ha a kalauz később laponkénti helyeket is
+mutatna, ahhoz külön, forrásonként egyeztetett helyadat-csomag kell.
+
+## Eltérések a források között
+
+- Korai listák 481 lapot írtak, mert az IGN táblázata a Los Santos Corkers szettet 25 laposnak
+  számolta; a játékbeli számláló és a többi útmutató szerint 24 (SideQuestKit).
+- Dexerto térképe 483 felvételi pontot jelöl, mert egyes lapok két helyen is előfordulnak;
+  ez nem növeli a 480 egyedi lapot (allgta6.org).
+- Egy összesítő szövegében „hat 36 lapos szett” szerepel, a saját táblázata és minden más
+  forrás szerint öt van; a kalauz az ötöt használja.
+- Szettnevek: „Backyard Wrestling” (PowerPyx, többség) és „B.A.M. Backyard Wrestling”
+  (GTA HUB; a Luke X lap képén B.A.M. felirat látszik). A kalauz a többségi nevet használja,
+  a B.A.M. alakot a magyar névben jelzi. „Club De Fútbol / Club de Fútbol / Club De Futbol”
+  írásmódok is előfordulnak; az IGN egyes neveket rövidít (Liberty Swingers, Ed Universe).
+- Változatnevek: a változat nélküli lap PowerPyxnél „White”, más útmutatóknál „Standard”;
+  a „Light Blue” változatot PowerPyx „Blue” néven rövidíti. A kalauz a Standard / Light Blue
+  alakot használja.
+- Ed Comics Universe: „Rightwing” (GTA HUB) és „Right Wing” (PowerPyx, egy helyen elütéssel
+  „Ring Wing”); „Diagnosis” egy helyen PowerPyxnél elütéssel „Diangosis”. A kalauz a
+  Rightwing / Diagnosis alakot használja.
+- Sárga dobozok: Red Bull szerint a bennük lévő lapok beleszámítanak a szettekbe, GamesFuze
+  szerint a tartalmuk véletlenszerű (készpénz/ékszer is lehet) és nem világos, újratöltődnek-e;
+  egyes források véletlenszerű lapot jeleznek belőlük. A kalauz fix helyként nem ígéri őket.
+- Starlet Motel: két lap (Victor Maravilla, Vicki) a 2. fejezet után elérhetetlenné válhat
+  több forrás szerint, GTA HUB Bryson Powerst is ide sorolja, más források szerint később is
+  vissza lehet menni, illetve Vickinek és Brysonnak második helye is van. A kalauz a
+  2. fejezet előtti felvételt javasolja biztos megoldásként.
+- Feloldás: a GTA Wiki szerint a lapok a Gone Fishing (1. fejezet) után nyílnak meg; ezt
+  más útmutató nem erősíti meg, ezért a kalauz nem közli tényként.
+- A Long Road: PowerPyx a 15 szetthez köti, games.gg/Red Bull szerint a teljes 100%-os lista
+  kell hozzá; a kalauz azt közli, hogy a 15 szett a 100%-hoz és így a trófeához szükséges.
+- Árak: Leroy Rook Bronze $4 800 (ConquestCapped, KeenGamer), máshol $6 000; a kalauz csak
+  a $20–$1000+ sávot és a több ezer dolláros ritka lapokat közli, egyedi árat nem.
+- Széfkódok egyes útmutatók szerint játékonként változhatnak; a kalauz kódot nem közöl.
+- Helyleírások: a GTA HUB több lapnál jelzi, hogy másik útmutató más területet ad meg
+  (például Harold Toye Pink: Vinewood Beach / Waning Sands). Ezért laponkénti helyet ebben
+  a csomagban nem közlünk.
+
+## Képek
+
+Valódi játékbeli kártyaképek (felvételi képernyőképek vagy a kártya grafikájának közeli képe),
+Rockstar Games tulajdon, `images/set-<slug>.webp`, WebP minőség 72, legfeljebb 1280 px szélesre
+méretezve (kisebb forrásnál nem nagyítottuk fel; lásd a méretoszlopot). Kontaktlapon
+szemrevételezve 2026-12-29-én; nagy vízjeles képet nem használtunk (a PowerPyx szettképernyői
+ezért kimaradtak). Csomagkép nincs, mert a játékban nincsenek kártyacsomagok; a fizikai
+Panini GTA VI kártyák külön termék, nem a játékbeli szettek képei, ezért nem használtuk őket.
+
+| Szett | Fájl | Méret | Kép URL | Forrásoldal |
+|---|---|---|---|---|
+| Vice City Flamingos (Julian Cruz Gold felvétel) | `set-vice-city-flamingos.webp` | 1280×720 | https://gta6map.page/img/still/s-guide-card-vice-city-flamingos-julian-cruz-gold.webp | https://gta6map.page/secrets/guide-card-vice-city-flamingos-julian-cruz-gold/ |
+| Vice City Narcos (Carl Kasey kártyagrafika) | `set-vice-city-narcos.webp` | 960×1440 | https://media.dexerto.com/media/gta-6-carl-kasey-vice-city-narcos-card.jpg?width=1200&quality=75&format=auto | https://www.dexerto.com/wikis/gta-6/collectible-cards/ |
+| Vice City Manatees (Delord Nathan Alford felvétel) | `set-vice-city-manatees.webp` | 1200×675 | https://neonpalme.de/img/gta-6-sammelkarte-manatees.jpg?v=0d083c00 | https://neonpalme.de/en/gta-6-collectible-cards |
+| Vice City Club de Fútbol (Lupin Juarez kártyagrafika) | `set-vice-city-club-de-futbol.webp` | 960×1440 | https://media.dexerto.com/media/gta-6-lupin-juarez-vice-city-club-de-futbol-card-v2.jpg?width=1200&quality=75&format=auto | https://www.dexerto.com/wikis/gta-6/collectible-cards/vice-city-club-de-futbol/lupin-juarez-card/ |
+| Liberty City Swingers (Seo-Jun Kim felvétel) | `set-liberty-city-swingers.webp` | 1280×720 | https://vicecityhispano.com/assets/guias/cartas/carta-swingers-seo-jun-kim.jpg | https://vicecityhispano.com/en/gta-6-collectible-cards |
+| Liberty City Penetrators (Remy Herbert felvétel) | `set-liberty-city-penetrators.webp` | 1280×720 | https://vifieldguide.com/assets/img/shots/col/collectible-cards/penetrators-11-close.webp | https://vifieldguide.com/collectibles/collectible-cards/ |
+| Liberty City Wrath (Atonga Alaalatoa felvétel) | `set-liberty-city-wrath.webp` | 1280×720 | https://vifieldguide.com/assets/img/shots/col/collectible-cards/wrath-1-close.webp | https://vifieldguide.com/collectibles/collectible-cards/ |
+| Los Santos Corkers (Carlos Larios kártyagrafika) | `set-los-santos-corkers.webp` | 960×1441 | https://media.dexerto.com/media/gta-6-carlos-larios-los-santos-corkers-card-v2.jpg?width=1200&quality=75&format=auto | https://www.dexerto.com/wikis/gta-6/collectible-cards/los-santos-corkers/carlos-larios-card/ |
+| Los Santos Panic (Carl Camp felvétel) | `set-los-santos-panic.webp` | 1280×720 | https://gta6pedia.ru/assets/img/editorial/dec15-cards/panic-close.webp | https://gta6pedia.ru/stati/gta-6-los-santos-corkers-route/ |
+| Los Santos Pounders (Lionel Taber kártyagrafika) | `set-los-santos-pounders.webp` | 960×1440 | https://media.dexerto.com/media/gta-6-lionel-taber-los-santos-pounders-card.jpg?width=1200&quality=75&format=auto | https://www.dexerto.com/wikis/gta-6/collectible-cards/los-santos-pounders/ |
+| Backyard Wrestling (Luke X felvétel) | `set-backyard-wrestling.webp` | 1280×1009 | https://static.metaforge.app/posts/gta-6/img-1798068513721-vf1t7d | https://metaforge.app/gta-6/gta-6-collectible-cards-all-sets |
+| America's Next Top Hooker (Beverly Gold felvétel) | `set-americas-next-top-hooker.webp` | 1280×720 | https://vifieldguide.com/assets/img/shots/col/collectible-cards/hooker-beverly-gold-close.webp | https://vifieldguide.com/collectibles/area/mariana-county/ |
+| Delights Dancers (Cleo felvétel) | `set-delights-dancers.webp` | 1280×720 | https://gta6map.city/img/still/Cio-delights--2886_6551.webp | https://gta6map.city/locations/delights/delights-card-cleo-standard/ |
+| Jack of Hearts Dancers (Vanessa kártyagrafika) | `set-jack-of-hearts-dancers.webp` | 960×1440 | https://media.dexerto.com/media/gta-6-vanessa-jack-of-hearts-dancers-card.jpg?width=1200&quality=75&format=auto | https://www.dexerto.com/wikis/gta-6/collectible-cards/jack-of-hearts-dancers/ |
+| Nine1Nine Dancers (Louise Gold felvétel) | `set-nine1nine-dancers.webp` | 1280×640 | https://www.gta6heists.com/assets/money/collectible-cards/gta-6-nine1nine-dancers-louise-gold-premium-edition-card.webp | https://www.gta6heists.com/money/collectible-cards |
+| The Legends of Ratface (The Ratster Purple felvétel) | `set-the-legends-of-ratface.webp` | 1280×720 | https://revorun.com.br/assets/img/materias/a-rockstar-inventou-seu-proprio-batman-em-gta-vi/carta-ratster-interna-a8acb69b-1600.jpg | https://revorun.com.br/files/a-rockstar-inventou-seu-proprio-batman-em-gta-vi/ |
+| Right Wing: America's Hero (Right Wing felvétel) | `set-right-wing-americas-hero.webp` | 1280×774 | https://vicekompass.de/_astro/sammelkarten-right-wing.CBP4jXTw_ZdyEPX.webp | https://vicekompass.de/sammelobjekte/sammelkarten-right-wing-america-s-hero-alle-36-fundorte/ |
+| Ed Comics Universe (Femi-Nemesis Bronze felvétel) | `set-ed-comics-universe.webp` | 1200×675 | https://neonpalme.de/img/gta-6-sammelkarte-femi-nemesis.jpg?v=8fbe520a | https://neonpalme.de/en/gta-6-collectible-cards |
