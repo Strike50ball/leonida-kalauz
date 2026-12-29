@@ -1,5 +1,5 @@
 /* Leonida Kalauz service worker: offline gyorsítótár az app-héjhoz és az adat-/képfájlokhoz. */
-var LK_CACHE = 'leonida-kalauz-web-v1';
+var LK_CACHE = 'leonida-kalauz-web-v2';
 var LK_ASSETS = [
   './',
   'index.html',
@@ -8,6 +8,9 @@ var LK_ASSETS = [
   'data.js',
   'images-ui.js',
   'images-missions.js',
+  'images-missions-2.js',
+  'images-missions-3.js',
+  'images-missions-4.js',
   'images-easter.js',
   'images-collectibles-1.js',
   'images-collectibles-2.js',
