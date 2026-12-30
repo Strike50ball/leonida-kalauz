@@ -1,5 +1,5 @@
 /* Leonida Kalauz service worker: offline gyorsítótár az app-héjhoz és az adat-/képfájlokhoz. */
-var LK_CACHE = 'leonida-kalauz-web-v5';
+var LK_CACHE = 'leonida-kalauz-web-v6';
 var LK_ASSETS = [
   './',
   'index.html',

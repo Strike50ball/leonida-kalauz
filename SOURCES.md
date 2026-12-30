@@ -1286,3 +1286,193 @@ Eredeti gyűjtemény: https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locati
 | 124 | `images/124.webp` | https://gta6guide66.com/assets/locations/7f2b1d2b722d5290.webp |
 | 125 | `images/125.webp` | https://gta6guide66.com/assets/locations/19056556a3c72e26.webp |
 
+
+## Mellékküldetések (ellenőrizve: 2026-12-31)
+
+31 lánc, 110 küldetésbejegyzés (a Bret Target Deckek, Moses/Wyman autói és Randy autói külön bejegyzések). Minden lánc legalább két független forrásból ellenőrizve; a magyar leírások eredeti megfogalmazásúak. Képek: játékbeli felvételek a forrásoldalakról 1280×720 WebP-re vágva; hat láncnál (Scarlet, Eddie, Bret, Billy, Yago, Papa Audacity) a forráskép nem volt letölthető, ezért meglévő játékbeli kalauzkép szerepel borítóként. Freddie képe 300px forrásból nagyítva.
+
+### dr-merle-final-flush (Dr. Merle (No Flushers))
+Források: https://www.powerpyx.com/gta-6-the-final-flush-meet-at-franks-waffles-walkthrough/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://totalgta.com/gta-6-optional-missions-and-side-jobs-list/
+- Eltérés: Egyes listák 1. fejezethez sorolják, a részletes útmutatók szerint bármely fejezetben indítható.
+- Eltérés: A kódot csak egyes források adják meg (00-00-02).
+
+### freddie-defenses (Freddie)
+Források: https://www.powerpyx.com/gta-6-retest-freddies-defenses-walkthrough/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions
+- Eltérés: A fizetség forrásonként eltér: 5 000–10 000 $; egyesek szerint maradva 7 500 $, távozva 6 250 $ plusz Dubsta, mások egységes 10 000 $-t írnak.
+- Eltérés: A Dubsta/pizsama megszerzésének feltétele nem minden forrásnál egyértelmű.
+
+### capri-police-invitation (Capri Police (nincs jelölt adó))
+Források: https://www.powerpyx.com/gta-6-by-invitation-only-walkthrough/; https://neoncoast.org/side-missions; https://grandsix.gg/missions/capri-cops-by-invitation-only/; https://gtascoop.com/guides/gta-6-capri-cops-secret-mission/
+- Eltérés: Indítás: PowerPyx szerint bármely fejezet, más források 3. fejezetet (egyik 2. fejezet Coffee Break utánt) írnak.
+- Eltérés: Az aranyszobor-performer megmenthetőségéről eltérnek a források: többség szerint nem menthető, PowerPyx szerint gyors akcióval vagy checkpoint-újratöltéssel igen.
+- Eltérés: A puska kihagyhatósága: egyesek szerint végleg elveszik, PowerPyx szerint később a helyszínen felvehető.
+- Eltérés: A glorydays/totalgta listák nem sorolják a trófeába számító láncok közé (9 láncot írnak Capri nélkül), PowerPyx és mások igen (10 számító lánc).
+
+### dodos-rising (Dodos Rising (Rosebud, Noah, Tyler, Yvonne))
+Források: https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://gtanswers.com/guides/dodos-rising-missions/; https://totalgta.com/gta-6-optional-missions-and-side-jobs-list/
+- Eltérés: Nyitás: egyes listák 3. fejezetet írnak, a részletes források szerint a tüntetők már 1. fejezettől elérhetők.
+- Eltérés: Twin Flames/Dodo, Rise! szereplője: Lucia-only vs. bármelyik karakter.
+- Eltérés: Trófea: a legtöbb forrás szerint számít a Strangers & Freaksbe, néhány lista kihagyja.
+- Eltérés: A cím írásmódja: Dodo Rise vs. Dodo, Rise!
+
+### scarlet-sun (Scarlet (Scarlet Sun))
+Források: https://www.powerpyx.com/gta-6-scarlet-sun-return-to-scarlet-walkthrough/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://heistatlas.com/en/database/missions/scarlet-sun/
+- Eltérés: Fejezet: bármely vs. 2. fejezet.
+- Eltérés: Az első olvasásért egyesek szerint fizetni kell, mások csak borravalós üveget említenek.
+- Eltérés: A stand pontos helyére tartalék helyszíneket is írnak egyes források (Millport környéke, tengerpart).
+
+### shirley-errands (Shirley)
+Források: https://www.powerpyx.com/gta-6-get-shirleys-rum-walkthrough/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://totalgta.com/gta-6-optional-missions-and-side-jobs-list/
+- Eltérés: A robogós munka jutalma: PowerPyx szerint nincs, mások szerint Shirley Penumbrája kölcsönözhető utána.
+- Eltérés: A Focus-bónusz mértéke: egyes források kb. +3%-ot, a kutya megsimogatásával összesen +6%-ot írnak.
+
+### kenton-dive-sites (Kenton Rees)
+Források: https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://gtanswers.com/guides/underwater-discoveries-and-kenton/
+- Eltérés: A finálé címe Maritime Dispute vs. Maritime Disputes.
+- Eltérés: A Check in with Kenton időzítése: egyesek szerint 2, mások szerint 3 kitisztított helyszín után hív.
+- Eltérés: A merülőhelyek száma: glorydays '7 dive sets, 2 missions' formában írja, mások 3 küldetést sorolnak.
+
+### cal-fishing-ring-bell (Cal Hampton)
+Források: https://www.powerpyx.com/gta-6-catch-a-bigger-fish-walkthrough/; https://neoncoast.org/side-missions; https://glorydays.gg/guides/side-missions; https://viceboard.com/side-missions/cal/
+- Eltérés: A póló/sapka ingyen átvehető vs. megvásárolható a bárban.
+- Eltérés: Ring the Bell 100%-hoz kell-e: egy forrás önellentmondóan mindkettőt állítja; a missable küldetések általában nem kellenek.
+- Eltérés: Cal lánca egyes listákban csak a horgászat, mások a Ring the Bellt és a további horgászkihívásokat is ide sorolják.
+
+### kirk-skunk-ape (Kirk)
+Források: https://www.powerpyx.com/gta-6-search-for-the-skunk-ape-walkthrough/; https://glorydays.gg/guides/side-missions; https://neoncoast.org/side-missions; https://totalgta.com/gta-6-optional-missions-and-side-jobs-list/
+- Eltérés: Finálé szereplője: Lucia-only vs. aki az első két munkát csinálta / Jason is.
+- Eltérés: Első munka fizetsége: 1 000 $ vs. egyes jelentésekben 500 $.
+- Eltérés: A röplap helye: Skeeter's (Hamlet) vs. Rusty Anchor (Key Lento); egyesek szerint előbb találkozni kell a Skunk Ape-pel.
+- Eltérés: A fafigurák jelzése Focusban: zöld füst vs. narancssárga fény.
+
+### lucia-homecoming-clockout-drugs (Lucia / Andy / Cal (üzenetek))
+Források: https://www.powerpyx.com/gta-6-coming-home-lucias-release-walkthrough; https://neoncoast.org/side-missions; https://gta6versity.com/en/guides/gta-6-chapter-1-optional-missions-groceries-flowers-necklace-chop-clothes; https://gtaplaybook.com/gta6/answers/find-the-lost-drugs/; https://www.gtavibes.com/guides/gta-6-find-the-lost-drugs-package-locations
+- Eltérés: Nyaklánc ára: 475 $ a legtöbb forrásnál, PowerPyx Coming Home oldala 425 $-t ír.
+- Eltérés: Virág árak: 10/25 $ vs. 5 $-os kis csokor is szerepel egyes forrásokban.
+- Eltérés: Find the Lost Drugs indítása: Buck Me, Down to Earth vagy Clean Up After Donnie után; adója Cal, Brian vagy Donnie néven szerepel.
+- Eltérés: Thorpe Adventures tartalma: fél tégla vs. három fél tégla/rész; összesen 7 csomag + fél tégla a leggyakoribb szám.
+- Eltérés: Eladási határidő Donnie-nál: Swamped vs. Clear Skies; utána csomagonként kevesebbet fizetnek más orgazdák.
+- Eltérés: Clock Out kapcsolati feltétele (3/4 szív) nem minden forrásnál szerepel.
+
+### kyle-mckittrick (Kyle McKittrick)
+Források: https://www.vicecitytracker.com/side-missions/kyle; https://gtaplaybook.com/gta6/answers/kyle/; https://www.sidekwest.online/blog/gta-6-kyle-mckittrick/; https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions
+- Eltérés: Eper hatása: PowerPyx szerint ideiglenes, több másik forrás szerint tartósan növeli a maximális állóképességet.
+- Eltérés: Kifizetések: az 1. küldetésre egy forrás 600 $-t, a 2.-ra 1 500–2 000 $-t is jelentett a többségi 400 $ / 1 000 $ helyett.
+- Eltérés: A Buddy? fejezete: listákban 2. fejezet, de az üzenet gyakran csak a 3. fejezet közepén érkezik; egy forrás szerint Kyle már az 1. fejezetben elérhető.
+
+### alvan-missing-tourists (Alvan West (Kelly County Tip Line))
+Források: https://www.vicecitytracker.com/side-missions/alvan; https://gta6smash.com/guides/gta-6-alvan-west-missing-tourists-locations-endings/; https://guiasgta6.com/en/guides/gta-6-strangers-and-freaks-alvan-missions/; https://vicecitysupport.com/gameplay/how-to-find-the-serial-killer-in-gta-6/
+- Eltérés: A második küldetés neve forrásonként Missing Person vagy Return to the Trophy Room.
+- Eltérés: A bánya helye: Dawson Dam környéke (több forrás) vs. Kalaga Reservoir (PowerPyx).
+- Eltérés: A kapcsolat-bónuszt egyesek az egyedüli, mások a közös útvonalhoz kötik; a bányában található fegyverek listája is eltér (egy forrás egyedi fegyvert nem talált).
+- Eltérés: Egy forrás a nevet Alvin Weston alakban írja a többségi Alvan West helyett.
+
+### moses-vehicle-deliveries (Moses Watkins)
+Források: https://guiasgta6.com/en/guides/gta-6-strangers-and-freaks-moses-missions/; https://bromodding.com/gta-6-moses-deliveries/; https://gta6fg.com/guides/moses-vehicles/; https://gta6heat.com/moses-cars
+- Eltérés: Járműszám: 6 opcionális kérés, vagy 7 a Daily Driver történeti Crawlerével együtt – ugyanarról a listáról van szó.
+- Eltérés: A Nightblade fizetségére egy forrás 6 500 $-t ad a többségi 6 310 $ helyett; az állapotbónusz pontos összege is forrásonként eltér.
+- Eltérés: A kérések érkezése: egyes források szerint egyenként, mások szerint kötegekben (előbb Futo+Yosemite, majd Hellion+Bandito+Vamos) nyílnak.
+
+### bret-vogel-hunting (Bret Vogel)
+Források: https://gtaside.com/tips/gta6/bret-target-decks/; https://sunsetcodex.com/en/how-to/gta-6-bret-target-decks-all-15-cane-toad-rewards/; https://gta6playertools.com/locations/target-decks; https://gtamaps.online/en/guides/bret-hunting/
+- Eltérés: A deckek kifizetései közelítő, hibátlan állapotra vonatkoznak; jó állapotban kevesebb jár, a források összege kb. 94 000–94 500 $.
+- Eltérés: Egyes deckek keresési területeit a források eltérően adják meg – a saját térképed lila zónái az irányadók.
+- Eltérés: A Fair Game trófeát a források az első egyedi állathoz kötik, egy összesítő viszont a szál befejezéséhez; a W-22 neve Wortham/Wartham alakban is szerepel.
+
+### billy-thrillbillies (Billy (Thrillbillies))
+Források: https://gtaside.com/tips/gta6/billy-missions/; https://gtaculture.com/guides/gta-6-billy-thrillbillies-questline; https://guiasgta6.com/en/guides/gta-6-strangers-and-freaks-billy-missions/; https://gtaplaybook.com/gta6/answers/billy/
+- Eltérés: A Mall Rats széfkódját (4207) több forrás is csak jelentettnek, játékonként változónak tartja.
+- Eltérés: A Sanchez gyorsaságáról eltérnek a vélemények: egyesek szerint gyorsabb, mások szerint alig különbözik a Mancheztől.
+- Eltérés: A The Impaler körözése forrásonként két vagy három csillag; a két 2. fejezetes küldetést néha a főküldetések közé számolják (91 vs. 93).
+
+### wyman-cars-ultimate (Wyman)
+Források: https://www.powerpyx.com/gta-6-find-cars-for-wyman-walkthrough-all-wyman-car-locations; https://gta.media/gta-6-wymans-cars/; https://whofinished.com/en/guides/gta-6-wyman-classic-cars; https://leonidagaming.com/articles/gta-6-wyman-cars.html
+- Eltérés: A '72 Deviant díja többségében 1 000 $, egy forrás 1 500 $-t ír; a Riata/Mamba GT/Kit Car 1 500 $-os díját kevesebb forrás erősíti meg, mint a Transgressorét.
+- Eltérés: Egy forrás szerint Wyman szkennelésenként 50 $-t fizet BuckMe-n – ezt második nagy forrás nem erősítette meg.
+- Eltérés: A késői kezdéskor jelentett fizetési hiba (kb. 4. fejezettől) egy forrás figyelmeztetése, javításáról nincs megerősített adat.
+
+### coffee-break-optional-jobs (Lucia (Coffee Break után))
+Források: https://guiasgta6.com/en/guides/gta-6-optional-hits-avery-pawn-kingpin-bowling/; https://gtaplaybook.com/gta6/answers/coffee-break/; https://gta6land.com/en/news/gta-6-coffee-break-impound-bowling-pawn-shop-mud-club; https://gtanswers.com/guides/chapter-2-port-gellhorn-jobs/
+- Eltérés: Avery Pawn széfkódja: nincs fix kód, játékonként változik (források 6499-et és 6943-at is láttak).
+- Eltérés: Kingpin Bowling bevétele: kb. 3 900–5 900 $ térképadat, kb. 6 400 $ összbevétel és kb. 3 000 $ a széfben – a zsákmánytól függ.
+- Eltérés: Az Impounded Vehicle körözése egy vagy két csillag forrásonként; a bejutás kerítésen áthajtással és konténeren átmászással is leírt.
+
+### yago-street-races (Yago Jiménez)
+Források: https://gtaside.com/tips/gta6/yago-missions/; https://www.keengamer.com/articles/guides/gta-6-all-yago-missions-walkthrough/; https://guiasgta6.com/en/guides/gta-6-strangers-and-freaks-yago-missions/; https://hudwire.com/gta-6-yago-missions/
+- Eltérés: Az első verseny játszhatósága: a legtöbb forrás szerint mind a négy csak Jason, egy összesítő szerint az első verseny Luciával is indítható.
+- Eltérés: A Brother to Brother jutalma: Yago autója minden forrásnál, egyesek ezen felül 9 000 $-os jelölt pénzes táskát is említenek.
+- Eltérés: Ha a Race Against Yago lejár: a többségi álláspont szerint csak a verseny és a pénze vész el, a szál folytatódik és továbbra is számít a trófeába; egyes jelentések elakadásról szólnak.
+
+### andy-cellerica (Andy (Cellerica))
+Források: https://openleonida.com/guides/gta-vi-andy-missions-cellerica/; https://leonidainfo.com/en/articles/gta-6-andy-cellerica-missions-guide/; https://playgta6.co.uk/gta-6-andys-cellerica-missions/; https://gta6smash.com/guides/gta-6-andy-cellerica-missions-walkthrough/
+- Eltérés: A Mami Knows Best és Car Service előfeltétel: egyes források kötelezőnek, mások csak szokásos sorrendnek tartják.
+- Eltérés: Az 5 000 $ díjat és az 1 800 $-os furgonfizetséget egy forrás csak jelentett, nem megerősített összegként kezeli.
+- Eltérés: Egyes források a finálé jutalmához ingyenes magánrepülőt (Shamal) is említenek, mások nem; a Peach! ruházatának megtarthatósága is eltérően szerepel.
+
+### yasmani (Yasmani Cabrera)
+Források: https://gtaplaybook.com/gta6/answers/yasmani/; https://grandtheft.fyi/gta-6-yasmani-jobs-guide/; https://neoncoast.org/side-missions; https://glorydays.gg/guides/side-missions; https://www.powerpyx.com/gta-6-thats-where-the-money-is-wait-at-the-cafe-walkthrough/
+- Eltérés: A That's Where The Money Is… bevételét egyes források kb. 80 000 $-ra, mások 70 000–106 000 $-ra teszik.
+- Eltérés: A Bank Jobs tipp ára: egy forrás 3 000 $-t ír, mások nem adnak árat.
+- Eltérés: Az ATM-kör kimaradhatósága és a Gold Blammer pontos boltja játékonként/forrásonként eltér.
+
+### randy (Randy Kozlov)
+Források: https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough; https://chatexploded.com/money/randys-wish-list/; https://neoncoast.org/side-missions; https://glorydays.gg/guides/side-missions; https://sixlore.com/guides/gta-6-randys-wish-list-car-locations
+- Eltérés: Az autók száma: PowerPyx 16-os táblát ír a történetbeli Zorrussóval, más forrás 18 + Thraxot számol, mert a Coquette D10-et, a Mambát és további modelleket is a listához vesz.
+- Eltérés: A Thrax értékét egyes források 21 250 $-ra, a Mansion Thrax kifizetését 31 510 $-ra teszik.
+- Eltérés: A fejlett nyomkövető eltávolításának feltétele (Dale Mamba, illetve egy 4. fejezetes küldetés) forrásonként eltér.
+
+### tyrone-kitty-litter (Tyrone)
+Források: https://heistatlas.com/en/database/missions/spin-on-this/; https://sixstargames.com/guides/gta-6-kitty-litter-labs-locations/; https://mygta6map.com/en/guides/side-missions/tyrone/; https://www.powerpyx.com/gta-6-collect-tyrones-gift-walkthrough; https://neoncoast.org/side-missions
+- Eltérés: A laborok száma: egyes források 13–14-et, mások 20-at számolnak; a Spin On Thishez kb. 14–15 felgyújtott labor kell.
+- Eltérés: Egyes játékosok szerint a Spin On This után a maradék labor már nem gyújtható fel, mások szerint igen.
+- Eltérés: A lánc nem minden forrás szerint számít a Strangers & Freaks trófeába, de saját trófeája van.
+
+### dunk-robbery-tips (Dunk)
+Források: https://www.powerpyx.com/gta-6-dunks-robbery-tips-locations/; https://heistnotes.net/side-missions/; https://openleonida.com/guides/gta-vi-strangers-and-freaks/; https://glorydays.gg/guides/side-missions
+- Eltérés: A harmadik hely: PowerPyx Starlet Motelt ír, más források Emerald Springs melletti 24/7 benzinkutat/boltot említenek.
+- Eltérés: A fejezet: a tippek a 3. fejezetben érkeznek, de Dunkkal már a 2. fejezet Slam Dunk küldetésében találkozol; egyes oldalak ezért 2. fejezetként listázzák.
+- Eltérés: A bevételt egyes oldalak 9 000–12 000 $ körülire teszik, mások szerint nincs fix összeg.
+
+### papa-audacity (Papa Audacity)
+Források: https://www.gtavibes.com/guides/gta-6-papa-audacity-missions-walkthrough; https://gtaside.com/tips/gta6/papa-audacity-missions/; https://openleonida.com/guides/gta-vi-strangers-and-freaks/; https://neoncoast.org/side-missions
+- Eltérés: Az AudaCity Stunts jutalma: egyes források szerint nincs, mások szerint a Sanchez motor megtartható.
+- Eltérés: A karakterváltás tilalma: van, aki csak az 1–2. küldetésre, van, aki az egész láncra írja.
+- Eltérés: A Sandking eladási ára kb. 10 000 $ fölött van, pontos összegben eltérnek a források.
+
+### eddie-acosta-party (Eddie Acosta)
+Források: https://www.powerpyx.com/gta-6-attend-eddie-acostas-party-walkthrough/; https://gtafieldguide.com/missions/chapter-4/attend-eddie-acostas-party/; https://neoncoast.org/side-missions
+- Eltérés: A követelt összeg a legtöbb forrás szerint 50 000 $, egyes listák 20 000–50 000 $ sávot írnak.
+- Eltérés: A küldetés besorolása: Strangers and Freaks vagy opcionális történetküldetés, forrásonként eltér.
+
+### pilot-pete (Pilot Pete)
+Források: https://gtaplaybook.com/gta6/answers/pilot-pete/; https://gtaside.com/tips/gta6/pilot-pete-missions/; https://neoncoast.org/side-missions; https://sidekwest.online/blog/gta-6-pilot-pete/
+- Eltérés: A 3–5. küldetés neve: Hostile Takeover / Stormy Weather / Over and Out, illetve Pete's Deliveries: Southpoint / Avery Allen és Deliver Packages néven is szerepel.
+- Eltérés: A Stormy Weather fizetése 17 000 vagy 20 000 $ forrástól függően, így az összesen 89 000–92 000 $.
+- Eltérés: Az utolsó rész jutalmaként egyes források megtartható Dodo repülőt is említenek.
+
+### shayna-free-call (Shayna)
+Források: https://heistatlas.com/en/database/missions/this-is-a-free-call-from/; https://www.videogameschronicle.com/guide/gta-6-this-is-a-free-call-from-walkthrough-how-to-pick-up-shayna/; https://www.keengamer.com/articles/guides/gta-6-pick-up-shayna-walkthrough-this-is-a-free-call-from-choices-and-max-reward/; https://neoncoast.org/side-missions
+- Eltérés: A fejezet: a legtöbb forrás 4. fejezetet és Lawyer Upot ír, mások 3. fejezetet és South Leonida Real Estate-et.
+- Eltérés: A lassú reakció kimenetele: egyes források szerint egy tégla marad (1 200–1 600 $), mások szerint túszhelyzet jön, ahol Shayna halálával kb. 10 000 $ is szerezhető.
+
+### bad-driver-felipe (Andrea)
+Források: https://gtaplaybook.com/gta6/answers/felipe/; https://screenrant.com/gta-6-kill-spare-felipe-bad-drive-mission; https://gta6notebook.com/walkthrough/bad-driver-find-felipe/; https://neoncoast.org/side-missions
+- Eltérés: A megnyílás feltétele: egyes források feltétel nélkül a Party Hard utánra teszik, mások szerint csak tökéletlen Cartel Heist-menekülés után jön.
+- Eltérés: Az Impaler eladási ára kb. 2 450 $, regisztrálása 1 050 $; a pontos értékekben kisebb eltérések vannak.
+
+### drequans-gift (Dre'Quan Priest)
+Források: https://openleonida.com/wiki/missions/drequans-gift/; https://gtaside.com/games/gta6/vehicles/nagasaki-sfb-1000/; https://neoncoast.org/side-missions; https://eggflag.com/gta-6/vehicles/dre-quan-s-gift-kd-s-sfb-1000-sportbike
+- Eltérés: Egyes források szerint Dre'Quan 6 000 $-t is küld BuckMe-n, mások csak a motort említik.
+- Eltérés: A motor eladási ára 7 350–8 085 $ között szerepel a forrásokban.
+- Eltérés: Két régebbi forrás a 3. fejezetbe teszi az ajándékot, a többség a 4. fejezetes Photo/Shoot utánra.
+
+### no-paws-clause (Chase)
+Források: https://heistatlas.com/en/database/missions/no-paws-clause/; https://www.keengamer.com/articles/guides/gta-6-no-paws-clause-furry-mission-walkthrough-location-and-furry-dw-9/; https://gtaside.com/tips/gta6/no-paws-clause/; https://neoncoast.org/side-missions
+- Eltérés: A készpénz összege 12 500 vagy 15 000 $ forrástól és időzítéstől függően.
+- Eltérés: Az utca neve Mirimar és Miramar alakban is szerepel.
+- Eltérés: Eltérő, hogy Chase halála/elkerülése után visszatér-e a találkozás néhány játékbeli nap múlva.
+
+### its-a-date (Jason és Lucia (nincs megbízó))
+Források: https://heistatlas.com/en/database/missions/its-a-date/; https://openleonida.com/wiki/missions/its-a-date/; https://zero1gaming.io/guides/gta-6-its-a-date-walkthrough; https://neoncoast.org/side-missions
+- Eltérés: Vitatott, hogy beleszámít-e a 100%-os teljesítésbe: opcionális, de egyes 4. fejezetes listákon szerepel.
+- Eltérés: A kapcsolatjavulás mértéke egyik forrásban sincs számszerűsítve.

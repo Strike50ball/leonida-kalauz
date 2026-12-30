@@ -34,6 +34,12 @@
     var flamingosKey = 'leonida-kalauz-flamingos-v1';
     var foundFlamingos = {};
     try { foundFlamingos = JSON.parse(localStorage.getItem(flamingosKey) || '{}') || {}; } catch (e) { foundFlamingos = {}; }
+    var sideKey = 'leonida-kalauz-side-v1';
+    var doneSide = {};
+    try { doneSide = JSON.parse(localStorage.getItem(sideKey) || '{}') || {}; } catch (e) { doneSide = {}; }
+    var sideCharacter = 'all';
+    var sideStatus = 'all';
+    var sideQuery = '';
     var flamingoCounty = 'all';
     var flamingoStatus = 'all';
     var flamingoQuery = '';
@@ -53,6 +59,7 @@
         localStorage.setItem(collectKey, JSON.stringify(foundCollect));
         localStorage.setItem(cardsKey, JSON.stringify(ownedCards));
         localStorage.setItem(flamingosKey, JSON.stringify(foundFlamingos));
+        localStorage.setItem(sideKey, JSON.stringify(doneSide));
       } catch (e) {}
     }
 
@@ -265,6 +272,41 @@
       root.querySelector('#lk-empty').hidden = visible !== 0;
     }
 
+    function refreshSide() {
+      var cards = root.querySelectorAll('[data-side-card]');
+      var count = 0;
+      cards.forEach(function (card) {
+        var isDone = !!doneSide[card.dataset.sideCard];
+        if (isDone) count++;
+        card.classList.toggle('is-done', isDone);
+        var badge = card.querySelector('.lk-done-badge');
+        if (badge) badge.hidden = !isDone;
+      });
+      var percent = cards.length ? Math.round((count / cards.length) * 100) : 0;
+      var bar = root.querySelector('#lk-side-progress-bar');
+      var label = root.querySelector('#lk-side-progress-label');
+      if (bar) bar.style.width = percent + '%';
+      if (label) label.textContent = count + ' / ' + cards.length + ' lánc kész · ' + percent + '%';
+      root.querySelectorAll('[data-toggle-side]').forEach(function (btn) {
+        var isDone = !!doneSide[btn.dataset.toggleSide];
+        btn.setAttribute('aria-pressed', isDone ? 'true' : 'false');
+        btn.textContent = isDone ? '✓ Kész — visszavonom' : 'Késznek jelölöm';
+      });
+    }
+    function applySideFilters() {
+      var visible = 0;
+      root.querySelectorAll('[data-side-card]').forEach(function (card) {
+        var id = card.dataset.sideCard;
+        var matchesCharacter = sideCharacter === 'all' || card.dataset.character === sideCharacter || (card.dataset.character === 'Közös' && (sideCharacter === 'Jason' || sideCharacter === 'Lucia'));
+        var matchesStatus = sideStatus === 'all' || (sideStatus === 'done' ? !!doneSide[id] : !doneSide[id]);
+        var matchesQuery = !sideQuery || normalize(card.dataset.search).indexOf(normalize(sideQuery)) !== -1;
+        var show = matchesCharacter && matchesStatus && matchesQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      var empty = root.querySelector('#lk-side-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
     function refresh() {
       refreshProgress();
       applyFilters();
@@ -272,6 +314,7 @@
       applyEggFilters();
       refreshCollect(); refreshCards(); refreshFlamingos();
       applyCollectFilters();
+      refreshSide(); applySideFilters();
     }
 
 
@@ -324,6 +367,7 @@
     // könnyebb (a küldetésképek továbbra is azonnal elérhetők).
     var lazyGroups = {
       eggs: ['images-easter.js'],
+      side: ['images-side-1.js'],
       collect: [
         'images-collectibles-1.js', 'images-collectibles-2.js',
         'images-collectibles-3.js', 'images-collectibles-4.js',
@@ -447,6 +491,26 @@
       root.querySelector('#lk-modal-close').focus();
     }
 
+    function openSide(id, openMap) {
+      ensureLazyImages('side');
+      var template = root.querySelector('#lk-side-template-' + id);
+      if (!template) return;
+      lastFocus = document.activeElement;
+      modalContent.innerHTML = '';
+      modalContent.appendChild(template.content.cloneNode(true));
+      hydrateImages(modalContent);
+      backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      bindDetail(modalContent);
+      refreshSide();
+      var modal = root.querySelector('.lk-modal');
+      modal.scrollTop = 0;
+      if (openMap) {
+        var mapBtn = modalContent.querySelector('[data-toggle-detail-map]');
+        if (mapBtn) mapBtn.click();
+      }
+      root.querySelector('#lk-modal-close').focus();
+    }
     function closeMission() {
       backdrop.hidden = true;
       modalContent.innerHTML = '';
@@ -483,6 +547,19 @@
         if (!foundEggs[eggId]) delete foundEggs[eggId];
         save();
         refreshEggs();
+        return;
+      }
+      var openSideBtn = event.target.closest('[data-open-side]');
+      if (openSideBtn) { event.preventDefault(); openSide(openSideBtn.dataset.openSide, false); return; }
+      var sideMapBtn = event.target.closest('[data-open-side-map]');
+      if (sideMapBtn) { event.preventDefault(); openSide(sideMapBtn.dataset.openSideMap, true); return; }
+      var sideToggleBtn = event.target.closest('[data-toggle-side]');
+      if (sideToggleBtn) {
+        event.preventDefault();
+        var sideId = sideToggleBtn.dataset.toggleSide;
+        doneSide[sideId] = !doneSide[sideId];
+        if (!doneSide[sideId]) delete doneSide[sideId];
+        save(); refreshSide(); applySideFilters();
         return;
       }
       var openCollectBtn = event.target.closest('[data-open-collect]');
@@ -650,6 +727,35 @@
         applyFlamingoFilters();
       });
     }
+    root.querySelectorAll('[data-side-character]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sideCharacter = btn.dataset.sideCharacter;
+        root.querySelectorAll('[data-side-character]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applySideFilters();
+      });
+    });
+    root.querySelectorAll('[data-side-status]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sideStatus = btn.dataset.sideStatus;
+        root.querySelectorAll('[data-side-status]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        applySideFilters();
+      });
+    });
+    var sideSearch = root.querySelector('#lk-side-search');
+    if (sideSearch) sideSearch.addEventListener('input', function (event) { sideQuery = event.target.value.trim(); applySideFilters(); });
+    var sideOverview = root.querySelector('#lk-side-overview-map');
+    var sideOverviewToggle = root.querySelector('#lk-side-overview-toggle');
+    if (sideOverview && sideOverviewToggle) {
+      var setSideOverview = function (open) {
+        sideOverview.hidden = !open;
+        sideOverviewToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        sideOverviewToggle.textContent = open ? '🗺️ Nagy térkép összecsukása' : '🗺️ Nagy térkép megnyitása';
+        if (open) sideOverview.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      sideOverviewToggle.addEventListener('click', function () { setSideOverview(sideOverview.hidden); });
+      var sideOverviewClose = root.querySelector('#lk-side-overview-close');
+      if (sideOverviewClose) sideOverviewClose.addEventListener('click', function () { setSideOverview(false); });
+    }
     var collectOverview = root.querySelector('#lk-collect-overview-map');
     var collectOverviewToggle = root.querySelector('#lk-collect-overview-toggle');
     if (collectOverview && collectOverviewToggle) {
@@ -760,7 +866,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -770,12 +876,13 @@
       payload.data[collectKey] = foundCollect;
       payload.data[cardsKey] = ownedCards;
       payload.data[flamingosKey] = foundFlamingos;
+      payload.data[sideKey] = doneSide;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -788,7 +895,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -849,6 +956,7 @@
       foundCollect = pendingImport[collectKey];
       ownedCards = pendingImport[cardsKey] || {};
       foundFlamingos = pendingImport[flamingosKey] || {};
+      doneSide = pendingImport[sideKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';
