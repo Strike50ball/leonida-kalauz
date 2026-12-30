@@ -319,6 +319,51 @@
     var modalContent = root.querySelector('#lk-modal-content');
     var lastFocus = null;
 
+    // Lusta képbetöltés: az Easter Egg és a gyűjthető képek csak az adott fül
+    // első megnyitásakor töltődnek le, így az első oldalbetöltés ~28 MB-tal
+    // könnyebb (a küldetésképek továbbra is azonnal elérhetők).
+    var lazyGroups = {
+      eggs: ['images-easter.js'],
+      collect: [
+        'images-collectibles-1.js', 'images-collectibles-2.js',
+        'images-collectibles-3.js', 'images-collectibles-4.js',
+        'images-collectibles-5.js', 'images-collectibles-6.js',
+        'images-collectibles-7.js', 'images-collectibles-8.js',
+        'images-collectibles-9.js', 'images-collectibles-10.js',
+        'images-collectibles-11.js', 'images-collectibles-12.js',
+        'images-collectibles-13.js'
+      ]
+    };
+    var lazyState = {};
+    function refreshObservedImages(scope) {
+      if (!scope) return;
+      if (!imgObserver) { hydrateImages(scope); return; }
+      scope.querySelectorAll('img[data-img]:not([src])').forEach(function (img) {
+        if (img.closest('template')) return;
+        imgObserver.unobserve(img);
+        imgObserver.observe(img);
+      });
+    }
+    function ensureLazyImages(group) {
+      var files = lazyGroups[group];
+      if (!files) return;
+      var panel = root.querySelector('[data-panel="' + group + '"]');
+      if (lazyState[group] === 'done') { refreshObservedImages(panel); return; }
+      if (lazyState[group] === 'loading') return;
+      lazyState[group] = 'loading';
+      var remaining = files.length;
+      files.forEach(function (file) {
+        var script = document.createElement('script');
+        script.src = file;
+        script.onload = script.onerror = function () {
+          refreshObservedImages(panel);
+          hydrateImages(modalContent);
+          if (--remaining === 0) lazyState[group] = 'done';
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     function bindDetail(scope) {
       scope.querySelectorAll('[data-step-check]').forEach(function (box) {
         box.checked = !!checkedSteps[box.dataset.stepCheck];
@@ -361,6 +406,7 @@
     }
 
     function openEgg(id, openMap) {
+      ensureLazyImages('eggs');
       var template = root.querySelector('#lk-egg-template-' + id);
       if (!template) return;
       lastFocus = document.activeElement;
@@ -381,6 +427,7 @@
     }
 
     function openCollect(id, openMap) {
+      ensureLazyImages('collect');
       var template = root.querySelector('#lk-collect-template-' + id);
       if (!template) return;
       lastFocus = document.activeElement;
@@ -645,6 +692,7 @@
         root.querySelectorAll('[data-panel]').forEach(function (panel) {
           panel.hidden = panel.dataset.panel !== btn.dataset.tab;
         });
+        ensureLazyImages(btn.dataset.tab);
       });
     });
 
