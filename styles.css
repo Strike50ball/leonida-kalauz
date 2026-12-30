@@ -210,3 +210,13 @@ body{font-family:"Exo 2",system-ui,sans-serif}
 .lk-card-row.is-done{background:rgba(46,230,107,.14);border-color:#2ee66b}
 .lk-card-row input{width:18px;height:18px;flex:none}
 a.lk-collect-cat{text-decoration:none;color:inherit}
+
+/* Elegánsabb leíró szöveg (2026-12-30) */
+.lk-order-note{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:1.06rem;line-height:1.85;letter-spacing:.01em;
+  color:#dbe4ff;background:linear-gradient(120deg,rgba(33,230,255,.07),rgba(139,92,255,.07)),var(--lk-card);
+  border:1px solid rgba(33,230,255,.28);border-left:4px solid var(--lk-cyan);
+  padding:20px 22px;margin:14px 0 22px;
+}
+.lk-summary,.lk-desc,.lk-card p{line-height:1.7}
