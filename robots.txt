@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strike50ball.github.io/leonida-kalauz/sitemap.xml
