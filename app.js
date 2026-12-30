@@ -978,3 +978,24 @@
     boot();
   }
 })();
+
+// Újdonságok panel + ÚJ jelvény
+(function(){
+  var btn=document.getElementById('lk-news-btn');
+  var panel=document.getElementById('lk-news-panel');
+  var dot=document.getElementById('lk-news-dot');
+  if(!btn||!panel)return;
+  var LATEST='2026-12-31';
+  try{
+    if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
+  }catch(e){}
+  btn.addEventListener('click',function(){
+    var open=panel.hidden;
+    panel.hidden=!open;
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){
+      if(dot)dot.hidden=true;
+      try{localStorage.setItem('lk-news-seen',LATEST);}catch(e){}
+    }
+  });
+})();
