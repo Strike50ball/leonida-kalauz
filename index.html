@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Leonida Kalauz","alternateName":"GTA VI magyar küldetéskalauz","url":"https://strike50ball.github.io/leonida-kalauz/","inLanguage":"hu","description":"Magyar GTA VI küldetéskalauz: 91 főküldetés, 18 Easter Egg, 108 WAiNK-helyszín, 480 kártya, 125 kokainflamingó."}</script>
 </head>
 <body>
@@ -42,6 +42,16 @@
 <div class="lk-hero-stats"><span><strong>91</strong> főküldetés</span><span><strong>5</strong> fejezet</span><span><strong>31</strong> melléklánc</span><span><strong>18</strong> Easter Egg</span><span><strong>108</strong> WAiNK</span><span><strong>125</strong> flamingó</span><span><strong>480</strong> kártya</span></div>
 </div>
 </header>
+<div class="lk-news" id="lk-news">
+<button type="button" class="lk-news-btn" id="lk-news-btn" aria-expanded="false" style="width:100%;padding:14px;font-size:1.05rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff2f96,#8b5cff);border:1px solid rgba(255,255,255,.35);cursor:pointer;margin:0 0 14px">🆕 Újdonságok <span class="lk-news-dot" id="lk-news-dot" hidden>ÚJ</span></button>
+<div class="lk-news-panel" id="lk-news-panel" hidden>
+<h3>Mi került fel mostanában?</h3>
+<ul>
+<li><strong>2026. dec. 31.</strong> — Mellékküldetések részletesen: 31 lánc, 110 küldetés képekkel, lépésekkel és térképpel.</li>
+<li><strong>2026. dec. 30.</strong> — Gyorsabb betöltés, elegánsabb leíró betű, Google-kereshetőség.</li>
+<li><strong>2026. dec. 29.</strong> — Mind a 91 főküldetés, 18 Easter Egg, 108 WAiNK-helyszín, 480 kártya és 125 kokainflamingó.</li>
+</ul>
+</div></div>
 <nav class="lk-tabs" aria-label="Kalauz részei">
 <button type="button" class="lk-tab is-active" data-tab="main">Főküldetések</button>
 <button type="button" class="lk-tab lk-tab-eggs" data-tab="eggs">🥚 Easter Eggek</button>
@@ -51,16 +61,6 @@
 </nav>
 
 <div class="lk-tab-panel" data-panel="main">
-<div class="lk-news" id="lk-news">
-<button type="button" class="lk-news-btn" id="lk-news-btn" aria-expanded="false">🆕 Újdonságok <span class="lk-news-dot" id="lk-news-dot" hidden>ÚJ</span></button>
-<div class="lk-news-panel" id="lk-news-panel" hidden>
-<h3>Mi került fel mostanában?</h3>
-<ul>
-<li><strong>2026. dec. 31.</strong> — Mellékküldetések részletesen: 31 lánc, 110 küldetés képekkel, lépésekkel és térképpel.</li>
-<li><strong>2026. dec. 30.</strong> — Gyorsabb betöltés, elegánsabb leíró betű, Google-kereshetőség.</li>
-<li><strong>2026. dec. 29.</strong> — Mind a 91 főküldetés, 18 Easter Egg, 108 WAiNK-helyszín, 480 kártya és 125 kokainflamingó.</li>
-</ul>
-</div></div>
 <div class="lk-continue" id="lk-continue">
 <div class="lk-continue-text"><p class="lk-kicker">Folytasd, ahol tartasz</p><h3 id="lk-next-title">1. Prologue</h3>
 <p id="lk-progress-label">0 / 91 küldetés kész · 0%</p>
@@ -4953,7 +4953,7 @@
 <script src="images-missions-2.js"></script>
 <script src="images-missions-3.js"></script>
 <script src="images-missions-4.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=7"></script>
 <script data-goatcounter="https://leonida-kalauz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
