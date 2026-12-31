@@ -253,3 +253,7 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 .lk-cheat-code{font-size:1.35rem;letter-spacing:.18em;margin:10px 0;padding:10px 12px;background:rgba(33,230,255,.08);border:1px solid rgba(33,230,255,.35);text-align:center}
 .lk-check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;color:#fff;cursor:pointer}
 .lk-check input{width:20px;height:20px;accent-color:#2ee66b}
+
+/* Fegyverek (2026-12-31) */
+.lk-weapon-img{width:100%;height:auto;display:block;margin-bottom:12px;border:1px solid var(--lk-line);background:#160a2e}
+.lk-weapon-card .lk-badges{margin-bottom:8px}

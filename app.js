@@ -48,6 +48,10 @@
     try { doneTrophies = JSON.parse(localStorage.getItem(trophiesKey) || '{}') || {}; } catch (e) { doneTrophies = {}; }
     var cheatGroup = 'all', cheatStatus = 'all', cheatQuery = '';
     var trophyType = 'all', trophyCat = 'all', trophyStatus = 'all', trophyQuery = '';
+    var weaponsKey = 'leonida-kalauz-weapons-v1';
+    var doneWeapons = {};
+    try { doneWeapons = JSON.parse(localStorage.getItem(weaponsKey) || '{}') || {}; } catch (e) { doneWeapons = {}; }
+    var weaponCat = 'all', weaponType = 'all', weaponStatus = 'all', weaponQuery = '';
     var sideCharacter = 'all';
     var sideStatus = 'all';
     var sideQuery = '';
@@ -74,6 +78,7 @@
         localStorage.setItem(hundredKey, JSON.stringify(doneHundred));
         localStorage.setItem(cheatsKey, JSON.stringify(doneCheats));
         localStorage.setItem(trophiesKey, JSON.stringify(doneTrophies));
+        localStorage.setItem(weaponsKey, JSON.stringify(doneWeapons));
       } catch (e) {}
     }
 
@@ -392,7 +397,12 @@
       var tbox = event.target.closest ? event.target.closest('[data-trophy-check]') : null;
       if (tbox) {
         if (tbox.checked) doneTrophies[tbox.dataset.trophyCheck] = true; else delete doneTrophies[tbox.dataset.trophyCheck];
-        save(); refreshTrophies();
+        save(); refreshTrophies(); return;
+      }
+      var wbox = event.target.closest ? event.target.closest('[data-weapon-check]') : null;
+      if (wbox) {
+        if (wbox.checked) doneWeapons[wbox.dataset.weaponCheck] = true; else delete doneWeapons[wbox.dataset.weaponCheck];
+        save(); refreshWeapons();
       }
     });
 
@@ -447,6 +457,33 @@
       if (empty) empty.hidden = visible !== 0;
     }
 
+    function refreshWeapons() {
+      var cards = root.querySelectorAll('[data-weapon-card]');
+      var doneCount = 0, visible = 0;
+      cards.forEach(function (card) {
+        var id = card.dataset.weaponCard;
+        var isDone = !!doneWeapons[id];
+        if (isDone) doneCount++;
+        card.classList.toggle('is-done', isDone);
+        var box = card.querySelector('[data-weapon-check]');
+        if (box) box.checked = isDone;
+        var show = (weaponCat === 'all' || card.dataset.weaponCat === weaponCat) &&
+          (weaponType === 'all' || card.dataset.weaponType === weaponType) &&
+          (weaponStatus === 'all' || (weaponStatus === 'done' ? isDone : !isDone)) &&
+          (!weaponQuery || normalize(card.dataset.search).indexOf(normalize(weaponQuery)) !== -1);
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      root.querySelectorAll('[data-weapon-group-head]').forEach(function (head) {
+        head.hidden = weaponCat !== 'all' && head.dataset.weaponGroupHead !== weaponCat;
+      });
+      var label = root.querySelector('#lk-weapons-label');
+      var bar = root.querySelector('#lk-weapons-bar');
+      if (label) label.textContent = doneCount + ' / ' + cards.length + ' fegyver megvan';
+      if (bar) bar.style.width = (cards.length ? doneCount / cards.length * 100 : 0) + '%';
+      var empty = root.querySelector('#lk-weapons-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
     function refresh() {
       refreshProgress();
       applyFilters();
@@ -456,7 +493,7 @@
       applyCollectFilters();
       refreshSide(); applySideFilters();
       refreshHundred();
-      refreshCheats(); refreshTrophies();
+      refreshCheats(); refreshTrophies(); refreshWeapons();
     }
 
 
@@ -509,6 +546,7 @@
     // könnyebb (a küldetésképek továbbra is azonnal elérhetők).
     var lazyGroups = {
       eggs: ['images-easter.js'],
+      weapons: ['images-weapons-1.js', 'images-weapons-2.js', 'images-weapons-3.js', 'images-weapons-4.js'],
       side: ['images-side-1.js'],
       collect: [
         'images-collectibles-1.js', 'images-collectibles-2.js',
@@ -951,6 +989,11 @@
     if (cheatsSearch) cheatsSearch.addEventListener('input', function (e) { cheatQuery = e.target.value.trim(); refreshCheats(); });
     var trophiesSearch = root.querySelector('#lk-trophies-search');
     if (trophiesSearch) trophiesSearch.addEventListener('input', function (e) { trophyQuery = e.target.value.trim(); refreshTrophies(); });
+    wireChips('data-weapon-cat', function (v) { weaponCat = v; refreshWeapons(); });
+    wireChips('data-weapon-type', function (v) { weaponType = v; refreshWeapons(); });
+    wireChips('data-weapon-status', function (v) { weaponStatus = v; refreshWeapons(); });
+    var weaponsSearch = root.querySelector('#lk-weapons-search');
+    if (weaponsSearch) weaponsSearch.addEventListener('input', function (e) { weaponQuery = e.target.value.trim(); refreshWeapons(); });
 
     root.querySelectorAll('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -974,11 +1017,12 @@
     var nextMissingTab = 'main';
     function updateNextMissingBtn(tab) {
       nextMissingTab = tab;
-      nextMissingBtn.hidden = !(tab === 'side' || tab === 'collect' || tab === 'eggs');
+      nextMissingBtn.hidden = !(tab === 'side' || tab === 'collect' || tab === 'eggs' || tab === 'weapons');
     }
     nextMissingBtn.addEventListener('click', function () {
       var sel = nextMissingTab === 'side' ? '[data-side-card]'
-        : nextMissingTab === 'eggs' ? '[data-egg-card]' : '[data-collect-card]';
+        : nextMissingTab === 'eggs' ? '[data-egg-card]'
+        : nextMissingTab === 'weapons' ? '[data-weapon-card]' : '[data-collect-card]';
       var cards = root.querySelectorAll(sel);
       for (var i = 0; i < cards.length; i++) {
         if (!cards[i].classList.contains('is-done') && !cards[i].hidden && cards[i].offsetParent !== null) {
@@ -1065,7 +1109,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény, ' + countTrue(data[cheatsKey]) + ' csalás, ' + countTrue(data[trophiesKey]) + ' trófea';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény, ' + countTrue(data[cheatsKey]) + ' csalás, ' + countTrue(data[trophiesKey]) + ' trófea, ' + countTrue(data[weaponsKey]) + ' fegyver';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -1079,12 +1123,13 @@
       payload.data[hundredKey] = doneHundred;
       payload.data[cheatsKey] = doneCheats;
       payload.data[trophiesKey] = doneTrophies;
+      payload.data[weaponsKey] = doneWeapons;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey, cheatsKey, trophiesKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey, cheatsKey, trophiesKey, weaponsKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -1097,7 +1142,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; d[cheatsKey] = doneCheats; d[trophiesKey] = doneTrophies; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; d[cheatsKey] = doneCheats; d[trophiesKey] = doneTrophies; d[weaponsKey] = doneWeapons; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -1162,6 +1207,7 @@
       doneHundred = pendingImport[hundredKey] || {};
       doneCheats = pendingImport[cheatsKey] || {};
       doneTrophies = pendingImport[trophiesKey] || {};
+      doneWeapons = pendingImport[weaponsKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';
@@ -1191,7 +1237,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2026-12-31-cheats-trophies';
+  var LATEST='2026-12-31-weapons';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}

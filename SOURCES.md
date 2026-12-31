@@ -1533,3 +1533,27 @@ Eltérések:
 - Névírásbeli eltérések: „Top Of The World, Ma” vs „Top of the World, Ma”; „In The Beginning…” három ponttal vagy … jellel; a „T**s Ass Drug Money” minden listán maszkolva szerepel.
 - A platina neve (Vice Got a Price!) egyes korai listákból hiányzott, a három ellenőrzött forrás egybehangzóan ezt adja meg.
 - Platina-időbecslések eltérnek: kb. 200 óra (PowerPyx) és 250+ óra (Push Square) között szórnak; nehézség egységesen kb. 4/10.
+
+### Fegyverek (66 alap + 130 egyedi variáns = 196)
+Források:
+- PowerPyx – GTA 6 All Weapons (Progress-sorrend, 53 lőfegyver + 9 közelharci + 4 robbanó + 130 variáns, képek) — https://www.powerpyx.com/gta-6-all-weapons (ellenőrizve: 2026-12-31)
+- PowerPyx – GTA 6 All Weapon Variants Locations (mind a 130 variáns lelőhelye/ára, elszalaszthatók) — https://www.powerpyx.com/gta-6-all-weapon-variants-locations/ (ellenőrizve: 2026-12-31)
+- GamesNews – GTA 6 Weapons: Full List, Best Guns, Ammu-Nation Prices (66 alap + 130 variáns, árak, üzletszintek) — https://www.gamesnews.gg/guides/gta-6-weapons-list-best-guns-ammu-nation-prices (ellenőrizve: 2026-12-31)
+- LootMapped – GTA 6 Weapons (kategóriák, árak, ingyen fegyverek, fegyverkerék, Ammu-Nation) — https://lootmapped.com/gta-6/weapons/ (ellenőrizve: 2026-12-31)
+- MyGTA6Map – GTA 6 Weapons List (54 alap lőfegyver + 130 variáns, árak, megszerzési módok) — https://mygta6map.com/en/guides/weapons/ (ellenőrizve: 2026-12-31)
+- GTA6Wiki.eu – GTA 6 Weapons List (kategóriák és árak keresztellenőrzése) — https://gta6wiki.eu/gameplay/gta-6-weapons-list/ (ellenőrizve: 2026-12-31)
+
+Darabszám-egyeztetés:
+- A játék Progress menüje 66 standard fegyvert számol (53 lőfegyver + 9 közelharci + 4 robbanó), a 100%-hoz bármely 50 kell; emellett 130 egyedi variáns van, összesen 196 bejegyzés. A konkurens oldal 91-es száma (65 alap + 26 egyedi) nem a teljes arzenál: a 65 valószínűleg a 66 standard mínusz az Ultimate Edition-ös, ár nélküli Hawk & Little Morgan, a 26 pedig válogatás/korai lista a 130 variánsból.
+- Egyes listák 127 variánst írnak (IGN korai lista; a 130-ból 3 Ultimate Edition tétel: Duval Signature ES9, Caminos Signature K17, Eris Fresh DSG), mások 54 alap lőfegyvert számolnak a Coil Shocker sokkolóval, amely nem szerepel a Progress 53 lőfegyvere között — ezért nem került be külön kártyaként.
+
+Eltérések:
+- BZI Vatra (több lista) vs DZI Vatra (PowerPyx); Hauners H-AT vs Haunser (PowerPyx elírás valószínű); Vom/VOM Feuer írásmód.
+- Variánsnév-eltérések: Stoner/Stonger K17 MCD, Sprangled/Spangled Vatra, Star Sprangled/Spangled 556, PTT Youngin$/Younin$, Nite/NITE Raptor, Iron & Oak WCR1/WCR-1.
+- Moneymaker W-10 ára: 1730 dollár (PowerPyx) vs 1557 dollár (MyGTA6Map) — a kártya mindkettőt jelzi.
+- Wortham W-22: kategóriája taktikai/kisvadpuska vs mesterlövész listánként eltér; ára nem minden listán szerepel.
+- Közelharci: a Progress 9 tétele (ütő, boxer, kalapács, golfütő, kés, nehéz penge, csavarkulcs, dákó, összecsukható kés) nem egyezik teljesen a boltokban kapható 9 közelharci modellel (több késfajta, gumibot) — a kalauz a Progress-listát követi, árat csak ott ír, ahol forrás megerősíti.
+- Killtelligence SM-69: Bret adja a Veteran Hunted után (újabb listák) vs korai listákon Mount Kalaga lelőhely szerepelt.
+- Eris Fresh DSG: PowerPyx Ultimate Edition tételként jelöli az Illegal Goods Store lelőhellyel, más lista illegális művelet zsákmányaként — a kártya jelzi.
+- Képek: mind a 196 kártyán a játék fegyvermenüjének képernyőképe szerepel (PowerPyx-gyűjtés), a képeken POWERPYX.COM vízjel látható, nem távolítottuk el.
+- Rockstar hivatalos fegyverlistát nem adott ki; a végső forrás a játék Progress > Weapons menüje és az Ammu-Nation kínálata.
