@@ -1476,3 +1476,18 @@ Források: https://heistatlas.com/en/database/missions/no-paws-clause/; https://
 Források: https://heistatlas.com/en/database/missions/its-a-date/; https://openleonida.com/wiki/missions/its-a-date/; https://zero1gaming.io/guides/gta-6-its-a-date-walkthrough; https://neoncoast.org/side-missions
 - Eltérés: Vitatott, hogy beleszámít-e a 100%-os teljesítésbe: opcionális, de egyes 4. fejezetes listákon szerepel.
 - Eltérés: A kapcsolatjavulás mértéke egyik forrásban sincs számszerűsítve.
+
+## 100%-os teljesítés ellenőrzőlista (ellenőrizve: 2026-12-31)
+
+Források:
+- neoncoast.org/completion — 35 sor, célok, tartalékok és súlyok (történet 50%, opcionális feladatok 6%, bandaoperációk 3%, többi bűnözési sor 2%, felfedezés/tevékenység 1%); 2026-12-15-én öt további kalauzzal egyeztetve.
+- gamesnews.gg GTA 6 100% checklist — ugyanaz a 35 sor ugyanazokkal a célokkal (12 Történet és melók, 20 Felfedezés és tevékenységek, 3 Felfedezés), PowerPyx/games.gg/FinalBoss alapján, ellenőrizve 2026-12-14.
+- Kiegészítő egyezés: gtaside.com és leocheats.com listái (35 követelmény, lista a stáblista után jelenik meg Progress → Stats → 100% Completion alatt, semmi sem szalasztható el végleg, jutalom: A Long Road aranytrófea).
+
+Eltérések / bizonytalanságok:
+- Súlyozás: a games.gg/neoncoast felosztás (50/6/3/2/1) mellett az eGamers 45/45/10 csoportarányt közöl; a Rockstar nem publikálta. Az oldalon a százalék becslésként jelölve, a játékbeli érték a mérvadó.
+- Kábítószer-értékesítés: PowerPyx ellenőrzőlistája 100 000 $-t ad, a flamingós része 200 000 $-t említ; games.gg és FinalBoss 100 000 $-t mond — az oldal 100 000 $-t használ.
+- Opcionális feladatok: nincs rögzített összes szám (becslés: 200–300+ létezik); az oldal a melléklánc-pipálást csak tájékoztatásul mutatja, a sor kézzel pipálható.
+- Bret Target Deckjei: az oldal a Bret-melléklánc kipipálásából származtatja (a lánc a 15 deckből áll), külön deckenkénti pipálás nincs.
+- Időigény-becslések a forrásokban eltérnek (kb. 100 óra a történet után, összesen 160–200 óra); az oldal nem közöl időigényt.
+- Csalókód: a források szerint az adott munkamenetben kikapcsolja a trófeákat és a mentést.
