@@ -40,6 +40,14 @@
     var hundredKey = 'leonida-kalauz-hundred-v1';
     var doneHundred = {};
     try { doneHundred = JSON.parse(localStorage.getItem(hundredKey) || '{}') || {}; } catch (e) { doneHundred = {}; }
+    var cheatsKey = 'leonida-kalauz-cheats-v1';
+    var doneCheats = {};
+    try { doneCheats = JSON.parse(localStorage.getItem(cheatsKey) || '{}') || {}; } catch (e) { doneCheats = {}; }
+    var trophiesKey = 'leonida-kalauz-trophies-v1';
+    var doneTrophies = {};
+    try { doneTrophies = JSON.parse(localStorage.getItem(trophiesKey) || '{}') || {}; } catch (e) { doneTrophies = {}; }
+    var cheatGroup = 'all', cheatStatus = 'all', cheatQuery = '';
+    var trophyType = 'all', trophyCat = 'all', trophyStatus = 'all', trophyQuery = '';
     var sideCharacter = 'all';
     var sideStatus = 'all';
     var sideQuery = '';
@@ -64,6 +72,8 @@
         localStorage.setItem(flamingosKey, JSON.stringify(foundFlamingos));
         localStorage.setItem(sideKey, JSON.stringify(doneSide));
         localStorage.setItem(hundredKey, JSON.stringify(doneHundred));
+        localStorage.setItem(cheatsKey, JSON.stringify(doneCheats));
+        localStorage.setItem(trophiesKey, JSON.stringify(doneTrophies));
       } catch (e) {}
     }
 
@@ -373,6 +383,69 @@
       if (box.checked) doneHundred[box.dataset.hundredManual] = true; else delete doneHundred[box.dataset.hundredManual];
       save(); refreshHundred();
     });
+    root.addEventListener('change', function (event) {
+      var cbox = event.target.closest ? event.target.closest('[data-cheat-check]') : null;
+      if (cbox) {
+        if (cbox.checked) doneCheats[cbox.dataset.cheatCheck] = true; else delete doneCheats[cbox.dataset.cheatCheck];
+        save(); refreshCheats(); return;
+      }
+      var tbox = event.target.closest ? event.target.closest('[data-trophy-check]') : null;
+      if (tbox) {
+        if (tbox.checked) doneTrophies[tbox.dataset.trophyCheck] = true; else delete doneTrophies[tbox.dataset.trophyCheck];
+        save(); refreshTrophies();
+      }
+    });
+
+    function refreshCheats() {
+      var cards = root.querySelectorAll('[data-cheat-card]');
+      var doneCount = 0, visible = 0;
+      cards.forEach(function (card) {
+        var id = card.dataset.cheatCard;
+        var isDone = !!doneCheats[id];
+        if (isDone) doneCount++;
+        card.classList.toggle('is-done', isDone);
+        var box = card.querySelector('[data-cheat-check]');
+        if (box) box.checked = isDone;
+        var show = (cheatGroup === 'all' || card.dataset.cheatGroup === cheatGroup) &&
+          (cheatStatus === 'all' || (cheatStatus === 'unlocked' ? isDone : !isDone)) &&
+          (!cheatQuery || normalize(card.dataset.search).indexOf(normalize(cheatQuery)) !== -1);
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      root.querySelectorAll('[data-cheat-group-head]').forEach(function (head) {
+        head.hidden = cheatGroup !== 'all' && head.dataset.cheatGroupHead !== cheatGroup;
+      });
+      var label = root.querySelector('#lk-cheats-label');
+      var bar = root.querySelector('#lk-cheats-bar');
+      if (label) label.textContent = doneCount + ' / ' + cards.length + ' csalás feloldva';
+      if (bar) bar.style.width = (cards.length ? doneCount / cards.length * 100 : 0) + '%';
+      var empty = root.querySelector('#lk-cheats-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
+    function refreshTrophies() {
+      var cards = root.querySelectorAll('[data-trophy-card]');
+      var doneCount = 0, visible = 0;
+      cards.forEach(function (card) {
+        var id = card.dataset.trophyCard;
+        var isDone = !!doneTrophies[id];
+        if (isDone) doneCount++;
+        card.classList.toggle('is-done', isDone);
+        var box = card.querySelector('[data-trophy-check]');
+        if (box) box.checked = isDone;
+        var show = (trophyType === 'all' || card.dataset.trophyType === trophyType) &&
+          (trophyCat === 'all' || card.dataset.trophyCat === trophyCat) &&
+          (trophyStatus === 'all' || (trophyStatus === 'done' ? isDone : !isDone)) &&
+          (!trophyQuery || normalize(card.dataset.search).indexOf(normalize(trophyQuery)) !== -1);
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      var label = root.querySelector('#lk-trophies-label');
+      var bar = root.querySelector('#lk-trophies-bar');
+      if (label) label.textContent = doneCount + ' / ' + cards.length + ' trófea megvan';
+      if (bar) bar.style.width = (cards.length ? doneCount / cards.length * 100 : 0) + '%';
+      var empty = root.querySelector('#lk-trophies-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
 
     function refresh() {
       refreshProgress();
@@ -383,6 +456,7 @@
       applyCollectFilters();
       refreshSide(); applySideFilters();
       refreshHundred();
+      refreshCheats(); refreshTrophies();
     }
 
 
@@ -860,6 +934,24 @@
       refresh();
     });
 
+    function wireChips(attr, apply) {
+      root.querySelectorAll('[' + attr + ']').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          root.querySelectorAll('[' + attr + ']').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          apply(btn.getAttribute(attr));
+        });
+      });
+    }
+    wireChips('data-cheat-group', function (v) { cheatGroup = v; refreshCheats(); });
+    wireChips('data-cheat-status', function (v) { cheatStatus = v; refreshCheats(); });
+    wireChips('data-trophy-type', function (v) { trophyType = v; refreshTrophies(); });
+    wireChips('data-trophy-cat', function (v) { trophyCat = v; refreshTrophies(); });
+    wireChips('data-trophy-status', function (v) { trophyStatus = v; refreshTrophies(); });
+    var cheatsSearch = root.querySelector('#lk-cheats-search');
+    if (cheatsSearch) cheatsSearch.addEventListener('input', function (e) { cheatQuery = e.target.value.trim(); refreshCheats(); });
+    var trophiesSearch = root.querySelector('#lk-trophies-search');
+    if (trophiesSearch) trophiesSearch.addEventListener('input', function (e) { trophyQuery = e.target.value.trim(); refreshTrophies(); });
+
     root.querySelectorAll('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         root.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
@@ -973,7 +1065,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény, ' + countTrue(data[cheatsKey]) + ' csalás, ' + countTrue(data[trophiesKey]) + ' trófea';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -985,12 +1077,14 @@
       payload.data[flamingosKey] = foundFlamingos;
       payload.data[sideKey] = doneSide;
       payload.data[hundredKey] = doneHundred;
+      payload.data[cheatsKey] = doneCheats;
+      payload.data[trophiesKey] = doneTrophies;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey, cheatsKey, trophiesKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -1003,7 +1097,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; d[cheatsKey] = doneCheats; d[trophiesKey] = doneTrophies; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -1066,6 +1160,8 @@
       foundFlamingos = pendingImport[flamingosKey] || {};
       doneSide = pendingImport[sideKey] || {};
       doneHundred = pendingImport[hundredKey] || {};
+      doneCheats = pendingImport[cheatsKey] || {};
+      doneTrophies = pendingImport[trophiesKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';
@@ -1095,7 +1191,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2026-12-31-100';
+  var LATEST='2026-12-31-cheats-trophies';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}

@@ -248,3 +248,8 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 
 .lk-next-missing{position:fixed;right:16px;bottom:18px;z-index:80;padding:13px 18px;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff2f96,#8b5cff);border:1px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
 .lk-flash{outline:3px solid #ffe600;outline-offset:2px;transition:outline-color .3s}
+
+/* Csalások + Trófeák (2026-12-31) */
+.lk-cheat-code{font-size:1.35rem;letter-spacing:.18em;margin:10px 0;padding:10px 12px;background:rgba(33,230,255,.08);border:1px solid rgba(33,230,255,.35);text-align:center}
+.lk-check{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;color:#fff;cursor:pointer}
+.lk-check input{width:20px;height:20px;accent-color:#2ee66b}

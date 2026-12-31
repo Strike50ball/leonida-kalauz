@@ -1491,3 +1491,45 @@ Eltérések / bizonytalanságok:
 - Bret Target Deckjei: az oldal a Bret-melléklánc kipipálásából származtatja (a lánc a 15 deckből áll), külön deckenkénti pipálás nincs.
 - Időigény-becslések a forrásokban eltérnek (kb. 100 óra a történet után, összesen 160–200 óra); az oldal nem közöl időigényt.
 - Csalókód: a források szerint az adott munkamenetben kikapcsolja a trófeákat és a mentést.
+
+## Csalások és trófeák (ellenőrizve: 2026-12-31)
+
+### Csalások (61)
+Források:
+- VicePulse – GTA 6 Cheats: Every Code and How to Unlock It — https://vicepulse.net/guides/gta-6-cheats/ (ellenőrizve: 2026-12-31)
+- GTA Scoop – GTA 6 Cheats: All 61 Codes and How to Unlock Them — https://gtascoop.com/guides/gta-6-cheats/ (ellenőrizve: 2026-12-31)
+- mgame.gg – GTA 6 Cheats: All 61 Cheat Codes and How to Unlock Them — https://gta6.mgame.gg/guides/gta-6-cheats (ellenőrizve: 2026-12-31)
+- GameX – GTA 6 Cheats: All 61 Cheat Codes, How to Unlock Them and How to Enter Them on PS5 and Xbox — https://gamex.jp/en/gta6/cheats (ellenőrizve: 2026-12-31)
+- Leonida Bulletin – GTA 6 cheat codes: all 61 codes and how to unlock them — https://leonidabulletin.com/guides/gta-6-cheat-codes-verified/ (ellenőrizve: 2026-12-31)
+- Gim4 – GTA 6 cheats: how to unlock them and what they do — https://gim4.com/gta/6/guides/gta-6-cheats-unlock-codes (ellenőrizve: 2026-12-31)
+
+Eltérések:
+- Négy csalás feloldása vitatott: a 250 000 dollár, a Korlátlan Fókusz, a Támadó erő és az Időjárás váltása egyes útmutatók (pl. PowerPyx, GamesRadar+) szerint már a fő történet befejezésével megnyílik, mások (pl. IGN, Polygon) külön feltételt is írnak hozzájuk (orgazdának eladott áru 250 000 dollár értékben; 100 fejlövéses ölés; 100 közelharci ölés/kiütés; a teljes térkép felfedése). Ezek disputed=true jelölést kaptak, és az unlock_hu mindkét olvasatot tartalmazza.
+- Max Ammo: egy útmutató (PC Gamer) 20 lőtéri érmet ír, a többi egybehangzóan 25 bronz vagy jobb érmet – disputed=true, a 25-ös érték szerepel.
+- Hauners Rhino Tank kódja: egyes nagy útmutatók (PowerPyx, GameRant) tévedésből a Lapwing Mallard kódját nyomtatták a tankhoz is; a különálló kódot (bal, fel, jobb, le, bal, jobb, bal, fel) több független lista egybehangzóan közli – disputed=true jelöléssel, megjegyzéssel.
+- Minden robbanó fegyver és Porcukor: egy-egy lista eltérő utolsó gombot közölt, amely valójában az Ejtőernyő, illetve a Pinhole kódja – valószínű elírás, a többségi kód szerepel, megjegyzéssel.
+- Járműjavítás feltétele: egyes listák félreérthetően fogalmaznak (mintha pályánként 10 győzelem kellene), a részletes útmutatók szerint a 10 első hely a három pályán összesen értendő.
+- 62. csalás: egyes listák egy Super Jump csalást is közölnek 62.-ként, de ez nem szerepel a játék Cheats menüjében (fájlokból/bétából származhat), ezért nem került be a 61 közé.
+- Név-írásmódok forrásonként eltérnek: a Ridgeway/Ridgway alak is előfordul; a Western Zombie Bobber neve egy helyen 'Zomie' elírással szerepelt.
+- A kódbeírás módját a források eltérően fogalmazzák (L1+R1 együtt tartva, illetve L1 tartva + R1 megnyomva; Xboxon LB+RB), de a D-pad sorozatok minden összevetett teljes listán azonosak.
+- Rockstar nem tett közzé hivatalos csaláslistát; a kódok független útmutatók egyezésén alapulnak, ezért a játék saját Progress > Cheats menüje a végső forrás.
+
+### Trófeák (55)
+Források:
+- GTADB – GTA 6 trophies and achievements: all 55 with tips — https://gtadb.io/gta-6/guides/trophies-achievements (ellenőrizve: 2026-12-31)
+- GamesNews – GTA 6 Trophies: All 55, Platinum, Missable and Hidden — https://www.gamesnews.gg/guides/gta-6-trophies-list-platinum-missable-hidden (ellenőrizve: 2026-12-31)
+- Playnesta – GTA 6 Trophy Guide (Rock Paper Shotgun / Push Square / Radio Times listák keresztellenőrzésével) — https://www.playnesta.com/games/gta6/guides/gta6-trophies-guide (ellenőrizve: 2026-12-31)
+
+Eltérések:
+- Positive Mental Attitude: a megjelenéskor több útmutató (és a GTADB) kihagyhatónak jelölte az 1. fejezetbeli, Jason házánál lévő meditáció miatt, de a GamesNews szerint a PowerPyx később megerősítette, hogy az az opcionális meditáció nem kell a trófeához, csak a térképen jelölt helyek számítanak – ezért missable=false. Biztonság kedvéért érdemes azt is megcsinálni.
+- A Long Road: egy forrás (gta6pocket) azt állítja, kihagyható, ha a korai magazinok/könyvek közül túl sokat kihagysz; a GamesNews, a Playnesta és a PowerPyx/Push Square alapján viszont semmi sem kihagyható, és a 100%-os lista a történet után nyílik meg – ezért missable=false, de a magazin-állítás nincs véglegesen cáfolva.
+- You Gotta Know When to Get Off leírása: egyes listákon „Complete Chapter 5”, másokon „Complete the final mission” szerepel – ugyanaz az arany trófea, a történet vége adja.
+- Let's Go Bowling: a hivatalos leírás a Kolt & Associates bowlingpályát említi, a GamesNews közösségi triggerleírása viszont a Port Gellhorn-i Kingpin Bowlingot és 3 értékes tárgy ellopását írja. A pontos helyszín/trigger forrásfüggő, a leírásban mindkettőt jelezzük.
+- A rejtett „titkos pillanat” trófeák (In The Beginning…, Capital Offense, Bad Luck, I Guess, The Truth Is Out There, Ten Pin, Personal Best, Actions Speak Louder) hivatalos leírása szándékosan ködös; a konkrét triggerek közösségi útmutatókból (főleg PowerPyx) származnak, egyes listák még megerősítetlenként jelölték őket.
+- Fair Game: egyes oldalak Snapmatic Buckot neveznek meg triggerként, a GamesNews szerint viszont Bret 13–15. Target Deckjének három egyedi állata (Snapmatic Panther, Coyote, White Fox) bármelyike adja; a Buck más Snapmatic-állat.
+- Strangers & Freaks: a trófea 8 idegen-szálat kér, de a PowerPyx újabb listája már 9 beszámító szálat sorol (a Dodos Rising a legújabb); egyes útmutatók csak 4-et erősítenek meg biztosan. A játékbeli számláló mutatja a haladást.
+- Whip It Good: egyes források szerint a járműveket WAiNK-kal kell beszkennelni, mások szerint belépés is számít felfedezésnek.
+- Little Boxes ára: a 8 garázs összára forrás szerint 160 000 vagy 200 000 dollár (kedvezménnyel kevesebb lehet).
+- Névírásbeli eltérések: „Top Of The World, Ma” vs „Top of the World, Ma”; „In The Beginning…” három ponttal vagy … jellel; a „T**s Ass Drug Money” minden listán maszkolva szerepel.
+- A platina neve (Vice Got a Price!) egyes korai listákból hiányzott, a három ellenőrzött forrás egybehangzóan ezt adja meg.
+- Platina-időbecslések eltérnek: kb. 200 óra (PowerPyx) és 250+ óra (Push Square) között szórnak; nehézség egységesen kb. 4/10.
