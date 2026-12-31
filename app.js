@@ -867,8 +867,47 @@
           panel.hidden = panel.dataset.panel !== btn.dataset.tab;
         });
         ensureLazyImages(btn.dataset.tab);
+        try { localStorage.setItem('lk-last-tab', btn.dataset.tab); } catch (e) {}
+        updateNextMissingBtn(btn.dataset.tab);
       });
     });
+
+    // Következő hiányzó tételhez ugrás (mellék/gyűjthető/easter egg)
+    var nextMissingBtn = document.createElement('button');
+    nextMissingBtn.type = 'button';
+    nextMissingBtn.className = 'lk-next-missing';
+    nextMissingBtn.textContent = '⬇ Következő hiányzó';
+    nextMissingBtn.hidden = true;
+    document.body.appendChild(nextMissingBtn);
+    var nextMissingTab = 'main';
+    function updateNextMissingBtn(tab) {
+      nextMissingTab = tab;
+      nextMissingBtn.hidden = !(tab === 'side' || tab === 'collect' || tab === 'eggs');
+    }
+    nextMissingBtn.addEventListener('click', function () {
+      var sel = nextMissingTab === 'side' ? '[data-side-card]'
+        : nextMissingTab === 'eggs' ? '[data-egg-card]' : '[data-collect-card]';
+      var cards = root.querySelectorAll(sel);
+      for (var i = 0; i < cards.length; i++) {
+        if (!cards[i].classList.contains('is-done') && !cards[i].hidden && cards[i].offsetParent !== null) {
+          cards[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          cards[i].classList.add('lk-flash');
+          (function (card) { setTimeout(function () { card.classList.remove('lk-flash'); }, 1800); })(cards[i]);
+          return;
+        }
+      }
+      nextMissingBtn.textContent = '🎉 Minden megvan itt!';
+      setTimeout(function () { nextMissingBtn.textContent = '⬇ Következő hiányzó'; }, 2000);
+    });
+
+    // Utoljára nézett fül visszaállítása
+    try {
+      var lastTab = localStorage.getItem('lk-last-tab');
+      if (lastTab && lastTab !== 'main') {
+        var lastBtn = root.querySelector('[data-tab="' + lastTab + '"]');
+        if (lastBtn) lastBtn.click();
+      }
+    } catch (e) {}
 
     // Appként mentés (PWA): manifest + service worker + telepítő gomb.
     var installBtn = root.querySelector('#lk-install-btn');

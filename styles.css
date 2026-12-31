@@ -242,3 +242,9 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 .lk-hundred-auto{font-size:.9rem;color:#9fb4e8}
 .lk-hundred-check{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;cursor:pointer;padding:8px 0}
 .lk-hundred-check input{width:20px;height:20px;flex:none}
+
+/* Ragadós fülsáv + gyors ugrás (2026-12-31) */
+.lk-tabs{position:sticky;top:0;z-index:50;padding:10px 0;background:rgba(10,8,32,.92);backdrop-filter:blur(8px)}
+
+.lk-next-missing{position:fixed;right:16px;bottom:18px;z-index:80;padding:13px 18px;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#ff2f96,#8b5cff);border:1px solid rgba(255,255,255,.4);border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
+.lk-flash{outline:3px solid #ffe600;outline-offset:2px;transition:outline-color .3s}
