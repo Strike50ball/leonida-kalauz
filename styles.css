@@ -257,3 +257,29 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 /* Fegyverek (2026-12-31) */
 .lk-weapon-img{width:100%;height:auto;display:block;margin-bottom:12px;border:1px solid var(--lk-line);background:#160a2e}
 .lk-weapon-card .lk-badges{margin-bottom:8px}
+
+/* Nagy térkép (2027-01-01) */
+.lk-bm-tools{margin:14px 0}
+.lk-bm-toggles{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lk-bm-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(20,14,52,.85);color:#fff;cursor:pointer;font-size:.92rem}
+.lk-bm-toggle:not(.is-on){opacity:.38}
+.lk-bm-dot{width:12px;height:12px;border-radius:50%;border:2px solid #fff;flex:none}
+.lk-bm-count{margin:10px 0 0;color:#cfc8ff;font-size:.95rem}
+.lk-bm-viewport{position:relative;overflow:hidden;border:1px solid rgba(255,47,150,.55);border-radius:14px;background:#0a0820;height:min(78vh,720px);touch-action:none;cursor:grab}
+.lk-bm-viewport:active{cursor:grabbing}
+.lk-bm-canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.lk-bm-canvas img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.lk-bm-marker{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.65);z-index:2}
+.lk-bm-main{background:#ff2f96}.lk-bm-side{background:#ff9500}.lk-bm-eggs{background:#ffe600}
+.lk-bm-waink{background:#00d4ff}.lk-bm-flamingo{background:#ff7ad9}
+.lk-bm-marker.is-done{background:#2ee66b;opacity:.75}
+.lk-bm-marker.is-hidden{display:none}
+.lk-bm-marker.is-hit{outline:3px solid #ffe600;outline-offset:2px;z-index:5}
+.lk-bm-zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;z-index:6}
+.lk-bm-zoom button{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(16,10,44,.9);color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer}
+.lk-bm-popup{position:absolute;left:12px;right:12px;bottom:12px;z-index:7;background:rgba(16,10,44,.96);border:1px solid rgba(255,47,150,.7);border-radius:14px;padding:14px 16px;color:#fff;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.lk-bm-popup h4{margin:2px 0 4px;font-size:1.08rem}
+.lk-bm-popup-cat{margin:0;color:#9be9ff;font-size:.88rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lk-bm-popup-state{margin:0 0 10px;color:#cfc8ff}
+.lk-bm-popup-close{position:absolute;right:8px;top:6px;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+@media (min-width:760px){.lk-bm-popup{right:auto;max-width:380px}}

@@ -1237,7 +1237,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2026-12-31-weapons';
+  var LATEST='2027-01-01-bigmap';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}
@@ -1248,6 +1248,122 @@
     if(open){
       if(dot)dot.hidden=true;
       try{localStorage.setItem('lk-news-seen',LATEST);}catch(e){}
+    }
+  });
+})();
+
+// Nagy térkép (2027-01-01): zoom/pan, szűrők, keresés, pipálás-szinkron
+(function(){
+  var viewport=document.getElementById('lk-bm-viewport');
+  if(!viewport)return;
+  var canvas=document.getElementById('lk-bm-canvas');
+  var popup=document.getElementById('lk-bm-popup');
+  var markers=Array.prototype.slice.call(canvas.querySelectorAll('.lk-bm-marker'));
+  var CATS={main:{label:'Főküldetés',tab:'main',key:'leonida-kalauz-progress-v1',done:'✅ Kész',todo:'⏳ Még nincs kész'},
+    side:{label:'Mellékküldetés',tab:'side',key:'leonida-kalauz-side-v1',done:'✅ Kész',todo:'⏳ Még nincs kész'},
+    eggs:{label:'Easter Egg',tab:'eggs',key:'leonida-kalauz-easter-eggs-v1',done:'✅ Megvan',todo:'⏳ Még nincs meg'},
+    waink:{label:'WAiNK-helyszín',tab:'collect',key:'leonida-kalauz-collectibles-v1',done:'✅ Megvan',todo:'⏳ Még nincs meg'},
+    flamingo:{label:'Kokainflamingó',tab:'collect',key:'leonida-kalauz-flamingos-v1',done:'✅ Megvan',todo:'⏳ Még nincs meg'}};
+  var scale=1,tx=0,ty=0,baseW=0,baseH=0,inited=false,current=null;
+  function readDone(){
+    var out={};
+    Object.keys(CATS).forEach(function(c){try{out[c]=JSON.parse(localStorage.getItem(CATS[c].key)||'{}')||{};}catch(e){out[c]={};}});
+    return out;
+  }
+  function refreshDone(){
+    var done=readDone(),per={},tot=0,totDone=0;
+    markers.forEach(function(m){
+      var c=m.dataset.bmCat,is=!!done[c][m.dataset.bmId];
+      m.classList.toggle('is-done',is);
+      per[c]=per[c]||[0,0];per[c][1]++;if(is)per[c][0]++;
+      tot++;if(is)totDone++;
+    });
+    var el=document.getElementById('lk-bm-count');
+    if(el)el.textContent='Összesen '+totDone+' / '+tot+' kész · Főküldetés '+per.main[0]+'/'+per.main[1]+' · Mellék '+per.side[0]+'/'+per.side[1]+' · Easter Egg '+per.eggs[0]+'/'+per.eggs[1]+' · WAiNK '+per.waink[0]+'/'+per.waink[1]+' · Flamingó '+per.flamingo[0]+'/'+per.flamingo[1];
+  }
+  function apply(){
+    var vw=viewport.clientWidth,vh=viewport.clientHeight;
+    tx=Math.min(0,Math.max(vw-baseW*scale,tx));
+    ty=Math.min(0,Math.max(vh-baseH*scale,ty));
+    canvas.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';
+    var inv=1/Math.sqrt(scale);
+    markers.forEach(function(m){m.style.width=(16*inv)+'px';m.style.height=(16*inv)+'px';m.style.margin=(-8*inv)+'px 0 0 '+(-8*inv)+'px';});
+  }
+  function fit(){
+    var vw=viewport.clientWidth,vh=viewport.clientHeight;
+    baseH=vh;baseW=vh/1.345;
+    if(baseW>vw){baseW=vw;baseH=vw*1.345;}
+    canvas.style.width=baseW+'px';canvas.style.height=baseH+'px';
+    scale=1;tx=(vw-baseW)/2;ty=(vh-baseH)/2;apply();
+  }
+  function zoomAt(cx,cy,factor){
+    var ns=Math.min(8,Math.max(1,scale*factor));
+    var r=ns/scale;tx=cx-(cx-tx)*r;ty=cy-(cy-ty)*r;scale=ns;apply();
+  }
+  function init(){
+    if(inited){refreshDone();return;}
+    inited=true;fit();refreshDone();
+  }
+  document.querySelectorAll('[data-tab="bigmap"]').forEach(function(b){b.addEventListener('click',function(){setTimeout(init,30);});});
+  if(!document.querySelector('[data-panel="bigmap"]').hidden)setTimeout(init,30);
+  window.addEventListener('resize',function(){if(inited&&!document.querySelector('[data-panel="bigmap"]').hidden)fit();});
+  document.getElementById('lk-bm-zoom-in').addEventListener('click',function(){zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,1.5);});
+  document.getElementById('lk-bm-zoom-out').addEventListener('click',function(){zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,1/1.5);});
+  document.getElementById('lk-bm-zoom-reset').addEventListener('click',fit);
+  viewport.addEventListener('wheel',function(e){e.preventDefault();var r=viewport.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.2:1/1.2);},{passive:false});
+  var pointers={},lastDist=0,dragged=false;
+  viewport.addEventListener('pointerdown',function(e){pointers[e.pointerId]={x:e.clientX,y:e.clientY};dragged=false;viewport.setPointerCapture(e.pointerId);});
+  viewport.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    var prev=pointers[e.pointerId];pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===1){var dx=e.clientX-prev.x,dy=e.clientY-prev.y;if(Math.abs(dx)+Math.abs(dy)>2)dragged=true;tx+=dx;ty+=dy;apply();}
+    else if(ids.length===2){
+      var a=pointers[ids[0]],b=pointers[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y),r=viewport.getBoundingClientRect();
+      if(lastDist)zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/lastDist);
+      lastDist=d;dragged=true;
+    }
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  viewport.addEventListener('pointerup',endPointer);
+  viewport.addEventListener('pointercancel',endPointer);
+  markers.forEach(function(m){
+    m.addEventListener('click',function(e){
+      e.stopPropagation();if(dragged)return;
+      current=m;var c=CATS[m.dataset.bmCat],done=readDone();
+      document.getElementById('lk-bm-popup-cat').textContent=c.label;
+      document.getElementById('lk-bm-popup-name').textContent=m.dataset.bmName;
+      document.getElementById('lk-bm-popup-state').textContent=done[m.dataset.bmCat][m.dataset.bmId]?c.done:c.todo;
+      popup.hidden=false;
+    });
+  });
+  document.getElementById('lk-bm-popup-close').addEventListener('click',function(){popup.hidden=true;});
+  document.getElementById('lk-bm-popup-goto').addEventListener('click',function(){
+    if(!current)return;
+    var btn=document.querySelector('[data-tab="'+CATS[current.dataset.bmCat].tab+'"]');
+    if(btn)btn.click();
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.querySelectorAll('.lk-bm-toggle').forEach(function(t){
+    t.addEventListener('click',function(){
+      var on=t.classList.toggle('is-on');t.setAttribute('aria-pressed',on?'true':'false');
+      markers.forEach(function(m){if(m.dataset.bmCat===t.dataset.bmCat)m.classList.toggle('is-hidden',!on);});
+    });
+  });
+  var search=document.getElementById('lk-bm-search');
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase(),first=null;
+    markers.forEach(function(m){
+      var hit=q&&m.dataset.bmName.toLowerCase().indexOf(q)>-1;
+      m.classList.toggle('is-hit',!!hit);
+      if(hit&&!first)first=m;
+    });
+    if(first&&q.length>1){
+      if(scale<2.5)zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,2.5/scale);
+      tx=viewport.clientWidth/2-parseFloat(first.style.left)/100*baseW*scale;
+      ty=viewport.clientHeight/2-parseFloat(first.style.top)/100*baseH*scale;
+      apply();
     }
   });
 })();

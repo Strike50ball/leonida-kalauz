@@ -1557,3 +1557,7 @@ Eltérések:
 - Eris Fresh DSG: PowerPyx Ultimate Edition tételként jelöli az Illegal Goods Store lelőhellyel, más lista illegális művelet zsákmányaként — a kártya jelzi.
 - Képek: mind a 196 kártyán a játék fegyvermenüjének képernyőképe szerepel (PowerPyx-gyűjtés), a képeken POWERPYX.COM vízjel látható, nem távolítottuk el.
 - Rockstar hivatalos fegyverlistát nem adott ki; a végső forrás a játék Progress > Weapons menüje és az Ammu-Nation kínálata.
+
+## Nagy térkép (2027-01-01)
+- Jelölők a meglévő áttekintő térképek pinjeiből kinyerve (373: 91 főküldetés, 31 melléklánc, 18 Easter Egg, 108 WAiNK, 125 flamingó), új koordináta nem készült; 3 másodlagos küldetésjelölő kihagyva.
+- A térkép Leonida déli része (ui/map, 725×975); 1 jelölő a térkép szélén irányjelző. Kártyáknak nincs térképhelye, ezért nincsenek a térképen.
