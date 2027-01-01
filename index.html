@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Leonida Kalauz","alternateName":"GTA VI magyar küldetéskalauz","url":"https://strike50ball.github.io/leonida-kalauz/","inLanguage":"hu","description":"Magyar GTA VI küldetéskalauz: 91 főküldetés, 18 Easter Egg, 108 WAiNK-helyszín, 480 kártya, 125 kokainflamingó."}</script>
 </head>
 <body>
@@ -47,6 +47,7 @@
 <div class="lk-news-panel" id="lk-news-panel" hidden>
 <h3>Mi került fel mostanában?</h3>
 <ul>
+<li><strong>2027. jan. 1.</strong> — Nagy térkép javítva: egyszerre csak egy kategória jelölői látszanak, induláskor a teljes térkép látszik, kisebb jelölők.</li>
 <li><strong>2027. jan. 1.</strong> — Nagy térkép: mind a 373 jelölő (küldetések, Easter Eggek, WAiNK, flamingók) egy zoomolható térképen, szűrőkkel és kereséssel.</li>
 <li><strong>2026. dec. 31.</strong> — Fegyverek: mind a 66 alapfegyver árakkal és mind a 130 egyedi variáns lelőhelyekkel, képekkel, pipálhatóan.</li>
 <li><strong>2026. dec. 31.</strong> — Csalások és trófeák: mind a 61 csalókód feloldási feltételekkel, és mind az 55 trófea magyar leírással, pipálhatóan.</li>
@@ -1763,11 +1764,11 @@
 <div class="lk-tab-panel" data-panel="bigmap" hidden>
 <section class="lk-section">
 <h3>🗺️ Nagy térkép — minden egy helyen</h3>
-<p class="lk-intro">Mind a <strong>373 jelölő</strong> egyetlen térképen: 91 főküldetés, 31 melléklánc, 18 Easter Egg, 108 WAiNK-helyszín és 125 kokainflamingó. Nagyíts két ujjal vagy a +/− gombokkal, húzd a térképet, és koppints egy jelölőre a részletekért. A zöld jelölők már kész/megvan tételek a saját pipálásod alapján.</p>
+<p class="lk-intro">Egyszerre <strong>egy kategória</strong> jelölői látszanak, hogy átlátható maradjon — válassz fent: 91 főküldetés, 31 melléklánc, 18 Easter Egg, 108 WAiNK-helyszín vagy 125 kokainflamingó. A térkép induláskor teljes egészében látszik; nagyíts két ujjal vagy a +/− gombokkal, húzd a térképet, a ⌂ gombbal visszatérsz a teljes nézethez. Koppints egy jelölőre a részletekért. A zöld jelölők már kész/megvan tételek a saját pipálásod alapján.</p>
 <p class="lk-intro">Őszintén: a jelölők a kezdő környéket mutatják, nem GPS-pontosságúak. A térkép Leonida déli részét ábrázolja; ami ezen kívül esik, annál a jelölő a térkép szélén csak az irányt mutatja (1 ilyen jelölő van). A 480 gyűjthető kártyának nincs térképhelye, ezért azok itt nem szerepelnek.</p>
 <div class="lk-bm-tools">
 <input type="search" id="lk-bm-search" class="lk-search" placeholder="Keresés név szerint…" aria-label="Keresés a térképen név szerint">
-<div class="lk-bm-toggles"><button type="button" class="lk-bm-toggle is-on" data-bm-cat="main" aria-pressed="true"><span class="lk-bm-dot lk-bm-main"></span>🎯 Főküldetések <strong>91</strong></button><button type="button" class="lk-bm-toggle is-on" data-bm-cat="side" aria-pressed="true"><span class="lk-bm-dot lk-bm-side"></span>🎯 Mellékküldetések <strong>31</strong></button><button type="button" class="lk-bm-toggle is-on" data-bm-cat="eggs" aria-pressed="true"><span class="lk-bm-dot lk-bm-eggs"></span>🥚 Easter Eggek <strong>18</strong></button><button type="button" class="lk-bm-toggle is-on" data-bm-cat="waink" aria-pressed="true"><span class="lk-bm-dot lk-bm-waink"></span>📸 WAiNK-helyszínek <strong>108</strong></button><button type="button" class="lk-bm-toggle is-on" data-bm-cat="flamingo" aria-pressed="true"><span class="lk-bm-dot lk-bm-flamingo"></span>🦩 Flamingók <strong>125</strong></button></div>
+<div class="lk-bm-toggles"><button type="button" class="lk-bm-toggle is-on" data-bm-cat="main" aria-pressed="true"><span class="lk-bm-dot lk-bm-main"></span>🎯 Főküldetések <strong>91</strong></button><button type="button" class="lk-bm-toggle" data-bm-cat="side" aria-pressed="false"><span class="lk-bm-dot lk-bm-side"></span>🎯 Mellékküldetések <strong>31</strong></button><button type="button" class="lk-bm-toggle" data-bm-cat="eggs" aria-pressed="false"><span class="lk-bm-dot lk-bm-eggs"></span>🥚 Easter Eggek <strong>18</strong></button><button type="button" class="lk-bm-toggle" data-bm-cat="waink" aria-pressed="false"><span class="lk-bm-dot lk-bm-waink"></span>📸 WAiNK-helyszínek <strong>108</strong></button><button type="button" class="lk-bm-toggle" data-bm-cat="flamingo" aria-pressed="false"><span class="lk-bm-dot lk-bm-flamingo"></span>🦩 Flamingók <strong>125</strong></button><button type="button" class="lk-bm-toggle" data-bm-cat="all" aria-pressed="false">🌐 Összes <strong>373</strong></button></div>
 <p class="lk-bm-count" id="lk-bm-count"></p>
 </div>
 <div class="lk-bm-viewport" id="lk-bm-viewport">
@@ -5186,7 +5187,7 @@
 <script src="images-missions-2.js"></script>
 <script src="images-missions-3.js"></script>
 <script src="images-missions-4.js"></script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 <script data-goatcounter="https://leonida-kalauz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

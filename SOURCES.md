@@ -1561,3 +1561,6 @@ Eltérések:
 ## Nagy térkép (2027-01-01)
 - Jelölők a meglévő áttekintő térképek pinjeiből kinyerve (373: 91 főküldetés, 31 melléklánc, 18 Easter Egg, 108 WAiNK, 125 flamingó), új koordináta nem készült; 3 másodlagos küldetésjelölő kihagyva.
 - A térkép Leonida déli része (ui/map, 725×975); 1 jelölő a térkép szélén irányjelző. Kártyáknak nincs térképhelye, ezért nincsenek a térképen.
+
+## Nagy térkép javítás (2027-01-01)
+- Térképkép maradt a meglévő ui/map (725×975, déli Leonida-kivágás). Nagyobb felbontású, azonos kivágású változat nem volt biztonságosan illeszthető: a Rockstar hivatalos posztere (5775×7900) és a gtadb-alapú HD térképek (pl. gta6legit 3332×4869, gta6map.page 3214×4602) teljes államot ábrázolnak más kivágással/stílussal; a déli rész kivágása belőlük nem adna lényegesen nagyobb felbontást, és a 373 jelölő százalékos pozíciója elcsúszna. Ezért kép nem cserélődött; zoom max. 5×.
