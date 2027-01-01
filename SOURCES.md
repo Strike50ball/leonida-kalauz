@@ -1564,3 +1564,9 @@ Eltérések:
 
 ## Nagy térkép javítás (2027-01-01)
 - Térképkép maradt a meglévő ui/map (725×975, déli Leonida-kivágás). Nagyobb felbontású, azonos kivágású változat nem volt biztonságosan illeszthető: a Rockstar hivatalos posztere (5775×7900) és a gtadb-alapú HD térképek (pl. gta6legit 3332×4869, gta6map.page 3214×4602) teljes államot ábrázolnak más kivágással/stílussal; a déli rész kivágása belőlük nem adna lényegesen nagyobb felbontást, és a 373 jelölő százalékos pozíciója elcsúszna. Ezért kép nem cserélődött; zoom max. 5×.
+
+## Út a 100%-hoz fejezetenként (ellenőrizve 2027-01-01)
+- A szakaszok és figyelmeztetések elsősorban a kalauz meglévő, korábban ellenőrzött tartalmából származnak (küldetésleírások, 100%-os lista, fegyverek, kártyák).
+- Külső ellenőrzés az elszalaszthatók listájára: https://heistdaily.com/guides/gta-6-missables/ és https://leonidadrive.com/en/guides/missables-by-chapter/ (2027-01-01) — a visszaút nélküli pontok (Tourist Trap, Checking Out, The Cartel Heist, Sunset, Protective Custody „Proceed”), a Don Gone H&L .38, az Ambulance Chaser/Slam Dunk sorrend, a Starlet Motel kártyái és a Safe Word/The Missing Link/Headliners/VCIA Takedown egyedi fegyverei egyeznek a kalauzzal.
+- Eltérés: egyes külső listák a Home Sweet Home fotó/dzseki tételt az 1. fejezet végéhez sorolják; a kalauz számozásában ez a 21. küldetés, a 2. szakasz eleje — az útvonal ott figyelmeztet rá.
+- Fejezetenkénti pontos gyűjthető-darabszámot a források nem adnak megbízhatóan, ezért az útvonal szándékosan nem közöl ilyet; csak a 100%-os célértékeket (WAiNK 100/108, flamingó 100/125, kártyakészlet 15/18, fegyver 50/66) ismétli.

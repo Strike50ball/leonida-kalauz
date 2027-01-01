@@ -283,3 +283,14 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 .lk-bm-popup-state{margin:0 0 10px;color:#cfc8ff}
 .lk-bm-popup-close{position:absolute;right:8px;top:6px;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
 @media (min-width:760px){.lk-bm-popup{right:auto;max-width:380px}}
+
+/* Út a 100%-hoz fejezetenként (2027-01-01) */
+.lk-route-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0 26px}
+.lk-route-card{background:rgba(20,14,52,.72);border:1px solid rgba(139,92,255,.45);border-radius:14px;padding:16px}
+.lk-route-card.is-done{border-color:#2ee6a8}
+.lk-route-card h4{margin:0 0 8px}
+.lk-route-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.lk-route-check{display:flex;gap:9px;align-items:flex-start;cursor:pointer;line-height:1.45}
+.lk-route-check input{margin-top:3px;flex:0 0 auto}
+.lk-route-warn{color:#ffd166;line-height:1.55}
+.lk-route-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
