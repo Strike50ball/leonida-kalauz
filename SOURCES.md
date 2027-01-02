@@ -1570,3 +1570,22 @@ Eltérések:
 - Külső ellenőrzés az elszalaszthatók listájára: https://heistdaily.com/guides/gta-6-missables/ és https://leonidadrive.com/en/guides/missables-by-chapter/ (2027-01-01) — a visszaút nélküli pontok (Tourist Trap, Checking Out, The Cartel Heist, Sunset, Protective Custody „Proceed”), a Don Gone H&L .38, az Ambulance Chaser/Slam Dunk sorrend, a Starlet Motel kártyái és a Safe Word/The Missing Link/Headliners/VCIA Takedown egyedi fegyverei egyeznek a kalauzzal.
 - Eltérés: egyes külső listák a Home Sweet Home fotó/dzseki tételt az 1. fejezet végéhez sorolják; a kalauz számozásában ez a 21. küldetés, a 2. szakasz eleje — az útvonal ott figyelmeztet rá.
 - Fejezetenkénti pontos gyűjthető-darabszámot a források nem adnak megbízhatóan, ezért az útvonal szándékosan nem közöl ilyet; csak a 100%-os célértékeket (WAiNK 100/108, flamingó 100/125, kártyakészlet 15/18, fegyver 50/66) ismétli.
+
+## Járművek (ellenőrizve: 2027-01-02)
+
+Források:
+- glorydays.gg/guides/vehicles — 277 alapmodell osztályonként, regisztrációs díjak egy része (76/277), lelőhely-megjegyzések (121/277), regisztrációs rendszer, trackerek, fejezetenkénti feloldás.
+- leonidaguide.gg/en/guides/vehicles/gta-6-veicoli-lista/ — 557 jármű (277 alap + 280 Standout), 206 modell lelőhellyel, 200/277 kell a 100%-hoz.
+- gtamapped.com/vehicles — független árlista: 179 árazott jármű (regisztrációs költség + eladási érték).
+- gtaside.com/games/gta6/vehicles/ — 277 alapmodell osztálybontása, egyezik a többi forrással.
+
+Darabszám: 277 alapmodell 18 osztályban (Sedan 29, Motor/bicikli 29, Hajó 28, Muscle 26, SUV 23, Kupé 18, Pickup 17, Repülő 16, Furgon 14, Sport 13, Teherautó 11, Haszon 9, Szuperautó 9, Terepjáró 8, Katonai 8, Segély 7, Ipari 6, Tömegközlekedés 6). Kártyákon: gyártó 269/277, regisztrációs díj 156/277, eladási érték 111/277, lelőhely-megjegyzés 186/277.
+
+Eltérések és fenntartások:
+- Összes jármű 557 vs 558, Standout 280 vs 281: a különbség a GTA+-os Venturas BLVD Elegy; vele 281/558, nélküle 280/557. A kalauz „kb. 280 Standout” megfogalmazást használ.
+- Autót vásárolni nem lehet; regisztrációs díj van (kb. 1 400–100 000 $, legdrágább a Truffade Thrax), jellemzően az eladási érték 2–3-szorosa. Ahol egyik forrás sem ad számot (hajók, repülők, legtöbb szolgálati jármű), a kártyán nincs ár — ez nem jelenti azt, hogy nem regisztrálható.
+- Eladási érték néhol forrásonként eltér; ilyenkor mindkét szám szerepel a kártyán.
+- 5 alapmodell fizetős kiadáshoz kötött (4 Ultimate Edition + '55 Stanier Vintage Vice City Pack); standard kiadással max. 272 alapmodell szkennelhető.
+- Osztályfurcsaságok a játék menüjéből: Buzzard/Cargobob/Valkyrie/P-996 Lazer/Rhino/APC a katonaiak között, Garda hajó a segélyjárműveknél, '70 Riata SUV miközben a sima Riata pickup.
+- A '72 Enduro és a Kayak egyes forrásokban Ultimate Edition safehouse-járműként szerepel, de nincsenek az 5 fizetős alapmodell listájában.
+- Rockstar hivatalos járműlistát nem adott ki; a játékbeli Progress/WAiNK-kártya a végső forrás.

@@ -55,6 +55,10 @@
     var doneWeapons = {};
     try { doneWeapons = JSON.parse(localStorage.getItem(weaponsKey) || '{}') || {}; } catch (e) { doneWeapons = {}; }
     var weaponCat = 'all', weaponType = 'all', weaponStatus = 'all', weaponQuery = '';
+    var vehiclesKey = 'leonida-kalauz-vehicles-v1';
+    var doneVehicles = {};
+    try { doneVehicles = JSON.parse(localStorage.getItem(vehiclesKey) || '{}') || {}; } catch (e) { doneVehicles = {}; }
+    var vehicleCat = 'all', vehicleStatus = 'all', vehicleQuery = '';
     var sideCharacter = 'all';
     var sideStatus = 'all';
     var sideQuery = '';
@@ -83,6 +87,7 @@
         localStorage.setItem(trophiesKey, JSON.stringify(doneTrophies));
         localStorage.setItem(weaponsKey, JSON.stringify(doneWeapons));
         localStorage.setItem(routeKey, JSON.stringify(doneRoute));
+        localStorage.setItem(vehiclesKey, JSON.stringify(doneVehicles));
       } catch (e) {}
     }
 
@@ -432,6 +437,11 @@
         if (wbox.checked) doneWeapons[wbox.dataset.weaponCheck] = true; else delete doneWeapons[wbox.dataset.weaponCheck];
         save(); refreshWeapons();
       }
+      var vbox = event.target.closest ? event.target.closest('[data-vehicle-check]') : null;
+      if (vbox) {
+        if (vbox.checked) doneVehicles[vbox.dataset.vehicleCheck] = true; else delete doneVehicles[vbox.dataset.vehicleCheck];
+        save(); refreshVehicles();
+      }
     });
 
     function refreshCheats() {
@@ -512,6 +522,33 @@
       var empty = root.querySelector('#lk-weapons-empty');
       if (empty) empty.hidden = visible !== 0;
     }
+    function refreshVehicles() {
+      var cards = root.querySelectorAll('[data-vehicle-card]');
+      var doneCount = 0, visible = 0;
+      cards.forEach(function (card) {
+        var id = card.dataset.vehicleCard;
+        var isDone = !!doneVehicles[id];
+        if (isDone) doneCount++;
+        card.classList.toggle('is-done', isDone);
+        var box = card.querySelector('[data-vehicle-check]');
+        if (box) box.checked = isDone;
+        var show = (vehicleCat === 'all' || card.dataset.vehicleCat === vehicleCat) &&
+          (vehicleStatus === 'all' || (vehicleStatus === 'done' ? isDone : !isDone)) &&
+          (!vehicleQuery || normalize(card.dataset.search).indexOf(normalize(vehicleQuery)) !== -1);
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      root.querySelectorAll('[data-vehicle-group-head]').forEach(function (head) {
+        head.hidden = vehicleCat !== 'all' && head.dataset.vehicleGroupHead !== vehicleCat;
+      });
+      var label = root.querySelector('#lk-vehicles-label');
+      var bar = root.querySelector('#lk-vehicles-bar');
+      if (label) label.textContent = doneCount + ' / ' + cards.length + ' jármű beszkennelve · ' +
+        Math.min(doneCount, 200) + ' / 200 a 100%-hoz' + (doneCount >= 200 ? ' ✓' : '');
+      if (bar) bar.style.width = (cards.length ? doneCount / cards.length * 100 : 0) + '%';
+      var empty = root.querySelector('#lk-vehicles-empty');
+      if (empty) empty.hidden = visible !== 0;
+    }
     function refresh() {
       refreshProgress();
       applyFilters();
@@ -521,7 +558,7 @@
       applyCollectFilters();
       refreshSide(); applySideFilters();
       refreshHundred();
-      refreshCheats(); refreshTrophies(); refreshWeapons();
+      refreshCheats(); refreshTrophies(); refreshWeapons(); refreshVehicles();
     }
 
 
@@ -1022,6 +1059,10 @@
     wireChips('data-weapon-status', function (v) { weaponStatus = v; refreshWeapons(); });
     var weaponsSearch = root.querySelector('#lk-weapons-search');
     if (weaponsSearch) weaponsSearch.addEventListener('input', function (e) { weaponQuery = e.target.value.trim(); refreshWeapons(); });
+    wireChips('data-vehicle-cat', function (v) { vehicleCat = v; refreshVehicles(); });
+    wireChips('data-vehicle-status', function (v) { vehicleStatus = v; refreshVehicles(); });
+    var vehiclesSearch = root.querySelector('#lk-vehicles-search');
+    if (vehiclesSearch) vehiclesSearch.addEventListener('input', function (e) { vehicleQuery = e.target.value.trim(); refreshVehicles(); });
 
     root.querySelectorAll('[data-tab]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1045,12 +1086,13 @@
     var nextMissingTab = 'main';
     function updateNextMissingBtn(tab) {
       nextMissingTab = tab;
-      nextMissingBtn.hidden = !(tab === 'side' || tab === 'collect' || tab === 'eggs' || tab === 'weapons');
+      nextMissingBtn.hidden = !(tab === 'side' || tab === 'collect' || tab === 'eggs' || tab === 'weapons' || tab === 'vehicles');
     }
     nextMissingBtn.addEventListener('click', function () {
       var sel = nextMissingTab === 'side' ? '[data-side-card]'
         : nextMissingTab === 'eggs' ? '[data-egg-card]'
-        : nextMissingTab === 'weapons' ? '[data-weapon-card]' : '[data-collect-card]';
+        : nextMissingTab === 'weapons' ? '[data-weapon-card]'
+        : nextMissingTab === 'vehicles' ? '[data-vehicle-card]' : '[data-collect-card]';
       var cards = root.querySelectorAll(sel);
       for (var i = 0; i < cards.length; i++) {
         if (!cards[i].classList.contains('is-done') && !cards[i].hidden && cards[i].offsetParent !== null) {
@@ -1137,7 +1179,7 @@
       return countTrue(data[storageKey]) + ' küldetés, ' +
         countTrue(data[stepsKey]) + ' lépés, ' +
         countTrue(data[eggsKey]) + ' Easter Egg, ' +
-        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény, ' + countTrue(data[cheatsKey]) + ' csalás, ' + countTrue(data[trophiesKey]) + ' trófea, ' + countTrue(data[weaponsKey]) + ' fegyver, ' + countTrue(data[routeKey]) + ' útvonal-teendő';
+        countTrue(data[collectKey]) + ' gyűjthető, ' + countTrue(data[cardsKey]) + ' kártya, ' + countTrue(data[flamingosKey]) + ' flamingó, ' + countTrue(data[sideKey]) + ' melléklánc, ' + countTrue(data[hundredKey]) + ' 100%-os követelmény, ' + countTrue(data[cheatsKey]) + ' csalás, ' + countTrue(data[trophiesKey]) + ' trófea, ' + countTrue(data[weaponsKey]) + ' fegyver, ' + countTrue(data[routeKey]) + ' útvonal-teendő, ' + countTrue(data[vehiclesKey]) + ' jármű';
     }
     function encodeProgress() {
       var payload = { app: 'leonida-kalauz', version: 1, data: {} };
@@ -1153,12 +1195,13 @@
       payload.data[trophiesKey] = doneTrophies;
       payload.data[weaponsKey] = doneWeapons;
       payload.data[routeKey] = doneRoute;
+      payload.data[vehiclesKey] = doneVehicles;
       return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
     }
     function decodeProgress(code) {
       var payload = JSON.parse(decodeURIComponent(escape(atob(code.replace(/\s+/g, '')))));
       if (!payload || payload.app !== 'leonida-kalauz' || !payload.data) throw new Error('bad');
-      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey, cheatsKey, trophiesKey, weaponsKey, routeKey].forEach(function (k) {
+      [storageKey, stepsKey, eggsKey, collectKey, cardsKey, flamingosKey, sideKey, hundredKey, cheatsKey, trophiesKey, weaponsKey, routeKey, vehiclesKey].forEach(function (k) {
         if (!payload.data[k] || typeof payload.data[k] !== 'object' || Array.isArray(payload.data[k])) payload.data[k] = {};
       });
       return payload.data;
@@ -1171,7 +1214,7 @@
       if (mode === 'export') {
         root.querySelector('#lk-progress-title').textContent = 'Haladás exportálása';
         progressText.textContent = 'Másold ki ezt a kódot, és illeszd be az importálásnál a másik eszközön vagy böngészőben. A kód tartalmazza: ' +
-          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; d[cheatsKey] = doneCheats; d[trophiesKey] = doneTrophies; d[weaponsKey] = doneWeapons; d[routeKey] = doneRoute; return d; })()) + '.';
+          progressSummary((function () { var d = {}; d[storageKey] = done; d[stepsKey] = checkedSteps; d[eggsKey] = foundEggs; d[collectKey] = foundCollect; d[cardsKey] = ownedCards; d[flamingosKey] = foundFlamingos; d[sideKey] = doneSide; d[hundredKey] = doneHundred; d[cheatsKey] = doneCheats; d[trophiesKey] = doneTrophies; d[weaponsKey] = doneWeapons; d[routeKey] = doneRoute; d[vehiclesKey] = doneVehicles; return d; })()) + '.';
         progressCode.value = encodeProgress();
         progressCode.readOnly = true;
         progressCopy.hidden = false;
@@ -1238,6 +1281,7 @@
       doneTrophies = pendingImport[trophiesKey] || {};
       doneWeapons = pendingImport[weaponsKey] || {};
       doneRoute = pendingImport[routeKey] || {};
+      doneVehicles = pendingImport[vehiclesKey] || {};
       save();
       refresh();
       progressStatus.textContent = '✓ Haladás átvéve: ' + progressSummary(pendingImport) + '.';
@@ -1267,7 +1311,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2027-01-01-route';
+  var LATEST='2027-01-02-vehicles';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}
