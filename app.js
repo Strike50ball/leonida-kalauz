@@ -612,7 +612,7 @@
     var lazyGroups = {
       eggs: ['images-easter.js'],
       weapons: ['images-weapons-1.js', 'images-weapons-2.js', 'images-weapons-3.js', 'images-weapons-4.js'],
-      vehicles: ['images-vehicles-1.js', 'images-vehicles-2.js'],
+      vehicles: ['images-vehicles-1.js', 'images-vehicles-2.js', 'images-vehicles-3.js'],
       side: ['images-side-1.js'],
       collect: [
         'images-collectibles-1.js', 'images-collectibles-2.js',
@@ -1312,7 +1312,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2027-01-02-news-clean';
+  var LATEST='2027-01-02-vehicle-images-clean';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}
