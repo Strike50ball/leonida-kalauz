@@ -1312,7 +1312,7 @@
   var panel=document.getElementById('lk-news-panel');
   var dot=document.getElementById('lk-news-dot');
   if(!btn||!panel)return;
-  var LATEST='2027-01-02-vehicle-images';
+  var LATEST='2027-01-02-news-clean';
   try{
     if(localStorage.getItem('lk-news-seen')!==LATEST&&dot)dot.hidden=false;
   }catch(e){}
