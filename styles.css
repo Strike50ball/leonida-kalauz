@@ -255,7 +255,7 @@ a.lk-collect-cat{text-decoration:none;color:inherit}
 .lk-check input{width:20px;height:20px;accent-color:#2ee66b}
 
 /* Fegyverek (2026-12-31) */
-.lk-weapon-img{width:100%;height:auto;display:block;margin-bottom:12px;border:1px solid var(--lk-line);background:#160a2e}
+.lk-weapon-img,.lk-vehicle-img{width:100%;height:auto;display:block;margin-bottom:12px;border:1px solid var(--lk-line);background:#160a2e}
 .lk-weapon-card .lk-badges{margin-bottom:8px}
 
 /* Nagy térkép (2027-01-01) */
